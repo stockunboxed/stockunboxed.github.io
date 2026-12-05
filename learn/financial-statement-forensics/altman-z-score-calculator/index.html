@@ -49,9 +49,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800&amp;family=Geist:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 <!-- Production Compiled Tailwind CSS -->
-<link href="../../../static/css/tailwind.min.css" rel="stylesheet"/>
+<link href="../../../static/css/tailwind.min.css?v=41b6b12c" rel="stylesheet"/>
 <!-- Mandatory WCAG 2.2 Level AA Overrides -->
-<link href="../../../static/css/a11y-overrides.css" rel="stylesheet"/>
+<link href="../../../static/css/a11y-overrides.css?v=3ae28c7e" rel="stylesheet"/>
 <!-- Alpine.js (Lightweight Reactivity with HTML5 W3C Standard Custom Data Attributes) -->
 <script>
     document.addEventListener('alpine:init', () => {
@@ -528,46 +528,46 @@
 </div>
 <!-- Inputs + Live Outputs Grid -->
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<form aria-labelledby="az-calc-heading" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-[#F5F2EB] p-4 border border-[#9E9890] rounded-lg" id="az-form">
-<div class="sm:col-span-2 flex items-center justify-between text-[11px] font-mono text-[#524E4A] pb-1 border-b border-[#9E9890]/50">
+<form aria-labelledby="az-calc-heading" class="lg:col-span-6 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-[#F5F2EB] p-4 border border-[#9E9890] rounded-lg" id="az-form">
+<div class="sm:col-span-2 min-w-0 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#524E4A] pb-1 border-b border-[#9E9890]/50">
 <span>ENTER CONSISTENT UNITS (₹ Cr OR $M)</span>
 <span class="font-bold text-[#1C1917]" id="az-wc-display">Working Capital: 120.00</span>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-ca">Current Assets</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ca" inputmode="decimal" name="az_ca" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="220"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ca" inputmode="decimal" name="az_ca" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="220"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-cl">Current Liabilities</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-cl" inputmode="decimal" name="az_cl" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="100"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-cl" inputmode="decimal" name="az_cl" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="100"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-ta">Total Assets (&gt; 0)</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ta" inputmode="decimal" min="0.01" name="az_ta" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="500"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ta" inputmode="decimal" min="0.01" name="az_ta" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="500"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-re">Retained Earnings</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-re" inputmode="decimal" name="az_re" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="160"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-re" inputmode="decimal" name="az_re" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="160"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-ebit">EBIT (Operating Profit)</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ebit" inputmode="decimal" name="az_ebit" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="85"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-ebit" inputmode="decimal" name="az_ebit" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="85"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-eq" id="az-eq-label">Market Cap (Equity Val.)</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-eq" inputmode="decimal" min="0" name="az_eq" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="900"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-eq" inputmode="decimal" min="0" name="az_eq" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="900"/>
 </div>
-<div>
+<div class="min-w-0">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-tl">Total Liabilities (&gt; 0)</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-tl" inputmode="decimal" min="0.01" name="az_tl" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="220"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-tl" inputmode="decimal" min="0.01" name="az_tl" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="220"/>
 </div>
-<div id="az-sales-wrap">
+<div class="min-w-0" id="az-sales-wrap">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] block mb-1" for="az-sales">Net Sales (Revenue)</label>
-<input class="w-full min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-sales" inputmode="decimal" min="0" name="az_sales" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="520"/>
+<input class="w-full min-w-0 min-h-[44px] bg-white border border-[#9E9890] px-3 py-2 font-mono font-bold text-[#1C1917] rounded focus:outline-none focus:ring-2 focus:ring-[#991B1B]" id="az-sales" inputmode="decimal" min="0" name="az_sales" step="0.01" style="font-size: max(1rem, 1em);" type="number" value="520"/>
 </div>
 </form>
 <!-- Output Deck -->
-<div aria-atomic="true" aria-live="polite" class="lg:col-span-6 space-y-4">
+<div aria-atomic="true" aria-live="polite" class="lg:col-span-6 min-w-0 space-y-4">
 <div class="p-5 border-2 border-[#15803D] bg-[#DCFCE7]/50 rounded-lg space-y-3" id="az-score-card">
 <div class="flex items-center justify-between gap-2">
 <span class="font-mono text-[11px] uppercase font-bold text-[#524E4A]">COMPUTED ALTMAN Z-SCORE</span>
@@ -597,7 +597,7 @@
 <div class="px-3.5 py-2 bg-[#F5F2EB] border-b border-[#9E9890] font-mono text-[11px] font-bold uppercase text-[#1C1917]" id="az-breakdown-heading">
                 X1–X5 Component Ratios &amp; Weighted Contributions
               </div>
-<table class="w-full text-left border-collapse text-xs font-mono min-w-[380px]">
+<table class="w-full text-left border-collapse text-xs font-mono">
 <thead>
 <tr class="bg-[#FAF8F5] border-b border-[#E7E5E4] text-[#524E4A] text-[10px] uppercase">
 <th class="py-2 px-3" scope="col">Component</th>
@@ -1175,7 +1175,7 @@
 </div>
 </aside>
 <!-- Accessibility Scripts -->
-<script src="../../../static/js/a11y-guard.js"></script>
+<script src="../../../static/js/a11y-guard.js?v=446fc8a2"></script>
 <!-- Lightweight Privacy-Compliant Visitor Telemetry Beacon -->
 <script>/* Client-side telemetry suppressed on static GitHub Pages */</script>
 </body>
