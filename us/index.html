@@ -49,7 +49,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800&amp;family=Geist:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 <!-- Production Compiled Tailwind CSS -->
-<link href="../static/css/tailwind.min.css?v=41b6b12c" rel="stylesheet"/>
+<link href="../static/css/tailwind.min.css?v=43189ffb" rel="stylesheet"/>
 <!-- Mandatory WCAG 2.2 Level AA Overrides -->
 <link href="../static/css/a11y-overrides.css?v=3ae28c7e" rel="stylesheet"/>
 <!-- Alpine.js (Lightweight Reactivity with HTML5 W3C Standard Custom Data Attributes) -->
@@ -2333,7 +2333,7 @@
           </p>
 </div>
 <!-- Responsive Tools Grid -->
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
 <!-- Calc 1: Stock Profit Calculator -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/stock-profit-calculator/">
 <div class="flex flex-col gap-2">
@@ -2351,6 +2351,25 @@
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
               Calculate <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+</span>
+</a>
+<!-- Calc 1b: 2-Stage DCF Valuation Calculator -->
+<a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/dcf-valuation-calculator/">
+<div class="flex flex-col gap-2">
+<div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
+                  DCF Valuation Model
+                </h4>
+<p class="text-[11px] text-[#524E4A] mt-1 leading-snug">
+                  Intrinsic value, MoS &amp; WACC matrix.
+                </p>
+</div>
+</div>
+<span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
+              Value Stock <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 2 (Statutory Brokerage / STT Calculator) -->
