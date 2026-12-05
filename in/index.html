@@ -188,7 +188,7 @@
           }
         }, 10000);
 
-        / Flash simulation like Stitch
+        // Flash simulation like Stitch
         this.flashTimer = setInterval(() => {
           if (this.isPaused) return;
           const flashNodes = document.querySelectorAll('.ticker-flash');
@@ -212,14 +212,7 @@
         }
       },
       fetchPulse() {
-        fetch(`/api/v1/market/pulse?region=${this.region}`)
-          .then(res => res.ok ? res.json() : Promise.reject())
-          .then(data => {
-            if (data && data.items && data.items.length > 0) {
-              this.pulseItems = data.items;
-            }
-          })
-          .catch(() => {});
+        /* Live backend polling suppressed on static GitHub Pages */
       }
     };
   }
@@ -2840,7 +2833,7 @@
 </nav>
 <script>
   (function() {
-    / Sector filter interactive toggle
+    // Sector filter interactive toggle
     const filterButtons = document.querySelectorAll('.sector-pill');
     filterButtons.forEach(btn => {
       btn.addEventListener('click', function() {

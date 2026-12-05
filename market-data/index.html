@@ -185,7 +185,7 @@
           }
         }, 10000);
 
-        / Flash simulation like Stitch
+        // Flash simulation like Stitch
         this.flashTimer = setInterval(() => {
           if (this.isPaused) return;
           const flashNodes = document.querySelectorAll('.ticker-flash');
@@ -209,14 +209,7 @@
         }
       },
       fetchPulse() {
-        fetch(`/api/v1/market/pulse?region=${this.region}`)
-          .then(res => res.ok ? res.json() : Promise.reject())
-          .then(data => {
-            if (data && data.items && data.items.length > 0) {
-              this.pulseItems = data.items;
-            }
-          })
-          .catch(() => {});
+        /* Live backend polling suppressed on static GitHub Pages */
       }
     };
   }
@@ -978,7 +971,7 @@
 </div>
 <script>
   (function() {
-    / Segment Switcher
+    // Segment Switcher
     const segmentButtons = document.querySelectorAll('.segment-btn');
     segmentButtons.forEach(btn => {
       btn.addEventListener('click', function() {
@@ -991,7 +984,7 @@
       });
     });
 
-    / Refresh simulation
+    // Refresh simulation
     const refreshBtn = document.getElementById('refreshBtn');
     if (refreshBtn) {
       refreshBtn.addEventListener('click', function() {
@@ -1005,7 +998,7 @@
       });
     }
 
-    / Market clock
+    // Market clock
     function updateClock() {
       const el = document.getElementById('market-clock');
       if (el) {
