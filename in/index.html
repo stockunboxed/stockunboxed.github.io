@@ -168,7 +168,7 @@
 </div>
 <!-- WCAG 2.2.2 Pause Button (Min 44x44px target area) -->
 <button aria-label="Pause Live Ticker animation" class="shrink-0 min-w-[44px] min-h-[44px] -my-1 -mr-2 px-2.5 flex items-center justify-center text-[#A8A29E] hover:text-white bg-stone-900 border-l border-stone-800 transition-colors cursor-pointer" data-x-on-click="togglePause()" id="ticker-pause-btn" title="Pause Ticker (WCAG 2.2.2)" type="button">
-<span class="material-symbols-outlined text-[17px]" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]" data-nosnippet="" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
 <span class="font-mono text-[11px] ml-1 hidden sm:inline" data-x-text="isPaused ? 'Play' : 'Pause'" id="pause-text">Pause</span>
 </button>
 </div>
@@ -227,13 +227,13 @@
 <!-- Primary Sticky Header Navigation -->
 <div role="banner">
 <!-- MAIN DESKTOP / MOBILE GLOBAL NAVIGATION (64px) -->
-<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-x-data="{ mobileMenuOpen: false }">
+<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-nosnippet="" data-x-data="{ mobileMenuOpen: false }">
 <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 <!-- Brand Wordmark & Switcher -->
 <div class="flex items-center gap-3 shrink-0">
 <!-- Mobile hamburger (min 44x44px target) -->
 <button aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1C1917] hover:text-[#991B1B] transition-colors" data-x-bind-aria-expanded="mobileMenuOpen.toString()" data-x-on-click="mobileMenuOpen = !mobileMenuOpen" type="button">
-<span class="material-symbols-outlined text-[24px]" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]" data-nosnippet="" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="/in/">
 <div class="w-8 h-8 rounded bg-[#991B1B] text-white flex items-center justify-center font-bold font-mono text-base shadow-sm group-hover:bg-[#7F1D1D] transition-colors">
@@ -254,13 +254,13 @@
 <img alt="India" class="w-5 h-3.5 object-cover rounded-[2px] shadow-2xs border border-stone-300 shrink-0 inline-block" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>
 <span class="sr-only">🇮🇳</span>
 <span class="font-bold tracking-tight text-[#1C1917]">India</span>
-<span class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-nosnippet="" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
 </button>
 <!-- Dropdown Menu -->
 <div class="absolute left-0 mt-1.5 w-60 bg-white border border-[#9E9890] rounded-lg shadow-xl py-1 z-50 text-xs font-sans divide-y divide-[#E7E5E4]" data-x-cloak="" data-x-show="countryOpen" data-x-transition-enter="transition ease-out duration-100" data-x-transition-enter-end="opacity-100 scale-100 translate-y-0" data-x-transition-enter-start="opacity-0 scale-95 -translate-y-1" data-x-transition-leave="transition ease-in duration-75" data-x-transition-leave-end="opacity-0 scale-95 -translate-y-1" data-x-transition-leave-start="opacity-100 scale-100 translate-y-0" style="display: none;">
 <div class="px-3 py-1.5 bg-[#FAF8F5] text-[10px] font-mono font-bold text-[#524E4A] uppercase tracking-wider flex items-center justify-between">
 <span>Market Editions</span>
-<span class="material-symbols-outlined text-[13px] text-stone-400">public</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px] text-stone-400" data-nosnippet="">public</span>
 </div>
 <div class="py-1">
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/">
@@ -276,7 +276,7 @@
 <span class="font-medium text-xs text-[#1C1917]">India <span class="text-[11px] font-mono text-stone-500 font-normal">(IN)</span></span>
 <span class="sr-only">🇮🇳 IN</span>
 </div>
-<span class="material-symbols-outlined text-[14px] text-[#991B1B]">check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-[#991B1B]" data-nosnippet="">check</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/us/">
 <div class="flex items-center gap-2.5">
@@ -290,7 +290,7 @@
 </div>
 </div>
 <!-- Center Editorial Navigation Links (Desktop) -->
-<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]">
+<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]" data-nosnippet="">
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/in/case-studies/">
         Case Studies
       </a>
@@ -314,22 +314,22 @@
 <div class="flex items-center gap-2.5 sm:gap-3">
 <!-- Search Pill / Ctrl+K Input -->
 <a class="hidden md:flex items-center gap-2 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] px-3 py-1.5 rounded-lg text-[#524E4A] text-[12px] font-sans shadow-sm transition-all min-h-[44px]" href="/search/">
-<span class="material-symbols-outlined text-[16px] text-[#524E4A]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A]" data-nosnippet="">search</span>
 <span>Search balance sheets, tickers...</span>
 <kbd class="ml-2 font-mono text-[10px] bg-[#F5F2EB] border border-[#9E9890] px-1.5 py-0.5 rounded text-[#524E4A]">⌘K</kbd>
 </a>
 <!-- Mobile search icon (44px target) -->
 <a aria-label="Search" class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#524E4A] hover:text-[#1C1917]" href="/search/">
-<span class="material-symbols-outlined text-[22px]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-nosnippet="">search</span>
 </a>
 <!-- Telegram Cobalt CTA (Conditional by Country Feature Flag) -->
 <a class="min-h-[44px] px-3.5 bg-[#1D4ED8] text-white text-[11px] font-mono uppercase tracking-wider font-semibold rounded-md flex items-center gap-1.5 hover:bg-blue-700 shadow-sm active:scale-95 transition-all" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[14px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">send</span>
 <span class="hidden sm:inline">Join Free</span> Telegram <span class="text-[12px]">↗</span>
 </a>
 <!-- Superstar icon pill (44px target) -->
 <a class="min-w-[44px] min-h-[44px] rounded-full bg-[#F5F2EB] border border-[#9E9890] text-[#524E4A] hover:text-[#991B1B] hover:border-[#991B1B] flex items-center justify-center transition-colors" href="/in/superstar-portfolios/" title="Superstar Portfolios">
-<span class="material-symbols-outlined text-[20px]">person</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">person</span>
 </a>
 </div>
 </div>
@@ -359,35 +359,35 @@
 </div>
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/case-studies/">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]">description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#991B1B]" data-nosnippet="">description</span>
 <span>Forensic Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
-<span class="material-symbols-outlined text-[18px] text-[#1E3A8A]">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1E3A8A]" data-nosnippet="">school</span>
 <span>Learn Tracks</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/market-data/">
-<span class="material-symbols-outlined text-[18px] text-[#15803D]">monitoring</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#15803D]" data-nosnippet="">monitoring</span>
 <span>Market Data Terminal</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">receipt_long</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">receipt_long</span>
 <span>IPO Tracker</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/brokerage-calculator/">
-<span class="material-symbols-outlined text-[18px] text-[#7F1D1D]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#7F1D1D]" data-nosnippet="">calculate</span>
 <span>Calculators</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/demat-desk/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">compare</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">compare</span>
 <span>Broker Audit &amp; Demat</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/superstar-portfolios/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">stars</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">stars</span>
 <span>Superstar Portfolios</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B]" href="/glossary/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">menu_book</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">menu_book</span>
 <span>A-Z Financial Glossary</span>
 </a>
 </div>
@@ -426,24 +426,24 @@
         </p>
 <!-- SEBI RA Educational Clarification Notice -->
 <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FAF8F5] border border-[#E7E5E4] rounded text-[11px] font-mono text-[#524E4A] max-w-xl">
-<span class="material-symbols-outlined text-[15px] text-[#D97706] shrink-0">verified_user</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px] text-[#D97706] shrink-0" data-nosnippet="">verified_user</span>
 <span>Educational Research Portal • Pure Financial Literacy • Non-Advisory Framework</span>
 </div>
 <!-- Dual Action Bar (48px height, 3D bottom lip) -->
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
 <a class="h-12 px-6 bg-[#991B1B] hover:bg-[#7F1D1D] active:translate-y-0.5 border-b-4 border-[#5E0E0E] text-white font-mono text-[12px] font-bold uppercase tracking-wider rounded-lg shadow-md flex items-center justify-center gap-2 transition-all touch-target" href="/in/case-studies/">
 <span>Explore Forensic Case Studies</span>
-<span class="material-symbols-outlined text-[17px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="h-12 px-6 bg-white hover:bg-[#F5F2EB] active:translate-y-0.5 border border-[#9E9890] border-b-4 border-b-[#9E9890] text-[#1C1917] font-mono text-[12px] font-semibold uppercase tracking-wider rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all touch-target" href="/tools/brokerage-calculator/">
-<span class="material-symbols-outlined text-[18px] text-[#1E3A8A]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1E3A8A]" data-nosnippet="">calculate</span>
 <span>Launch Brokerage Calculator</span>
 </a>
 </div>
 <!-- Elevated Instant Ticker & Concept Search Bar -->
 <div class="mt-2 flex flex-col gap-2">
 <form action="/in/search" class="relative w-full max-w-xl" method="get">
-<span class="material-symbols-outlined text-[20px] text-[#524E4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#524E4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-nosnippet="">search</span>
 <input aria-label="Search forensic case study or DRHP audit" class="w-full h-12 pl-10 pr-20 bg-white border border-[#9E9890] rounded-lg text-[13px] text-[#1C1917] placeholder:text-[#524E4A]/70 focus:border-[#D97706] focus:ring-1 focus:ring-[#D97706] shadow-sm" name="q" placeholder='Search any case study, IPO DRHP audit, or ratio (e.g., "Tata Motors", "ROCE")...' type="search"/>
 <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[11px] text-[#524E4A] bg-[#F5F2EB] border border-[#9E9890] px-1.5 py-0.5 rounded">⏎ Enter</span>
 </form>
@@ -480,7 +480,7 @@
 <div class="bg-white border border-[#9E9890] rounded-lg p-3.5 sm:p-4 max-w-xl shadow-xs mt-2">
 <div class="flex items-center justify-between gap-2 mb-2">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]">mark_email_unread</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#991B1B]" data-nosnippet="">mark_email_unread</span>
 <span class="font-serif text-[14px] font-bold text-[#1C1917]">The Forensic Dispatch</span>
 </div>
 <span class="font-mono text-[10px] uppercase font-semibold text-[#15803D] bg-[#DCFCE7] px-2 py-0.5 rounded">Weekly Briefing</span>
@@ -498,7 +498,7 @@
 <span>🔒 Direct primary filing analyses only</span>
 <a class="text-[#1E3A8A] hover:underline flex items-center gap-1 font-semibold" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
 <span>Join Telegram Community</span>
-<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">open_in_new</span>
 </a>
 </div>
 </div>
@@ -686,7 +686,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ITC
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 10 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 10 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -713,7 +713,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/itc-limited-ratio-analysis-fundamental-audit/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -730,7 +730,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SBIN
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 11 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 11 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -745,7 +745,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sbi-state-bank-of-india-ratio-analysis-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -759,7 +759,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: TATAMOTORS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 11 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 11 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -774,7 +774,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/tata-motors-demerger-jlr-debt-roce-case-study/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -788,7 +788,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ULTRACEMCO
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 10 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 10 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -803,7 +803,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/ultratech-cement-balance-sheet-ratio-analysis/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -817,7 +817,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ETERNAL
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -832,7 +832,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/zomato-eternal-blinkit-zepto-drhp-dark-store-unit-economics-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -846,7 +846,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BAJAJ-AUTO
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -861,7 +861,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bajaj-auto-q2-fy27-exports-ev-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -875,7 +875,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HDFCBANK
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -890,7 +890,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hdfc-bank-post-merger-ldr-nim-balance-sheet-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -904,7 +904,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BAJFINANCE
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -919,7 +919,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bajaj-finance-q2-fy27-aum-npa-qip-warrants-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -933,7 +933,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SUNPHARMA
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -948,7 +948,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/dr-reddys-sun-pharma-aurobindo-usfda-form-483-oai-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -962,7 +962,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: LUPIN
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -977,7 +977,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/lupin-q2-fy27-usfda-anda-pipeline-gross-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -991,7 +991,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: JUBLFOOD
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1006,7 +1006,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/jubilant-foodworks-vs-devyani-international-qsr-sssg-lease-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1020,7 +1020,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: TRENT
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1035,7 +1035,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/trent-ltd-zudio-1000-stores-q2-fy27-revenue-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1049,7 +1049,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: PAYTM
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1064,7 +1064,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/warren-buffett-paytm-vijay-shekhar-sharma-berkshire-india-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1078,7 +1078,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: DIVISLAB.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1093,7 +1093,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/divis-laboratories-custom-synthesis-cdmo-capex/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1107,7 +1107,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: STLTECH.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1122,7 +1122,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sterlite-technologies-optical-fiber-debt-reconstruction/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1136,7 +1136,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: VBL.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1151,7 +1151,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/varun-beverages-vbl-pepsico-africa-expansion/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1165,7 +1165,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ZEPTO.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1180,7 +1180,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/zepto-quick-commerce-ipo-dark-store-economics/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1194,7 +1194,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SUNPHARMA.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1209,7 +1209,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sun-pharma-tildrakizumab-usfda-warning-letter-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1223,7 +1223,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: MAZDOCK.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1238,7 +1238,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/mazagon-dock-defence-shipbuilding-milestone-accounting/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1252,7 +1252,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SBIMF.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1267,7 +1267,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sbi-funds-management-ipo-amc-roce-analysis/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1281,7 +1281,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HEROFIN.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1296,7 +1296,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hero-fincorp-retail-unsecured-lending-drhp/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1310,7 +1310,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: PHONEPE.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1325,7 +1325,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/phonepe-indus-appstore-upi-monetization-forensics/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1339,7 +1339,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BEL.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1354,7 +1354,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bharat-electronics-bel-defence-order-book-execution/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1368,7 +1368,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: FORCEMOT.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1383,7 +1383,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/force-motors-van-chassis-ebitda-inflection/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1397,7 +1397,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HYUNDAI.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1412,7 +1412,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hyundai-motor-india-royalty-outflow-vs-ev-capex/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1431,7 +1431,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: TATAMOTORS
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 11 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 11 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -1458,7 +1458,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/tata-motors-demerger-jlr-debt-roce-case-study/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -1475,7 +1475,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BAJAJ-AUTO
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1490,7 +1490,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bajaj-auto-q2-fy27-exports-ev-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1504,7 +1504,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: FORCEMOT.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1519,7 +1519,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/force-motors-van-chassis-ebitda-inflection/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1533,7 +1533,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HYUNDAI.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1548,7 +1548,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hyundai-motor-india-royalty-outflow-vs-ev-capex/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1567,7 +1567,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SBIN
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 11 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 11 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -1594,7 +1594,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/sbi-state-bank-of-india-ratio-analysis-audit/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -1611,7 +1611,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HDFCBANK
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1626,7 +1626,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hdfc-bank-post-merger-ldr-nim-balance-sheet-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1640,7 +1640,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BAJFINANCE
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1655,7 +1655,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bajaj-finance-q2-fy27-aum-npa-qip-warrants-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1669,7 +1669,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SBIMF.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1684,7 +1684,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sbi-funds-management-ipo-amc-roce-analysis/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1698,7 +1698,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: HEROFIN.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1713,7 +1713,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/hero-fincorp-retail-unsecured-lending-drhp/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1727,7 +1727,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: PHONEPE.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1742,7 +1742,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/phonepe-indus-appstore-upi-monetization-forensics/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1761,7 +1761,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ITC
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 10 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 10 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -1788,7 +1788,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/itc-limited-ratio-analysis-fundamental-audit/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -1805,7 +1805,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ULTRACEMCO
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 10 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 10 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1820,7 +1820,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/ultratech-cement-balance-sheet-ratio-analysis/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1834,7 +1834,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ETERNAL
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1849,7 +1849,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/zomato-eternal-blinkit-zepto-drhp-dark-store-unit-economics-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1863,7 +1863,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: PAYTM
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1878,7 +1878,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/warren-buffett-paytm-vijay-shekhar-sharma-berkshire-india-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1892,7 +1892,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: STLTECH.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1907,7 +1907,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sterlite-technologies-optical-fiber-debt-reconstruction/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1921,7 +1921,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: MAZDOCK.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1936,7 +1936,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/mazagon-dock-defence-shipbuilding-milestone-accounting/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1950,7 +1950,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: BEL.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -1965,7 +1965,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/bharat-electronics-bel-defence-order-book-execution/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -1984,7 +1984,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: JUBLFOOD
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 9 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 9 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -2011,7 +2011,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/jubilant-foodworks-vs-devyani-international-qsr-sssg-lease-audit/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -2028,7 +2028,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: TRENT
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2043,7 +2043,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/trent-ltd-zudio-1000-stores-q2-fy27-revenue-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2057,7 +2057,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: VBL.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2072,7 +2072,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/varun-beverages-vbl-pepsico-africa-expansion/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2086,7 +2086,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: ZEPTO.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2101,7 +2101,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/zepto-quick-commerce-ipo-dark-store-economics/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2120,7 +2120,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SUNPHARMA
               </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">schedule</span> 9 Min Read
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">schedule</span> 9 Min Read
               </span>
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
@@ -2147,7 +2147,7 @@
 <div class="flex items-center justify-between pt-1">
 <a class="min-h-[44px] inline-flex items-center gap-1.5 text-[#1D4ED8] font-mono text-[12px] font-semibold uppercase tracking-wider hover:underline" href="/in/case-studies/dr-reddys-sun-pharma-aurobindo-usfda-form-483-oai-audit/">
 <span>Read Full Audit Breakdown</span>
-<span class="material-symbols-outlined text-[15px]">trending_flat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_flat</span>
 </a>
 <span class="text-[11px] font-mono text-[#524E4A]">Updated Q3 FY25</span>
 </div>
@@ -2164,7 +2164,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: LUPIN
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 9 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 9 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2179,7 +2179,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/lupin-q2-fy27-usfda-anda-pipeline-gross-margin-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2193,7 +2193,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: DIVISLAB.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2208,7 +2208,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/divis-laboratories-custom-synthesis-cdmo-capex/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2222,7 +2222,7 @@
 <img alt="IN" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../static/flags/in.svg"/>NSE: SUNPHARMA.NS
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">schedule</span> 8 Min
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">schedule</span> 8 Min
                   </span>
 </div>
 <h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
@@ -2237,7 +2237,7 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/in/case-studies/sun-pharma-tildrakizumab-usfda-warning-letter-audit/">
-<span>Audit</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Audit</span> <span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -2249,7 +2249,7 @@
 <div class="flex items-center justify-between">
 <div>
 <span class="text-[11px] font-mono font-bold text-[#991B1B] uppercase tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">query_stats</span> 60-Second Market Pulse
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">query_stats</span> 60-Second Market Pulse
             </span>
 <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] mt-0.5">
               Quarterly Earnings Dossiers
@@ -2326,7 +2326,7 @@
 <!-- 3D Mini Isometric Icon Pill -->
 <div class="flex items-center gap-2">
 <div class="w-9 h-9 rounded-lg bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#991B1B] shadow-xs">
-<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">account_tree</span>
 </div>
 <span class="px-2 py-0.5 bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] font-mono text-[10px] rounded uppercase font-semibold">Track 01 • Beginner</span>
 </div>
@@ -2347,7 +2347,7 @@
 <span class="font-mono text-[11px] text-[#15803D] font-semibold uppercase">100% Unlocked</span>
 <a class="min-h-[44px] px-2 font-mono text-[11px] uppercase text-[#991B1B] font-bold flex items-center gap-1 hover:underline" href="/learn/financial-statement-forensics/">
 <span>Start Track</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2358,7 +2358,7 @@
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
 <div class="w-9 h-9 rounded-lg bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#1E3A8A] shadow-xs">
-<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">query_stats</span>
 </div>
 <span class="px-2 py-0.5 bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] font-mono text-[10px] rounded uppercase font-semibold">Track 02 • Intermediate</span>
 </div>
@@ -2379,7 +2379,7 @@
 <span class="font-mono text-[11px] text-[#524E4A] uppercase">Active Track</span>
 <a class="min-h-[44px] px-2 font-mono text-[11px] uppercase text-[#991B1B] font-bold flex items-center gap-1 hover:underline" href="/learn/valuation-dcf-modeling/">
 <span>Resume Track</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2390,7 +2390,7 @@
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
 <div class="w-9 h-9 rounded-lg bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#D97706] shadow-xs">
-<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">bar_chart</span>
 </div>
 <span class="px-2 py-0.5 bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] font-mono text-[10px] rounded uppercase font-semibold">Track 03 • Advanced</span>
 </div>
@@ -2411,7 +2411,7 @@
 <span class="font-mono text-[11px] text-[#524E4A] uppercase">Active Track</span>
 <a class="min-h-[44px] px-2 font-mono text-[11px] uppercase text-[#991B1B] font-bold flex items-center gap-1 hover:underline" href="/learn/capital-allocation-moats/">
 <span>Start Track</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2422,7 +2422,7 @@
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
 <div class="w-9 h-9 rounded-lg bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#7F1D1D] shadow-xs">
-<span class="material-symbols-outlined text-[20px]">token</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">token</span>
 </div>
 <span class="px-2 py-0.5 bg-[#FFD9DD] text-[#7F1D1D] font-mono text-[10px] rounded uppercase font-semibold">Track 04 • Institutional</span>
 </div>
@@ -2443,7 +2443,7 @@
 <span class="font-mono text-[11px] text-[#524E4A] uppercase">Active Track</span>
 <a class="min-h-[44px] px-2 font-mono text-[11px] uppercase text-[#991B1B] font-bold flex items-center gap-1 hover:underline" href="/learn/special-situations-ipo/">
 <span>Start Track</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2455,7 +2455,7 @@
 <div class="flex items-center justify-between">
 <div>
 <span class="text-[11px] font-mono font-bold text-[#991B1B] uppercase tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">radar</span> Statutory DRHP Risk Radar
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">radar</span> Statutory DRHP Risk Radar
             </span>
 <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] mt-0.5">
               Live IPO Watchlist &amp; Gray Market Forensics
@@ -2463,7 +2463,7 @@
 </div>
 <a class="text-xs font-mono font-bold text-[#1D4ED8] hover:underline flex items-center gap-1" href="/in/ipo/">
 <span>View All IPOs</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
@@ -2478,7 +2478,7 @@
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/ipo/zetwerk/">
 <span>Read DRHP Audit</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2492,7 +2492,7 @@
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/ipo/jio-platforms/">
 <span>Read DRHP Audit</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2506,7 +2506,7 @@
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/ipo/tonbo-imaging/">
 <span>Read DRHP Audit</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2520,7 +2520,7 @@
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/ipo/phonepe/">
 <span>Read DRHP Audit</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2530,7 +2530,7 @@
 <div class="flex items-center justify-between">
 <div>
 <span class="text-[11px] font-mono font-bold text-[#991B1B] uppercase tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">stars</span> Institutional Whale Radar
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">stars</span> Institutional Whale Radar
             </span>
 <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] mt-0.5">
               Superstar Investor Portfolios &amp; Bulk Deals
@@ -2538,7 +2538,7 @@
 </div>
 <a class="text-xs font-mono font-bold text-[#1D4ED8] hover:underline flex items-center gap-1" href="/in/superstar-portfolios/">
 <span>Explore All Portfolios</span>
-<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -2548,11 +2548,11 @@
 <img alt="Radhakishan Damani" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=200&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Radhakishan Damani</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹145000.00 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹1,45,000 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/radhakishan-damani/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2561,11 +2561,11 @@
 <img alt="Vijay Kedia" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&amp;w=200&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Vijay Kedia</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹1450.00 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹1,450 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/vijay-kedia/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2574,11 +2574,11 @@
 <img alt="Warren Buffett (Berkshire)" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&amp;w=200&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Warren Buffett (Berkshire)</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2827539.00 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Personal Net Worth: ₹14.64L Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/warren-buffett-berkshire-hathaway/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2587,11 +2587,11 @@
 <img alt="Rekha Jhunjhunwala" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Rekha Jhunjhunwala</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹60962.00 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹60,962 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/rekha-jhunjhunwala/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2600,11 +2600,11 @@
 <img alt="Mukul Agrawal" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Mukul Agrawal</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹9162.00 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹9,162 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/mukul-agrawal/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2613,11 +2613,11 @@
 <img alt="Ashish Kacholia" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Ashish Kacholia</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2979.52 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2,980 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/ashish-kacholia/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2626,11 +2626,11 @@
 <img alt="Madhusudan Kela" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Madhusudan Kela</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2567.40 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2,567 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/madhusudan-kela/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2639,11 +2639,11 @@
 <img alt="Sunil Singhania" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Sunil Singhania</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2176.12 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹2,176 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/sunil-singhania/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 <div class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg flex flex-col justify-between">
@@ -2652,11 +2652,11 @@
 <img alt="Dolly Khanna" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&amp;auto=format&amp;fit=crop"/>
 </div>
 <h4 class="font-serif font-bold text-sm text-[#1C1917] truncate">Dolly Khanna</h4>
-<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹325.59 Cr</p>
+<p class="text-[11px] font-mono text-[#524E4A]">Net Worth: ₹326 Cr</p>
 </div>
 <a class="mt-2 text-[10px] font-mono uppercase font-bold text-[#991B1B] hover:underline flex items-center gap-0.5" href="/in/superstar-portfolios/dolly-khanna/">
 <span>View Holdings</span>
-<span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </div>
@@ -2673,43 +2673,43 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/warren-buffett-berkshire-hathaway/">
 <span>Warren Buffett Net Worth in Indian Rupees &amp; Portfolio</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/updates/berkshire-hathaway-share-price-in-inr-post-warren-buffett-indian-investors/">
 <span>Berkshire Hathaway Share Price in Indian Rupees</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/radhakishan-damani/">
 <span>Radhakishan Damani Latest NSE Portfolio</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/vijay-kedia/">
 <span>Vijay Kedia Latest Portfolio Stock List</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/rekha-jhunjhunwala/">
 <span>Rekha Jhunjhunwala Q2 FY27 Holdings &amp; Estate Audit</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/mukul-agrawal/">
 <span>Mukul Agrawal Latest Portfolio &amp; New Buys (Sep 2026)</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/ashish-kacholia/">
 <span>Ashish Kacholia Latest Portfolio &amp; Buys (Q2 FY27)</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/madhusudan-kela/">
 <span>Madhusudan Kela Concentrated Portfolio (Q2 FY27)</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/sunil-singhania/">
 <span>Sunil Singhania (Abakkus) Q2 FY27 Holdings</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 <a class="p-3 bg-[#FAF8F5] border border-[#9E9890] rounded-lg hover:border-[#991B1B] transition-colors flex items-center justify-between gap-2 font-semibold text-[#1C1917]" href="/in/superstar-portfolios/dolly-khanna/">
 <span>Dolly Khanna Q2 FY27 Active Portfolio (₹325.59 Cr)</span>
-<span class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0">arrow_forward</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#991B1B] shrink-0" data-nosnippet="">arrow_forward</span>
 </a>
 </div>
 </section>
@@ -2717,7 +2717,7 @@
 <section class="bg-[#F5F2EB] border border-[#9E9890] rounded-xl p-5 sm:p-6 flex flex-col gap-4">
 <div>
 <span class="text-[11px] font-mono font-bold text-[#991B1B] uppercase tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">calculate</span> Analytical Instruments
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">calculate</span> Analytical Instruments
           </span>
 <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] mt-0.5">
             Forensic Calculators
@@ -2732,7 +2732,7 @@
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/common-size-ratio-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">analytics</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">analytics</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2744,14 +2744,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Audit Ratios <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Audit Ratios <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 1: Stock Profit Calculator -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/stock-profit-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">payments</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">payments</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2763,14 +2763,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Calculate <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Calculate <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 1b: 2-Stage DCF Valuation Calculator -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/dcf-valuation-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">account_balance_wallet</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2782,14 +2782,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Value Stock <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Value Stock <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 2 (Statutory Brokerage / STT Calculator) -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/brokerage-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#991B1B] group-hover:bg-[#991B1B] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">currency_rupee</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">currency_rupee</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2801,14 +2801,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Launch <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Launch <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 3 -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/sip-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">trending_up</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2820,14 +2820,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Calculate <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Calculate <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 4 -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/position-size-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#7F1D1D] group-hover:bg-[#7F1D1D] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">shield</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">shield</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2839,14 +2839,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Size Trade <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Size Trade <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 5: Altman Z-Score -->
 <a class="bg-white border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#D97706] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/learn/financial-statement-forensics/altman-z-score-calculator/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-[#F5F2EB] border border-[#9E9890] flex items-center justify-center text-[#1E3A8A] group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">health_and_safety</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">health_and_safety</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2858,14 +2858,14 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#1D4ED8] font-semibold uppercase flex items-center gap-0.5">
-              Audit Solvency <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Audit Solvency <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 <!-- Calc 6: All Financial Tools Directory -->
 <a class="bg-[#FAF8F5] border border-[#9E9890] rounded-lg p-3.5 shadow-sm hover:border-[#991B1B] hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group min-h-[140px]" href="/tools/">
 <div class="flex flex-col gap-2">
 <div class="w-8 h-8 rounded bg-white border border-[#9E9890] flex items-center justify-center text-[#991B1B] group-hover:bg-[#991B1B] group-hover:text-white transition-colors">
-<span class="material-symbols-outlined text-[18px]">apps</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">apps</span>
 </div>
 <div>
 <h4 class="text-[13px] font-bold text-[#1C1917] leading-tight font-sans">
@@ -2877,13 +2877,13 @@
 </div>
 </div>
 <span class="font-mono text-[10px] text-[#991B1B] font-semibold uppercase flex items-center gap-0.5">
-              Open Suite <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+              Open Suite <span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">arrow_forward</span>
 </span>
 </a>
 </div>
 <!-- Regulatory Note Strip -->
 <div class="bg-white border border-[#9E9890] rounded-lg p-3 flex items-center gap-2.5">
-<span class="material-symbols-outlined text-[#991B1B] text-[18px] shrink-0">info</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#991B1B] text-[18px] shrink-0" data-nosnippet="">info</span>
 <p class="text-[12px] text-[#524E4A] leading-snug">
             All models use non-discretionary statutory formulas. No affiliate revenue or referral kickbacks.
           </p>
@@ -2899,7 +2899,7 @@
 <div class="bg-[#1C1917] text-[#FAF8F5] rounded-xl p-5 shadow-md flex flex-col gap-3.5 relative overflow-hidden border border-stone-800">
 <div class="flex items-center justify-between">
 <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1D4ED8] text-white font-mono text-[10px] font-semibold tracking-wide uppercase">
-<span class="material-symbols-outlined text-[13px]">bolt</span> Morning Briefing
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">bolt</span> Morning Briefing
             </span>
 <span class="font-mono text-[11px] text-[#A8A29E] flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-[#15803D] inline-block animate-ping"></span>
@@ -2916,14 +2916,14 @@
 </div>
 <a class="min-h-[44px] bg-[#1D4ED8] hover:bg-blue-700 text-white font-mono text-[11px] uppercase tracking-wider font-semibold rounded-lg flex items-center justify-center gap-2 transition-all shadow-sm" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
 <span>Join Free Telegram Channel</span>
-<span class="material-symbols-outlined text-[15px]">north_east</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">north_east</span>
 </a>
 </div>
 <!-- WIDGET B — Demat KYC Help Desk Card (#FFFFFF with 4px amber-gold left border) -->
 <div class="bg-white border border-[#9E9890] border-l-4 border-l-[#D97706] rounded-xl p-5 shadow-sm flex flex-col gap-3">
 <div class="flex items-center justify-between">
 <span class="font-mono text-[10px] uppercase font-bold text-[#D97706] tracking-wider flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">support_agent</span> KYC Help Desk
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">support_agent</span> KYC Help Desk
             </span>
 <span class="font-mono text-[10px] text-[#524E4A] bg-[#F5F2EB] px-1.5 py-0.5 rounded">Free Support</span>
 </div>
@@ -2939,21 +2939,21 @@
           </p>
 <ul class="text-[12px] text-[#1C1917] space-y-1.5 font-sans pt-1 border-t border-[#9E9890]">
 <li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#15803D] text-[16px]">check_circle</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#15803D] text-[16px]" data-nosnippet="">check_circle</span>
 <span>Compare Zero-Brokerage vs Flat ₹20</span>
 </li>
 <li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#15803D] text-[16px]">check_circle</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#15803D] text-[16px]" data-nosnippet="">check_circle</span>
 <span>Direct CDSL/NSDL statement reconciliation</span>
 </li>
 <li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#15803D] text-[16px]">check_circle</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#15803D] text-[16px]" data-nosnippet="">check_circle</span>
 <span>Independent KYC re-verification assistance</span>
 </li>
 </ul>
 <div class="grid grid-cols-2 gap-2 pt-1">
 <a class="min-h-[44px] bg-[#25D366] hover:bg-[#20BD5A] text-white text-[11px] font-mono font-semibold uppercase rounded-md flex items-center justify-center gap-1 transition-all shadow-2xs" href="https://wa.me/919999999999?text=Hi%2C%20I%20need%20help%20verifying%20my%20Demat%20KYC" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[15px]">chat</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">chat</span>
 <span>WhatsApp KYC</span>
 </a>
 <a class="min-h-[44px] bg-[#F5F2EB] border border-[#9E9890] hover:bg-stone-200 text-[#1C1917] text-[11px] font-mono font-semibold uppercase rounded-md flex items-center justify-center gap-1 transition-all" href="/in/demat-desk/">
@@ -2965,7 +2965,7 @@
 <div class="bg-white border border-[#9E9890] rounded-xl p-5 shadow-sm flex flex-col gap-3">
 <div class="flex items-center justify-between pb-2 border-b border-[#9E9890]">
 <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#991B1B] flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">trending_up</span> Trending Dossiers
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">trending_up</span> Trending Dossiers
             </span>
 <span class="font-mono text-[10px] text-[#524E4A]">Last 48 Hours</span>
 </div>
@@ -3037,7 +3037,7 @@
 ======================================================== -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 mb-12">
 <div class="p-4 sm:p-5 bg-[#FEF3C7] border border-amber-300 rounded-xl text-[#1C1917] flex items-start gap-3.5 shadow-sm">
-<span class="material-symbols-outlined text-[#991B1B] text-[24px] shrink-0 mt-0.5">shield</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#991B1B] text-[24px] shrink-0 mt-0.5" data-nosnippet="">shield</span>
 <div class="flex flex-col gap-1 text-[13px] leading-relaxed">
 <p>
 <strong class="font-bold text-[#7F1D1D]">Regulatory &amp; SEBI Disclaimer:</strong> StockUnboxed is an independent financial education, forensic business history, and public regulatory data aggregation platform. We are <strong>NOT</strong> a SEBI-registered Investment Adviser (RIA) or Research Analyst (RA). Nothing on this platform constitutes a stock tip, recommendation, buy/sell signal, or price target. All historical financials and forensic case studies are derived directly from official BSE, NSE, and Ministry of Corporate Affairs public filings for academic research only.
@@ -3048,26 +3048,26 @@
 <!-- ========================================================
      MOBILE BOTTOM TAB BAR (Hidden on desktop: md:hidden)
 ======================================================== -->
-<nav class="md:hidden fixed bottom-0 inset-x-0 z-50 pb-safe bg-white/95 backdrop-blur-xl border-t border-[#9E9890] shadow-lg">
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-50 pb-safe bg-white/95 backdrop-blur-xl border-t border-[#9E9890] shadow-lg" data-nosnippet="">
 <div class="flex justify-around items-center h-14 px-2 max-w-lg mx-auto">
 <a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-[#991B1B] font-semibold transition-colors" href="/in/">
-<span class="material-symbols-outlined text-[20px]">home</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">home</span>
 <span class="font-mono text-[10px] tracking-tight">Home</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-[#524E4A] hover:text-[#1C1917] transition-colors" href="/in/case-studies/">
-<span class="material-symbols-outlined text-[20px]">description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">description</span>
 <span class="font-mono text-[10px] tracking-tight">Audits</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-[#524E4A] hover:text-[#1C1917] transition-colors" href="/learn/">
-<span class="material-symbols-outlined text-[20px]">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">school</span>
 <span class="font-mono text-[10px] tracking-tight">Learn</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-[#524E4A] hover:text-[#1C1917] transition-colors" href="/in/market-data/">
-<span class="material-symbols-outlined text-[20px]">monitoring</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">monitoring</span>
 <span class="font-mono text-[10px] tracking-tight">Markets</span>
 </a>
 <a class="flex flex-col items-center justify-center gap-0.5 min-w-[44px] min-h-[44px] text-[#524E4A] hover:text-[#1C1917] transition-colors" href="/tools/brokerage-calculator/">
-<span class="material-symbols-outlined text-[20px]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">calculate</span>
 <span class="font-mono text-[10px] tracking-tight">Tools</span>
 </a>
 </div>
@@ -3092,7 +3092,7 @@
 <!-- High-Contrast Regulatory Footer -->
 <div role="contentinfo">
 <!-- Stitch Editorial Paper Footer (Option 3 Financial Theme: #F5F2EB Paper, #9E9890 Strong Borders) -->
-<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12">
+<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12" data-nosnippet="">
 <div class="max-w-7xl mx-auto space-y-8">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
@@ -3136,7 +3136,7 @@
         </p>
 <div class="pt-1">
 <a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D4ED8] text-white font-mono text-[11px] uppercase rounded hover:bg-blue-700 transition-colors" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[13px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">send</span>
 <span>Join Research Telegram</span>
 <span class="text-[10px]">↗</span>
 </a>
@@ -3170,15 +3170,15 @@
 </div>
 <!-- Privacy Cookie Consent Banner -->
 <!-- EXACT STITCH GDPR / DPDPA / CCPA COMPLIANT FLOATING CARD COOKIE CONSENT BANNER -->
-<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
+<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
 <!-- Top Row: Icon + Title + Close Button -->
 <div class="flex items-start justify-between gap-3">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]">cookie</span>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]" data-nosnippet="">cookie</span>
 <h3 class="font-serif text-[15px] font-bold text-on-surface text-[#1C1917]">Data Privacy &amp; Statutory Regulatory Storage</h3>
 </div>
 <button aria-label="Dismiss cookie dialogue" class="text-text-secondary text-[#524E4A] hover:text-on-surface hover:text-[#1C1917] min-w-[32px] min-h-[32px] flex items-center justify-center rounded cursor-pointer transition-colors" data-x-on-click="localStorage.setItem('stockunboxed_cookie_consent', 'dismissed'); showConsent = false" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">close</span>
 </button>
 </div>
 <!-- Description Body -->

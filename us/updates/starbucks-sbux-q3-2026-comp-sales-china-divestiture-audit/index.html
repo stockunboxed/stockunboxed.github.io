@@ -168,7 +168,7 @@
 </div>
 <!-- WCAG 2.2.2 Pause Button (Min 44x44px target area) -->
 <button aria-label="Pause Live Ticker animation" class="shrink-0 min-w-[44px] min-h-[44px] -my-1 -mr-2 px-2.5 flex items-center justify-center text-[#A8A29E] hover:text-white bg-stone-900 border-l border-stone-800 transition-colors cursor-pointer" data-x-on-click="togglePause()" id="ticker-pause-btn" title="Pause Ticker (WCAG 2.2.2)" type="button">
-<span class="material-symbols-outlined text-[17px]" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]" data-nosnippet="" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
 <span class="font-mono text-[11px] ml-1 hidden sm:inline" data-x-text="isPaused ? 'Play' : 'Pause'" id="pause-text">Pause</span>
 </button>
 </div>
@@ -227,13 +227,13 @@
 <!-- Primary Sticky Header Navigation -->
 <div role="banner">
 <!-- MAIN DESKTOP / MOBILE GLOBAL NAVIGATION (64px) -->
-<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-x-data="{ mobileMenuOpen: false }">
+<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-nosnippet="" data-x-data="{ mobileMenuOpen: false }">
 <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 <!-- Brand Wordmark & Switcher -->
 <div class="flex items-center gap-3 shrink-0">
 <!-- Mobile hamburger (min 44x44px target) -->
 <button aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1C1917] hover:text-[#991B1B] transition-colors" data-x-bind-aria-expanded="mobileMenuOpen.toString()" data-x-on-click="mobileMenuOpen = !mobileMenuOpen" type="button">
-<span class="material-symbols-outlined text-[24px]" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]" data-nosnippet="" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="/us/">
 <div class="w-8 h-8 rounded bg-[#991B1B] text-white flex items-center justify-center font-bold font-mono text-base shadow-sm group-hover:bg-[#7F1D1D] transition-colors">
@@ -254,13 +254,13 @@
 <img alt="United States" class="w-5 h-3.5 object-cover rounded-[2px] shadow-2xs border border-stone-300 shrink-0 inline-block" onerror="this.onerror=null; this.src='https://flagcdn.com/us.svg';" src="../../../static/flags/us.svg"/>
 <span class="sr-only">🇺🇸</span>
 <span class="font-bold tracking-tight text-[#1C1917]">United States</span>
-<span class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-nosnippet="" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
 </button>
 <!-- Dropdown Menu -->
 <div class="absolute left-0 mt-1.5 w-60 bg-white border border-[#9E9890] rounded-lg shadow-xl py-1 z-50 text-xs font-sans divide-y divide-[#E7E5E4]" data-x-cloak="" data-x-show="countryOpen" data-x-transition-enter="transition ease-out duration-100" data-x-transition-enter-end="opacity-100 scale-100 translate-y-0" data-x-transition-enter-start="opacity-0 scale-95 -translate-y-1" data-x-transition-leave="transition ease-in duration-75" data-x-transition-leave-end="opacity-0 scale-95 -translate-y-1" data-x-transition-leave-start="opacity-100 scale-100 translate-y-0" style="display: none;">
 <div class="px-3 py-1.5 bg-[#FAF8F5] text-[10px] font-mono font-bold text-[#524E4A] uppercase tracking-wider flex items-center justify-between">
 <span>Market Editions</span>
-<span class="material-symbols-outlined text-[13px] text-stone-400">public</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px] text-stone-400" data-nosnippet="">public</span>
 </div>
 <div class="py-1">
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/">
@@ -283,14 +283,14 @@
 <span class="font-medium text-xs text-[#1C1917]">United States <span class="text-[11px] font-mono text-stone-500 font-normal">(US)</span></span>
 <span class="sr-only">🇺🇸 US</span>
 </div>
-<span class="material-symbols-outlined text-[14px] text-[#991B1B]">check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-[#991B1B]" data-nosnippet="">check</span>
 </a>
 </div>
 </div>
 </div>
 </div>
 <!-- Center Editorial Navigation Links (Desktop) -->
-<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]">
+<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]" data-nosnippet="">
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/us/case-studies/">
         Case Studies
       </a>
@@ -311,13 +311,13 @@
 <div class="flex items-center gap-2.5 sm:gap-3">
 <!-- Search Pill / Ctrl+K Input -->
 <a class="hidden md:flex items-center gap-2 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] px-3 py-1.5 rounded-lg text-[#524E4A] text-[12px] font-sans shadow-sm transition-all min-h-[44px]" href="/search/">
-<span class="material-symbols-outlined text-[16px] text-[#524E4A]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A]" data-nosnippet="">search</span>
 <span>Search balance sheets, tickers...</span>
 <kbd class="ml-2 font-mono text-[10px] bg-[#F5F2EB] border border-[#9E9890] px-1.5 py-0.5 rounded text-[#524E4A]">⌘K</kbd>
 </a>
 <!-- Mobile search icon (44px target) -->
 <a aria-label="Search" class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#524E4A] hover:text-[#1C1917]" href="/search/">
-<span class="material-symbols-outlined text-[22px]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-nosnippet="">search</span>
 </a>
 <!-- Telegram Cobalt CTA (Conditional by Country Feature Flag) -->
 <!-- Superstar icon pill (44px target) -->
@@ -349,35 +349,35 @@
 </div>
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/case-studies/">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]">description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#991B1B]" data-nosnippet="">description</span>
 <span>Forensic Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
-<span class="material-symbols-outlined text-[18px] text-[#1E3A8A]">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1E3A8A]" data-nosnippet="">school</span>
 <span>Learn Tracks</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/market-data/">
-<span class="material-symbols-outlined text-[18px] text-[#15803D]">monitoring</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#15803D]" data-nosnippet="">monitoring</span>
 <span>Market Data Terminal</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">receipt_long</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">receipt_long</span>
 <span>IPO Tracker</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/sip-calculator/">
-<span class="material-symbols-outlined text-[18px] text-[#7F1D1D]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#7F1D1D]" data-nosnippet="">calculate</span>
 <span>Calculators</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/brokers/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">compare</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">compare</span>
 <span>Broker Audit &amp; Demat</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/superstar-portfolios/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">stars</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">stars</span>
 <span>Superstar Portfolios</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B]" href="/glossary/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">menu_book</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">menu_book</span>
 <span>A-Z Financial Glossary</span>
 </a>
 </div>
@@ -425,7 +425,7 @@
 </div>
 <div class="flex items-center gap-2 shrink-0">
 <button class="px-3 py-1.5 bg-well border border-border-strong text-on-surface text-label-caps font-label-caps uppercase hover:bg-surface-container-high transition-colors flex items-center gap-1.5 cursor-pointer" onclick="window.print()" type="button">
-<span class="material-symbols-outlined text-[16px]">print</span> Print Audit
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">print</span> Print Audit
         </button>
 </div>
 </div>
@@ -436,7 +436,7 @@
 <!-- 60-Second Executive Summary Callout (Parchment Paper #FEF3C7) -->
 <div class="bg-[#FEF3C7] border border-amber-300 border-l-4 border-l-[#D97706] p-6 shadow-xs flex flex-col gap-3">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-amber-900 text-[20px]">lightbulb</span>
+<span aria-hidden="true" class="material-symbols-outlined text-amber-900 text-[20px]" data-nosnippet="">lightbulb</span>
 <span class="font-label-caps text-label-caps uppercase text-amber-950 font-bold tracking-wider">
               60-SECOND EARNINGS DOSSIER
             </span>
@@ -580,7 +580,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 1 ? null : 1)" type="button">
 <span>How did Starbucks perform in comparable store sales in Q3 FY26?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 1" data-x-transition="">
                 Global comparable store sales rose 7.9%, driven by a 4.2% increase in customer transactions and a 3.5% increase in average ticket size.
@@ -589,7 +589,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 2 ? null : 2)" type="button">
 <span>What is Starbucks' global store count as of Q3 FY26?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 2 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 2 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 2" data-x-transition="">
                 Starbucks operated 41,304 stores across 86 global markets, with 16,933 locations in the United States and 67% of global stores licensed.
@@ -598,7 +598,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 3 ? null : 3)" type="button">
 <span>Why did consolidated revenue dip 1% despite 7.9% comp growth?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 3 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 3 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 3" data-x-transition="">
                 Consolidated net revenue was $9.3B (-1% YoY) due to the structural reclassification of the Starbucks China retail operations from company-owned to licensed.
@@ -607,7 +607,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 4 ? null : 4)" type="button">
 <span>How much debt did Starbucks retire during the quarter?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 4 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 4 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 4" data-x-transition="">
                 Starbucks executed cash tender offers retiring approximately $1.3B of outstanding senior notes using liquidity generated from strategic international restructuring.
@@ -644,7 +644,7 @@
             Get instant tabular breakdowns of quarterly revenue, EBIT, and debt shifts the minute companies file on BSE/NSE.
           </p>
 <a class="w-full min-h-[44px] bg-[#1D4ED8] hover:bg-blue-800 text-white font-headline-sm text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-blue-900 shadow-xs" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[16px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">send</span>
 <span>Join Free Telegram Desk ↗</span>
 </a>
 </div>
@@ -655,7 +655,7 @@
 <!-- High-Contrast Regulatory Footer -->
 <div role="contentinfo">
 <!-- Stitch Editorial Paper Footer (Option 3 Financial Theme: #F5F2EB Paper, #9E9890 Strong Borders) -->
-<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12">
+<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12" data-nosnippet="">
 <div class="max-w-7xl mx-auto space-y-8">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
@@ -726,15 +726,15 @@
 </div>
 <!-- Privacy Cookie Consent Banner -->
 <!-- EXACT STITCH GDPR / DPDPA / CCPA COMPLIANT FLOATING CARD COOKIE CONSENT BANNER -->
-<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
+<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
 <!-- Top Row: Icon + Title + Close Button -->
 <div class="flex items-start justify-between gap-3">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]">cookie</span>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]" data-nosnippet="">cookie</span>
 <h3 class="font-serif text-[15px] font-bold text-on-surface text-[#1C1917]">Data Privacy &amp; Statutory Regulatory Storage</h3>
 </div>
 <button aria-label="Dismiss cookie dialogue" class="text-text-secondary text-[#524E4A] hover:text-on-surface hover:text-[#1C1917] min-w-[32px] min-h-[32px] flex items-center justify-center rounded cursor-pointer transition-colors" data-x-on-click="localStorage.setItem('stockunboxed_cookie_consent', 'dismissed'); showConsent = false" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">close</span>
 </button>
 </div>
 <!-- Description Body -->

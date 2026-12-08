@@ -170,7 +170,7 @@
 </div>
 <!-- WCAG 2.2.2 Pause Button (Min 44x44px target area) -->
 <button aria-label="Pause Live Ticker animation" class="shrink-0 min-w-[44px] min-h-[44px] -my-1 -mr-2 px-2.5 flex items-center justify-center text-[#A8A29E] hover:text-white bg-stone-900 border-l border-stone-800 transition-colors cursor-pointer" data-x-on-click="togglePause()" id="ticker-pause-btn" title="Pause Ticker (WCAG 2.2.2)" type="button">
-<span class="material-symbols-outlined text-[17px]" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]" data-nosnippet="" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
 <span class="font-mono text-[11px] ml-1 hidden sm:inline" data-x-text="isPaused ? 'Play' : 'Pause'" id="pause-text">Pause</span>
 </button>
 </div>
@@ -229,13 +229,13 @@
 <!-- Primary Sticky Header Navigation -->
 <div role="banner">
 <!-- MAIN DESKTOP / MOBILE GLOBAL NAVIGATION (64px) -->
-<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-x-data="{ mobileMenuOpen: false }">
+<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-nosnippet="" data-x-data="{ mobileMenuOpen: false }">
 <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 <!-- Brand Wordmark & Switcher -->
 <div class="flex items-center gap-3 shrink-0">
 <!-- Mobile hamburger (min 44x44px target) -->
 <button aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1C1917] hover:text-[#991B1B] transition-colors" data-x-bind-aria-expanded="mobileMenuOpen.toString()" data-x-on-click="mobileMenuOpen = !mobileMenuOpen" type="button">
-<span class="material-symbols-outlined text-[24px]" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]" data-nosnippet="" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="/us/">
 <div class="w-8 h-8 rounded bg-[#991B1B] text-white flex items-center justify-center font-bold font-mono text-base shadow-sm group-hover:bg-[#7F1D1D] transition-colors">
@@ -256,13 +256,13 @@
 <img alt="United States" class="w-5 h-3.5 object-cover rounded-[2px] shadow-2xs border border-stone-300 shrink-0 inline-block" onerror="this.onerror=null; this.src='https://flagcdn.com/us.svg';" src="../../../static/flags/us.svg"/>
 <span class="sr-only">🇺🇸</span>
 <span class="font-bold tracking-tight text-[#1C1917]">United States</span>
-<span class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-nosnippet="" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
 </button>
 <!-- Dropdown Menu -->
 <div class="absolute left-0 mt-1.5 w-60 bg-white border border-[#9E9890] rounded-lg shadow-xl py-1 z-50 text-xs font-sans divide-y divide-[#E7E5E4]" data-x-cloak="" data-x-show="countryOpen" data-x-transition-enter="transition ease-out duration-100" data-x-transition-enter-end="opacity-100 scale-100 translate-y-0" data-x-transition-enter-start="opacity-0 scale-95 -translate-y-1" data-x-transition-leave="transition ease-in duration-75" data-x-transition-leave-end="opacity-0 scale-95 -translate-y-1" data-x-transition-leave-start="opacity-100 scale-100 translate-y-0" style="display: none;">
 <div class="px-3 py-1.5 bg-[#FAF8F5] text-[10px] font-mono font-bold text-[#524E4A] uppercase tracking-wider flex items-center justify-between">
 <span>Market Editions</span>
-<span class="material-symbols-outlined text-[13px] text-stone-400">public</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px] text-stone-400" data-nosnippet="">public</span>
 </div>
 <div class="py-1">
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/">
@@ -285,14 +285,14 @@
 <span class="font-medium text-xs text-[#1C1917]">United States <span class="text-[11px] font-mono text-stone-500 font-normal">(US)</span></span>
 <span class="sr-only">🇺🇸 US</span>
 </div>
-<span class="material-symbols-outlined text-[14px] text-[#991B1B]">check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-[#991B1B]" data-nosnippet="">check</span>
 </a>
 </div>
 </div>
 </div>
 </div>
 <!-- Center Editorial Navigation Links (Desktop) -->
-<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]">
+<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]" data-nosnippet="">
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/us/case-studies/">
         Case Studies
       </a>
@@ -313,13 +313,13 @@
 <div class="flex items-center gap-2.5 sm:gap-3">
 <!-- Search Pill / Ctrl+K Input -->
 <a class="hidden md:flex items-center gap-2 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] px-3 py-1.5 rounded-lg text-[#524E4A] text-[12px] font-sans shadow-sm transition-all min-h-[44px]" href="/search/">
-<span class="material-symbols-outlined text-[16px] text-[#524E4A]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A]" data-nosnippet="">search</span>
 <span>Search balance sheets, tickers...</span>
 <kbd class="ml-2 font-mono text-[10px] bg-[#F5F2EB] border border-[#9E9890] px-1.5 py-0.5 rounded text-[#524E4A]">⌘K</kbd>
 </a>
 <!-- Mobile search icon (44px target) -->
 <a aria-label="Search" class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#524E4A] hover:text-[#1C1917]" href="/search/">
-<span class="material-symbols-outlined text-[22px]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-nosnippet="">search</span>
 </a>
 <!-- Telegram Cobalt CTA (Conditional by Country Feature Flag) -->
 <!-- Superstar icon pill (44px target) -->
@@ -351,35 +351,35 @@
 </div>
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/case-studies/">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]">description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#991B1B]" data-nosnippet="">description</span>
 <span>Forensic Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
-<span class="material-symbols-outlined text-[18px] text-[#1E3A8A]">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1E3A8A]" data-nosnippet="">school</span>
 <span>Learn Tracks</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/market-data/">
-<span class="material-symbols-outlined text-[18px] text-[#15803D]">monitoring</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#15803D]" data-nosnippet="">monitoring</span>
 <span>Market Data Terminal</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">receipt_long</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">receipt_long</span>
 <span>IPO Tracker</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/sip-calculator/">
-<span class="material-symbols-outlined text-[18px] text-[#7F1D1D]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#7F1D1D]" data-nosnippet="">calculate</span>
 <span>Calculators</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/brokers/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">compare</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">compare</span>
 <span>Broker Audit &amp; Demat</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/superstar-portfolios/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">stars</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">stars</span>
 <span>Superstar Portfolios</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B]" href="/glossary/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">menu_book</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">menu_book</span>
 <span>A-Z Financial Glossary</span>
 </a>
 </div>
@@ -390,7 +390,7 @@
 <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
 <!-- BREADCRUMB & TAXONOMY BAR -->
 <div class="flex flex-wrap items-center justify-between gap-3 pb-4">
-<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[#524E4A]">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-[12px] text-[#524E4A]" data-nosnippet="">
 <a class="hover:text-[#991B1B] transition-colors underline-offset-2 hover:underline" href="/us/">Terminal Home</a>
 <span class="text-[#9E9890]">/</span>
 <a class="hover:text-[#991B1B] transition-colors underline-offset-2 hover:underline" href="/us/case-studies/">Forensic Audits</a>
@@ -420,10 +420,10 @@
             NYSE
           </span>
 <span aria-label="100 percent verified regulatory filing grounded" class="bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/30 font-mono text-[11px] font-semibold px-2 py-0.5 flex items-center gap-1" role="img">
-<span class="material-symbols-outlined text-[13px]">verified</span> 100% Filing Grounded
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">verified</span> 100% Filing Grounded
           </span>
 <span class="text-[#524E4A] font-mono text-[11px] flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]" data-nosnippet="">schedule</span>
             8 Min Technical Read
           </span>
 </div>
@@ -444,14 +444,14 @@
 </div>
 <div class="flex items-center gap-2">
 <span class="bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/40 font-mono text-[11px] px-2 py-1 flex items-center gap-1 uppercase tracking-wider font-semibold">
-<span class="material-symbols-outlined text-[13px]">verified</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">verified</span>
               Verified SEC Filings
             </span>
 <button class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] p-1.5 text-[#524E4A] hover:text-[#1C1917] transition-colors cursor-pointer" onclick="window.print()" title="Print Ledger" type="button">
-<span class="material-symbols-outlined text-[18px]">print</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">print</span>
 </button>
 <button class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] p-1.5 text-[#524E4A] hover:text-[#1C1917] transition-colors cursor-pointer" onclick="navigator.clipboard.writeText(window.location.href)" title="Share Ledger" type="button">
-<span class="material-symbols-outlined text-[18px]">share</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">share</span>
 </button>
 </div>
 </div>
@@ -471,9 +471,6 @@
 <!-- Foreground Editorial Card Overlay -->
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-[#1C1917]/75 to-transparent flex flex-col justify-end p-6 sm:p-8">
 <div class="flex items-center gap-2 mb-2">
-<span class="bg-[#D97706] text-black font-mono text-[10px] font-extrabold px-2 py-0.5 uppercase tracking-widest">
-                DISCOVER READY 16:9 DOSSIER
-              </span>
 <span class="text-[#A8A29E] font-mono text-[11px]">ARCHIVAL CODE: GOLD-AUDIT</span>
 </div>
 <p class="font-headline text-white text-xl sm:text-2xl font-bold tracking-tight">
@@ -495,26 +492,21 @@
 </div>
 </div>
 <!-- INTERACTIVE ACTION PILL BAR -->
-<div aria-label="Interactive Case Study Tools" class="flex flex-wrap items-center gap-2 sm:gap-3 py-1 font-mono text-xs">
-<button class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-3.5 py-2 rounded-md font-semibold flex items-center gap-2 shadow-sm transition-all cursor-pointer" id="audio-summary-btn" onclick="toggleAudio()" type="button">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]" id="audio-icon">play_circle</span>
-<span id="audio-label">Listen to 90-Sec Audio Summary</span>
-<span class="bg-[#F5F2EB] border border-[#9E9890] text-[#524E4A] px-1.5 py-0.5 rounded text-[10px]" id="audio-timer">01:30</span>
-</button>
+<div aria-label="Interactive Case Study Tools" class="flex flex-wrap items-center gap-2 sm:gap-3 py-1 font-mono text-xs" data-nosnippet="">
 <a class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-3.5 py-2 rounded-md font-semibold flex items-center gap-1.5 shadow-sm transition-all" href="#financial-matrix">
-<span class="material-symbols-outlined text-[17px] text-[#D97706]">table_chart</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px] text-[#D97706]" data-nosnippet="">table_chart</span>
 <span>Financial Matrix</span>
 </a>
 <button class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-3.5 py-2 rounded-md font-semibold flex items-center gap-1.5 shadow-sm transition-all cursor-pointer" id="download-model-pill-btn" onclick="downloadFinancialModelCSV('barrick-gold-all-in-sustaining-costs-aisc')" type="button">
-<span class="material-symbols-outlined text-[17px] text-[#15803D]">download</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px] text-[#15803D]" data-nosnippet="">download</span>
 <span>Download Model (.csv)</span>
 </button>
 <a class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-3.5 py-2 rounded-md font-semibold flex items-center gap-1.5 shadow-sm transition-all" href="https://www.sec.gov/edgar/browse/?CIK=0000756502" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[17px] text-[#1E3A8A]">open_in_new</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px] text-[#1E3A8A]" data-nosnippet="">open_in_new</span>
 <span>SEC EDGAR Filing</span>
 </a>
 <a class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-3.5 py-2 rounded-md font-semibold flex items-center gap-1.5 shadow-sm transition-all" href="#official-citations">
-<span class="material-symbols-outlined text-[17px] text-[#1E3A8A]">fact_check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px] text-[#1E3A8A]" data-nosnippet="">fact_check</span>
 <span>Citations</span>
 </a>
 </div>
@@ -523,7 +515,7 @@
 <div aria-label="Executive Brief" class="bg-[#FEF3C7] p-6 shadow-sm border border-[#FDE68A] relative overflow-hidden" id="exec-brief" style="border-left: 4px solid #D97706;">
 <div class="flex items-center justify-between gap-2 pb-3">
 <span class="font-mono text-xs text-[#92400E] flex items-center gap-1.5 tracking-wider font-extrabold uppercase">
-<span class="material-symbols-outlined text-[17px] text-[#D97706]">bolt</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px] text-[#D97706]" data-nosnippet="">bolt</span>
             60-Second Executive Summary &amp; Forensic Synopsis
           </span>
 <span class="font-mono text-xs text-[#92400E] uppercase tracking-wider font-semibold">
@@ -568,7 +560,7 @@
 </div>
 </div>
 <!-- STICKY IN-PAGE NAVIGATION JUMP BAR -->
-<nav aria-label="Article Sections" class="sticky top-20 z-20 bg-white border border-[#9E9890] shadow-sm py-2 px-3 overflow-x-auto whitespace-nowrap">
+<nav aria-label="Article Sections" class="sticky top-20 z-20 bg-white border border-[#9E9890] shadow-sm py-2 px-3 overflow-x-auto whitespace-nowrap" data-nosnippet="">
 <div class="flex items-center gap-1 font-mono text-[11px] uppercase text-[#524E4A]">
 <span class="px-2 text-[#991B1B] font-bold">NAVIGATE:</span>
 <a class="px-3 py-1.5 hover:bg-[#F5F2EB] hover:text-[#1C1917] transition-colors" href="#forensic-body">1. Forensic Audit</a>
@@ -637,7 +629,7 @@
 <div class="flex items-center gap-3">
 <span class="font-mono text-[11px] text-[#524E4A] uppercase hidden sm:inline">All figures sourced from primary regulatory filings</span>
 <button class="bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] px-2.5 py-1 text-[11px] font-mono font-bold flex items-center gap-1 transition-colors cursor-pointer rounded shadow-2xs" onclick="downloadFinancialModelCSV('barrick-gold-all-in-sustaining-costs-aisc')" type="button">
-<span class="material-symbols-outlined text-[15px] text-[#15803D]">download</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[15px] text-[#15803D]" data-nosnippet="">download</span>
 <span>Raw Model (.csv)</span>
 </button>
 </div>
@@ -763,7 +755,7 @@
 <span class="font-mono text-xs text-[#15803D] uppercase font-bold tracking-wider flex items-center gap-1">
 <span>▲</span> STRUCTURAL MOAT
                 </span>
-<span class="material-symbols-outlined text-[#15803D] text-[20px]">shield</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#15803D] text-[20px]" data-nosnippet="">shield</span>
 </div>
 <h3 class="font-headline text-xl text-[#1C1917] font-bold mb-3">
                 Core Revenue Engines &amp; Business Moat
@@ -791,7 +783,7 @@
 <span class="bg-[#FEE2E2] text-[#B91C1C] border border-[#B91C1C]/40 font-mono text-[10px] uppercase font-bold px-2 py-0.5 flex items-center gap-1 tracking-wider">
 <span>⚠️</span> Risk Flag: Red Alert
                 </span>
-<span class="material-symbols-outlined text-[#B91C1C] text-[20px]">warning</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#B91C1C] text-[20px]" data-nosnippet="">warning</span>
 </div>
 <h3 class="font-headline text-xl text-[#1C1917] font-bold mb-3">
                 Historical Balance Sheet &amp; Industry Risks
@@ -826,7 +818,7 @@
 <span class="font-mono text-xs text-[#FFD9DD] uppercase tracking-wider block font-semibold">Institutional Takeaways</span>
 <h3 class="font-headline text-lg sm:text-xl font-bold">Timeless Lessons for Forensic Analysts</h3>
 </div>
-<span class="material-symbols-outlined text-[28px] opacity-80">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[28px] opacity-80" data-nosnippet="">school</span>
 </div>
 <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
 <div class="flex flex-col gap-2">
@@ -869,7 +861,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 1 ? null : 1)" type="button">
 <span>What is included in All-In Sustaining Costs (AISC)?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B] transition-transform duration-200" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B] transition-transform duration-200" data-nosnippet="" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-1 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 1" data-x-transition="">
               AISC includes direct mining costs, refining, royalties, general corporate G&amp;A, and the sustaining capital expenditures required to maintain current production.
@@ -881,7 +873,7 @@
 <section class="bg-white border border-[#9E9890] shadow-sm p-6" id="official-citations">
 <div class="flex items-center justify-between pb-4">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#991B1B] text-[22px]">fact_check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#991B1B] text-[22px]" data-nosnippet="">fact_check</span>
 <h3 class="font-headline text-lg sm:text-xl text-[#1C1917] font-bold">Primary Regulatory Filing Citations &amp; Audit Trail</h3>
 </div>
 <span class="font-mono text-xs text-[#15803D] border border-[#15803D]/40 bg-[#DCFCE7] px-2 py-0.5 uppercase font-bold">100% Sourced</span>
@@ -897,7 +889,7 @@
 </div>
 <a class="bg-white hover:bg-stone-100 border border-[#9E9890] px-2.5 py-1 text-[#991B1B] text-[11px] font-bold flex items-center gap-1 transition-colors" href="https://www.sec.gov/edgar/browse/?CIK=0000756502" rel="noopener noreferrer" target="_blank">
 <span>View Filing</span>
-<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">open_in_new</span>
 </a>
 </div>
 <div class="p-3 bg-[#F5F2EB] border border-[#9E9890] flex flex-wrap items-center justify-between gap-2">
@@ -907,7 +899,7 @@
 </div>
 <a class="bg-white hover:bg-stone-100 border border-[#9E9890] px-2.5 py-1 text-[#991B1B] text-[11px] font-bold flex items-center gap-1 transition-colors" href="https://www.gold.org" rel="noopener noreferrer" target="_blank">
 <span>View Filing</span>
-<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[12px]" data-nosnippet="">open_in_new</span>
 </a>
 </div>
 </div>
@@ -922,7 +914,7 @@
 <span class="font-mono text-xs text-[#D97706] uppercase font-bold tracking-wider">
             REGULATORY COMPLIANCE
           </span>
-<span class="material-symbols-outlined text-[#D97706] text-[18px]">verified_user</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#D97706] text-[18px]" data-nosnippet="">verified_user</span>
 </div>
 <h3 class="font-headline text-[16px] text-[#1C1917] font-bold mb-2">
           Broker Audit &amp; Demat KYC Desk
@@ -1034,36 +1026,6 @@
 </div>
 </div>
 <script>
-  function toggleAudio() {
-    const icon = document.getElementById('audio-icon');
-    const label = document.getElementById('audio-label');
-    const timer = document.getElementById('audio-timer');
-    if (!icon || !label) return;
-    
-    if (icon.innerText === 'play_circle') {
-      icon.innerText = 'pause_circle';
-      label.innerText = 'Playing 90-Sec Audio Summary...';
-      let sec = 90;
-      window._audioInterval = setInterval(() => {
-        sec--;
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        if (timer) timer.innerText = `0${m}:${s < 10 ? '0' : ''}${s}`;
-        if (sec <= 0) {
-          clearInterval(window._audioInterval);
-          icon.innerText = 'play_circle';
-          label.innerText = 'Listen to 90-Sec Audio Summary';
-          if (timer) timer.innerText = '01:30';
-        }
-      }, 1000);
-    } else {
-      clearInterval(window._audioInterval);
-      icon.innerText = 'play_circle';
-      label.innerText = 'Listen to 90-Sec Audio Summary';
-      if (timer) timer.innerText = '01:30';
-    }
-  }
-
   function downloadFinancialModelCSV(filename) {
     const table = document.querySelector('#financial-matrix table') || document.querySelector('table');
     if (!table) {
@@ -1095,7 +1057,7 @@
 <!-- High-Contrast Regulatory Footer -->
 <div role="contentinfo">
 <!-- Stitch Editorial Paper Footer (Option 3 Financial Theme: #F5F2EB Paper, #9E9890 Strong Borders) -->
-<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12">
+<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12" data-nosnippet="">
 <div class="max-w-7xl mx-auto space-y-8">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
@@ -1166,15 +1128,15 @@
 </div>
 <!-- Privacy Cookie Consent Banner -->
 <!-- EXACT STITCH GDPR / DPDPA / CCPA COMPLIANT FLOATING CARD COOKIE CONSENT BANNER -->
-<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
+<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
 <!-- Top Row: Icon + Title + Close Button -->
 <div class="flex items-start justify-between gap-3">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]">cookie</span>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]" data-nosnippet="">cookie</span>
 <h3 class="font-serif text-[15px] font-bold text-on-surface text-[#1C1917]">Data Privacy &amp; Statutory Regulatory Storage</h3>
 </div>
 <button aria-label="Dismiss cookie dialogue" class="text-text-secondary text-[#524E4A] hover:text-on-surface hover:text-[#1C1917] min-w-[32px] min-h-[32px] flex items-center justify-center rounded cursor-pointer transition-colors" data-x-on-click="localStorage.setItem('stockunboxed_cookie_consent', 'dismissed'); showConsent = false" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">close</span>
 </button>
 </div>
 <!-- Description Body -->

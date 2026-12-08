@@ -168,7 +168,7 @@
 </div>
 <!-- WCAG 2.2.2 Pause Button (Min 44x44px target area) -->
 <button aria-label="Pause Live Ticker animation" class="shrink-0 min-w-[44px] min-h-[44px] -my-1 -mr-2 px-2.5 flex items-center justify-center text-[#A8A29E] hover:text-white bg-stone-900 border-l border-stone-800 transition-colors cursor-pointer" data-x-on-click="togglePause()" id="ticker-pause-btn" title="Pause Ticker (WCAG 2.2.2)" type="button">
-<span class="material-symbols-outlined text-[17px]" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[17px]" data-nosnippet="" data-x-text="isPaused ? 'play_arrow' : 'pause'" id="pause-icon">pause</span>
 <span class="font-mono text-[11px] ml-1 hidden sm:inline" data-x-text="isPaused ? 'Play' : 'Pause'" id="pause-text">Pause</span>
 </button>
 </div>
@@ -227,13 +227,13 @@
 <!-- Primary Sticky Header Navigation -->
 <div role="banner">
 <!-- MAIN DESKTOP / MOBILE GLOBAL NAVIGATION (64px) -->
-<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-x-data="{ mobileMenuOpen: false }">
+<header class="sticky top-0 inset-x-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E5E4] shadow-[0_1px_3px_rgba(0,0,0,0.03)]" data-nosnippet="" data-x-data="{ mobileMenuOpen: false }">
 <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 <!-- Brand Wordmark & Switcher -->
 <div class="flex items-center gap-3 shrink-0">
 <!-- Mobile hamburger (min 44x44px target) -->
 <button aria-label="Toggle Navigation Menu" class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#1C1917] hover:text-[#991B1B] transition-colors" data-x-bind-aria-expanded="mobileMenuOpen.toString()" data-x-on-click="mobileMenuOpen = !mobileMenuOpen" type="button">
-<span class="material-symbols-outlined text-[24px]" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]" data-nosnippet="" data-x-text="mobileMenuOpen ? 'close' : 'menu'">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="/in/">
 <div class="w-8 h-8 rounded bg-[#991B1B] text-white flex items-center justify-center font-bold font-mono text-base shadow-sm group-hover:bg-[#7F1D1D] transition-colors">
@@ -254,13 +254,13 @@
 <img alt="India" class="w-5 h-3.5 object-cover rounded-[2px] shadow-2xs border border-stone-300 shrink-0 inline-block" onerror="this.onerror=null; this.src='https://flagcdn.com/in.svg';" src="../../../static/flags/in.svg"/>
 <span class="sr-only">🇮🇳</span>
 <span class="font-bold tracking-tight text-[#1C1917]">India</span>
-<span class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A] transition-transform duration-150" data-nosnippet="" data-x-bind-class="countryOpen ? 'rotate-180' : ''">expand_more</span>
 </button>
 <!-- Dropdown Menu -->
 <div class="absolute left-0 mt-1.5 w-60 bg-white border border-[#9E9890] rounded-lg shadow-xl py-1 z-50 text-xs font-sans divide-y divide-[#E7E5E4]" data-x-cloak="" data-x-show="countryOpen" data-x-transition-enter="transition ease-out duration-100" data-x-transition-enter-end="opacity-100 scale-100 translate-y-0" data-x-transition-enter-start="opacity-0 scale-95 -translate-y-1" data-x-transition-leave="transition ease-in duration-75" data-x-transition-leave-end="opacity-0 scale-95 -translate-y-1" data-x-transition-leave-start="opacity-100 scale-100 translate-y-0" style="display: none;">
 <div class="px-3 py-1.5 bg-[#FAF8F5] text-[10px] font-mono font-bold text-[#524E4A] uppercase tracking-wider flex items-center justify-between">
 <span>Market Editions</span>
-<span class="material-symbols-outlined text-[13px] text-stone-400">public</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px] text-stone-400" data-nosnippet="">public</span>
 </div>
 <div class="py-1">
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/">
@@ -276,7 +276,7 @@
 <span class="font-medium text-xs text-[#1C1917]">India <span class="text-[11px] font-mono text-stone-500 font-normal">(IN)</span></span>
 <span class="sr-only">🇮🇳 IN</span>
 </div>
-<span class="material-symbols-outlined text-[14px] text-[#991B1B]">check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px] text-[#991B1B]" data-nosnippet="">check</span>
 </a>
 <a class="flex items-center justify-between px-3 py-2 text-[#1C1917] hover:bg-[#F5F2EB] transition-colors" href="/us/">
 <div class="flex items-center gap-2.5">
@@ -290,7 +290,7 @@
 </div>
 </div>
 <!-- Center Editorial Navigation Links (Desktop) -->
-<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]">
+<nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-[13px] font-medium tracking-normal text-[#524E4A]" data-nosnippet="">
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/in/case-studies/">
         Case Studies
       </a>
@@ -314,22 +314,22 @@
 <div class="flex items-center gap-2.5 sm:gap-3">
 <!-- Search Pill / Ctrl+K Input -->
 <a class="hidden md:flex items-center gap-2 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] px-3 py-1.5 rounded-lg text-[#524E4A] text-[12px] font-sans shadow-sm transition-all min-h-[44px]" href="/search/">
-<span class="material-symbols-outlined text-[16px] text-[#524E4A]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-[#524E4A]" data-nosnippet="">search</span>
 <span>Search balance sheets, tickers...</span>
 <kbd class="ml-2 font-mono text-[10px] bg-[#F5F2EB] border border-[#9E9890] px-1.5 py-0.5 rounded text-[#524E4A]">⌘K</kbd>
 </a>
 <!-- Mobile search icon (44px target) -->
 <a aria-label="Search" class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#524E4A] hover:text-[#1C1917]" href="/search/">
-<span class="material-symbols-outlined text-[22px]">search</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]" data-nosnippet="">search</span>
 </a>
 <!-- Telegram Cobalt CTA (Conditional by Country Feature Flag) -->
 <a class="min-h-[44px] px-3.5 bg-[#1D4ED8] text-white text-[11px] font-mono uppercase tracking-wider font-semibold rounded-md flex items-center gap-1.5 hover:bg-blue-700 shadow-sm active:scale-95 transition-all" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[14px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]" data-nosnippet="">send</span>
 <span class="hidden sm:inline">Join Free</span> Telegram <span class="text-[12px]">↗</span>
 </a>
 <!-- Superstar icon pill (44px target) -->
 <a class="min-w-[44px] min-h-[44px] rounded-full bg-[#F5F2EB] border border-[#9E9890] text-[#524E4A] hover:text-[#991B1B] hover:border-[#991B1B] flex items-center justify-center transition-colors" href="/in/superstar-portfolios/" title="Superstar Portfolios">
-<span class="material-symbols-outlined text-[20px]">person</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]" data-nosnippet="">person</span>
 </a>
 </div>
 </div>
@@ -359,35 +359,35 @@
 </div>
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/case-studies/">
-<span class="material-symbols-outlined text-[18px] text-[#991B1B]">description</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#991B1B]" data-nosnippet="">description</span>
 <span>Forensic Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
-<span class="material-symbols-outlined text-[18px] text-[#1E3A8A]">school</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#1E3A8A]" data-nosnippet="">school</span>
 <span>Learn Tracks</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/market-data/">
-<span class="material-symbols-outlined text-[18px] text-[#15803D]">monitoring</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#15803D]" data-nosnippet="">monitoring</span>
 <span>Market Data Terminal</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">receipt_long</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">receipt_long</span>
 <span>IPO Tracker</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/brokerage-calculator/">
-<span class="material-symbols-outlined text-[18px] text-[#7F1D1D]">calculate</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#7F1D1D]" data-nosnippet="">calculate</span>
 <span>Calculators</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/demat-desk/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">compare</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">compare</span>
 <span>Broker Audit &amp; Demat</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/superstar-portfolios/">
-<span class="material-symbols-outlined text-[18px] text-[#D97706]">stars</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#D97706]" data-nosnippet="">stars</span>
 <span>Superstar Portfolios</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B]" href="/glossary/">
-<span class="material-symbols-outlined text-[18px] text-[#524E4A]">menu_book</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-[#524E4A]" data-nosnippet="">menu_book</span>
 <span>A-Z Financial Glossary</span>
 </a>
 </div>
@@ -450,7 +450,7 @@
 <section class="mb-8 bg-[#F5F2EB] border border-border-strong border-l-4 border-l-[#991B1B] p-5 sm:p-6 shadow-sm space-y-3">
 <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border-subtle">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[#991B1B] text-[20px]">verified</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[#991B1B] text-[20px]" data-nosnippet="">verified</span>
 <h2 class="font-headline-sm text-[16px] sm:text-[18px] font-bold text-[#1C1917]">
           Top Holdings Snapshot: Vijay Kedia Latest NSE Portfolio
         </h2>
@@ -483,7 +483,7 @@
 </div>
 </section>
 <!-- SUPERSTAR INVESTOR SELECTOR CAROUSEL / GRID -->
-<div class="mb-8">
+<div class="mb-8" data-nosnippet="">
 <div class="flex items-center justify-between pb-3 border-b border-border-subtle mb-4">
 <div class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">
         SELECT AN INVESTOR LEDGER
@@ -497,18 +497,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             RA
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Radhakishan Damani</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Founder of Avenue Supermarts</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">DMart Founder • Concentrated</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹145000.00 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹1,45,000 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -520,18 +522,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             VI
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">2026 LEDGER</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Vijay Kedia</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Pioneer of the SMILE investm</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">SMILE Framework • Mid/Small-Cap</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹1450.00 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹1,450 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -543,18 +547,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             WA
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q3 2026</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Warren Buffett (Berkshire)</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Final $304.2B SEC 13F equity</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Berkshire Hathaway • Q3 13F</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹2827539.00 Cr</span>
+<span class="text-text-secondary">Personal Net Worth:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹14.64L Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -566,18 +572,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             RE
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Rekha Jhunjhunwala</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Rare Enterprises &amp; Family Tr</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Rare Enterprises &amp; Family Trusts</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹60962.00 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹60,962 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -589,18 +597,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             MU
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Mukul Agrawal</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Founder of Param Capital: ₹7</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Param Capital • Mid/Small-Cap</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹9162.00 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹9,162 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -612,18 +622,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             AS
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Ashish Kacholia</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Lucky Securities co-founder:</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Lucky Securities • Small-Caps</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹2979.52 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹2,980 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -635,18 +647,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             MA
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Madhusudan Kela</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">MK Ventures founder (Madhusu</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">MK Ventures • High-Conviction</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹2567.40 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹2,567 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -658,18 +672,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             SU
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Sunil Singhania</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Abakkus Asset Manager (MEETS</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Abakkus Asset Manager • MEETS</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹2176.12 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹2,176 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -681,18 +697,20 @@
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
             DO
-            <span class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]">verified</span>
+            <span aria-hidden="true" class="material-symbols-outlined absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full text-[16px]" data-nosnippet="">verified</span>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Dolly Khanna</div>
-<div class="text-[12px] font-body-sm text-text-secondary truncate">Active since 1996 (managed b</div>
+<div class="text-[12px] font-body-sm text-text-secondary truncate">Chennai Value • Cyclical Focus</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">₹325.59 Cr</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums">
+              ₹326 Cr
+            </span>
 </div>
 <div class="flex justify-between items-center text-[12px]">
 <span class="text-text-secondary">Holdings:</span>
@@ -724,7 +742,7 @@
 </div>
 <div class="flex items-center gap-2 shrink-0">
 <button class="px-3 py-1.5 bg-well border border-border-strong text-on-surface text-label-caps font-label-caps uppercase hover:bg-surface-container-high transition-colors flex items-center gap-1.5 cursor-pointer" onclick="window.print()" type="button">
-<span class="material-symbols-outlined text-[16px]">print</span> Print Ledger
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">print</span> Print Ledger
             </button>
 </div>
 </div>
@@ -733,7 +751,7 @@
 <div class="bg-canvas p-3 border border-border-subtle">
 <div class="text-label-caps font-label-caps uppercase text-text-secondary">Disclosed Value</div>
 <div class="text-headline-md font-headline-md text-primary-container tabular-nums font-bold mt-0.5">
-              ₹1450.00 Cr
+              ₹1,450 Cr
             </div>
 <div class="text-[11px] font-label-ticker text-status-positive">+4.8% QoQ Change</div>
 </div>
@@ -788,11 +806,11 @@
 <!-- Mandatory filing notice strip -->
 <div class="p-3 bg-callout-summary border-b border-border-strong flex items-center justify-between gap-3 text-body-sm font-body-sm">
 <div class="flex items-center gap-2 text-stone-900">
-<span class="material-symbols-outlined text-amber-900 text-[18px] shrink-0">info</span>
+<span aria-hidden="true" class="material-symbols-outlined text-amber-900 text-[18px] shrink-0" data-nosnippet="">info</span>
 <span class="font-medium text-[13px]">Based on public exchange shareholding filings (&gt;1% stake) reported quarterly. For historical study only. Not investment advice.</span>
 </div>
 <div class="hidden sm:flex items-center gap-1.5 text-stone-600 text-[11px] font-label-ticker shrink-0">
-<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">swap_horiz</span>
 <span>Scroll horizontally for full ledger →</span>
 </div>
 </div>
@@ -905,7 +923,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 1 ? null : 1)" type="button">
 <span>What stocks are in Vijay Kedia's latest portfolio?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 1 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 1" data-x-transition="">
               Vijay Kedia's tracked NSE portfolio covers 16 stocks valued at ₹1,450 Cr under Clause 35 (&gt;1% stake) disclosures, led in our ledger by Tejas Networks Ltd (NSE:TEJASNET, ₹380 Cr, 1.85% stake), Atul Auto Ltd (NSE:ATULAUTO, ₹295 Cr, 18.2% stake, +1.5% added), and Patel Engineering Ltd (NSE:PATELENG, ₹75 Cr, 1.55% stake).
@@ -914,7 +932,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 2 ? null : 2)" type="button">
 <span>What is Vijay Kedia's SMILE investing framework?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 2 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 2 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 2" data-x-transition="">
               Vijay Kedia's SMILE framework targets companies that are Small in size, Medium in experience, Large in aspiration, and Extra-large in market potential—combining promoter execution with long-run earnings scalability across ₹1,450 Cr in tracked NSE equity.
@@ -923,7 +941,7 @@
 <div class="bg-white border border-[#9E9890] shadow-sm">
 <button class="w-full text-left p-4 flex items-center justify-between gap-4 font-sans text-[15px] text-[#1C1917] font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer" data-x-on-click="openFaq = (openFaq === 3 ? null : 3)" type="button">
 <span>Why might some Vijay Kedia stocks not appear in quarterly filings?</span>
-<span class="material-symbols-outlined text-[20px] text-[#991B1B]" data-x-bind-class="openFaq === 3 ? 'rotate-180' : ''">expand_more</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#991B1B]" data-nosnippet="" data-x-bind-class="openFaq === 3 ? 'rotate-180' : ''">expand_more</span>
 </button>
 <div class="px-5 pb-5 pt-2 font-serif text-[15px] text-[#524E4A] border-t border-[#E7E5E4] bg-[#F5F2EB]/30" data-x-show="openFaq === 3" data-x-transition="">
               Under SEBI Clause 35, listed companies only publish shareholders holding 1.00% or more of total voting equity. Any position below 1.00% is omitted from quarterly exchange shareholding tables.
@@ -934,7 +952,7 @@
 <!-- HISTORICAL HOLDINGS ANALYSIS METHODOLOGY BOX -->
 <div class="bg-surface p-5 border border-border-strong space-y-3">
 <h4 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-primary-container">fact_check</span>
+<span aria-hidden="true" class="material-symbols-outlined text-primary-container" data-nosnippet="">fact_check</span>
           Forensic Methodology: Clause 35 Aggregation &amp; Entity Normalization
         </h4>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-body-sm font-body-sm text-text-secondary leading-relaxed">
@@ -953,7 +971,7 @@
 <div class="bg-surface border border-border-strong p-5 shadow-sm space-y-4">
 <div class="flex items-center justify-between pb-3 border-b border-border-strong">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">radar</span>
+<span aria-hidden="true" class="material-symbols-outlined text-primary text-[20px]" data-nosnippet="">radar</span>
 <h4 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold">Portfolio Shift Radar</h4>
 </div>
 <span class="font-label-ticker text-[10px] bg-well border border-border-strong px-1.5 py-0.5 rounded text-text-secondary">CLAUSE 35</span>
@@ -1001,7 +1019,7 @@
           Receive instantaneous Telegram notifications when BSE/NSE publishes fresh Clause 35 shareholding ledgers or bulk insider purchases by top market allocators.
         </p>
 <a class="w-full min-h-[44px] bg-[#1D4ED8] hover:bg-blue-800 text-white font-headline-sm text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-blue-900 shadow-sm" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[16px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]" data-nosnippet="">send</span>
 <span>Join Free Telegram Desk ↗</span>
 </a>
 </div>
@@ -1012,7 +1030,7 @@
 <!-- High-Contrast Regulatory Footer -->
 <div role="contentinfo">
 <!-- Stitch Editorial Paper Footer (Option 3 Financial Theme: #F5F2EB Paper, #9E9890 Strong Borders) -->
-<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12">
+<footer class="mt-12 w-full bg-well border-t border-border-strong text-on-surface px-4 sm:px-6 lg:px-8 py-12" data-nosnippet="">
 <div class="max-w-7xl mx-auto space-y-8">
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
@@ -1056,7 +1074,7 @@
         </p>
 <div class="pt-1">
 <a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D4ED8] text-white font-mono text-[11px] uppercase rounded hover:bg-blue-700 transition-colors" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<span class="material-symbols-outlined text-[13px]">send</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[13px]" data-nosnippet="">send</span>
 <span>Join Research Telegram</span>
 <span class="text-[10px]">↗</span>
 </a>
@@ -1090,15 +1108,15 @@
 </div>
 <!-- Privacy Cookie Consent Banner -->
 <!-- EXACT STITCH GDPR / DPDPA / CCPA COMPLIANT FLOATING CARD COOKIE CONSENT BANNER -->
-<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
+<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
 <!-- Top Row: Icon + Title + Close Button -->
 <div class="flex items-start justify-between gap-3">
 <div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]">cookie</span>
+<span aria-hidden="true" class="material-symbols-outlined text-gold-accent text-[#D97706] text-[20px]" data-nosnippet="">cookie</span>
 <h3 class="font-serif text-[15px] font-bold text-on-surface text-[#1C1917]">Data Privacy &amp; Statutory Regulatory Storage</h3>
 </div>
 <button aria-label="Dismiss cookie dialogue" class="text-text-secondary text-[#524E4A] hover:text-on-surface hover:text-[#1C1917] min-w-[32px] min-h-[32px] flex items-center justify-center rounded cursor-pointer transition-colors" data-x-on-click="localStorage.setItem('stockunboxed_cookie_consent', 'dismissed'); showConsent = false" type="button">
-<span class="material-symbols-outlined text-[18px]">close</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]" data-nosnippet="">close</span>
 </button>
 </div>
 <!-- Description Body -->
