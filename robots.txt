@@ -45,4 +45,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://stockunboxed.github.io/sitemap.xml
+Sitemap: https://stockunboxed.github.io/sitemap_index.xml
