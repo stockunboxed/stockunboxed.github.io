@@ -11,10 +11,7 @@
 <!-- Search Engine Crawling Directives -->
 <meta content="index, follow" name="robots"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="googlebot"/>
-<!-- Canonical & Regional Hreflang Cluster -->
-
-<link href="https://stockunboxed.github.io/in/updates/" hreflang="en-in" rel="alternate"/>
-<link href="https://stockunboxed.github.io/us/updates/" hreflang="en-us" rel="alternate"/>
+<!-- Canonical & Regional Hreflang Cluster (Only on regional homepage equivalents) -->
 <!-- OpenGraph Social Metadata -->
 <meta content="StockUnboxed" property="og:site_name"/>
 <meta content="Earnings &amp; Market Updates Directory (India) — StockUnboxed" property="og:title"/>
@@ -81,15 +78,15 @@
 <!-- Top Market Ticker Strip -->
 <!-- TOP GLOBAL EDITORIAL DISCLOSURE STRIP (13px Font, WCAG AAA compliant text) -->
 <aside aria-label="Editorial Transparency Policy" class="w-full bg-[#1C1917] text-[#D6D3D1] border-b border-stone-800 text-[13px] px-4 py-1.5 flex items-center justify-center text-center font-sans tracking-wide select-none">
-<span><strong>Editorial Note:</strong> Independent primary-source analysis. No stock tips. May contain partner links. All data cross-audited against statutory regulatory filings.</span>
+<span><strong>Editorial Note:</strong> Independent primary-source research for educational use only. No stock tips or investment advice. Some broker tools contain clearly marked partner links.</span>
 </aside>
-<!-- TOP LIVE MARKET TICKER BAR (Indian & Global indices with WCAG 2.2.2 Pause Button) -->
-<div aria-label="Live Market Terminal Ticker" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
+<!-- TOP MARKET BENCHMARK TICKER BAR (Dynamic live pulse on VM, dated snapshot on static export) -->
+<div aria-label="Market Benchmark Strip" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
 <!-- Ticker Scroll Area -->
 <div class="flex items-center gap-5 tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none py-1 mr-2 flex-1" id="ticker-track">
 <span class="flex items-center gap-1.5 shrink-0">
-<span class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" data-x-bind-class="isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]'" id="ticker-pulse"></span>
-<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider">BENCHMARK STRIP:</span>
+<span class="w-2 h-2 rounded-full" data-x-bind-class="pulseItems.length &gt; 0 ? (isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]') : 'bg-[#A8A29E]'" id="ticker-pulse"></span>
+<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider" data-x-text="pulseItems.length &gt; 0 ? 'LIVE BENCHMARKS:' : 'BENCHMARK SNAPSHOT:'">BENCHMARK SNAPSHOT:</span>
 </span>
 <template data-x-bind-key="item.symbol" data-x-for="(item, idx) in pulseItems">
 <div class="flex items-center gap-5 shrink-0">
@@ -176,26 +173,13 @@
       timer: null,
       flashTimer: null,
       initTicker() {
+        // Live pulse only runs on dynamic VM host
         this.fetchPulse();
         this.timer = setInterval(() => {
           if (!this.isPaused && !document.hidden) {
             this.fetchPulse();
           }
         }, 10000);
-
-        // Flash simulation like Stitch
-        this.flashTimer = setInterval(() => {
-          if (this.isPaused) return;
-          const flashNodes = document.querySelectorAll('.ticker-flash');
-          if (flashNodes.length > 0) {
-            const randNode = flashNodes[Math.floor(Math.random() * flashNodes.length)];
-            randNode.style.backgroundColor = 'rgba(217, 119, 6, 0.25)';
-            randNode.style.borderRadius = '4px';
-            setTimeout(() => {
-              randNode.style.backgroundColor = 'transparent';
-            }, 400);
-          }
-        }, 4500);
       },
       togglePause() {
         this.isPaused = !this.isPaused;
@@ -356,7 +340,7 @@
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/case-studies/">
 <svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
-<span>Forensic Case Studies</span>
+<span>Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
 <svg aria-hidden="true" class="text-[#1E3A8A] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
@@ -364,7 +348,7 @@
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/market-data/">
 <svg aria-hidden="true" class="text-[#15803D] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
-<span>Market Data Terminal</span>
+<span>Market Data</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
 <svg aria-hidden="true" class="text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg>
@@ -513,7 +497,7 @@
 <span>Read Full Market Update</span>
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
-<span class="font-mono text-[11px] text-text-secondary">Statutory MCA-21 Cross-Audited</span>
+<span class="font-mono text-[11px] text-text-secondary">Primary Filings Analysis</span>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 sm:p-6 shadow-xs flex flex-col gap-4 relative overflow-hidden transition-all hover:border-gold-accent hover:shadow-md" data-search="berkshire hathaway class a vs class b share price in indian rupees brk.b" data-sector="earnings-audits" data-x-show="(activeCategory === 'all' || activeCategory === $el.dataset.sector) &amp;&amp; (searchQuery === '' || $el.dataset.search.includes(searchQuery.toLowerCase()))" data-x-transition="">
@@ -562,7 +546,7 @@
 <span>Read Full Market Update</span>
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
-<span class="font-mono text-[11px] text-text-secondary">Statutory MCA-21 Cross-Audited</span>
+<span class="font-mono text-[11px] text-text-secondary">Primary Filings Analysis</span>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 sm:p-6 shadow-xs flex flex-col gap-4 relative overflow-hidden transition-all hover:border-gold-accent hover:shadow-md" data-search="hindustan zinc q2 operational update: silver realization tailwinds &amp; underground zinc cop deleveraging hindzinc.ns" data-sector="corporate-forensics" data-x-show="(activeCategory === 'all' || activeCategory === $el.dataset.sector) &amp;&amp; (searchQuery === '' || $el.dataset.search.includes(searchQuery.toLowerCase()))" data-x-transition="">
@@ -611,7 +595,7 @@
 <span>Read Full Market Update</span>
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
-<span class="font-mono text-[11px] text-text-secondary">Statutory MCA-21 Cross-Audited</span>
+<span class="font-mono text-[11px] text-text-secondary">Primary Filings Analysis</span>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 sm:p-6 shadow-xs flex flex-col gap-4 relative overflow-hidden transition-all hover:border-gold-accent hover:shadow-md" data-search="bajaj auto q2 fy27 operational update: chetak ev volume surge &amp; latam export margin expansion bajaj-auto.ns" data-sector="auto-sector" data-x-show="(activeCategory === 'all' || activeCategory === $el.dataset.sector) &amp;&amp; (searchQuery === '' || $el.dataset.search.includes(searchQuery.toLowerCase()))" data-x-transition="">
@@ -660,7 +644,7 @@
 <span>Read Full Market Update</span>
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
-<span class="font-mono text-[11px] text-text-secondary">Statutory MCA-21 Cross-Audited</span>
+<span class="font-mono text-[11px] text-text-secondary">Primary Filings Analysis</span>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 sm:p-6 shadow-xs flex flex-col gap-4 relative overflow-hidden transition-all hover:border-gold-accent hover:shadow-md" data-search="reliance industries q2 fy25 audit: telecom arpu growth buffers weak refining grms nse:reliance" data-sector="earnings-audits" data-x-show="(activeCategory === 'all' || activeCategory === $el.dataset.sector) &amp;&amp; (searchQuery === '' || $el.dataset.search.includes(searchQuery.toLowerCase()))" data-x-transition="">
@@ -709,7 +693,7 @@
 <span>Read Full Market Update</span>
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
-<span class="font-mono text-[11px] text-text-secondary">Statutory MCA-21 Cross-Audited</span>
+<span class="font-mono text-[11px] text-text-secondary">Primary Filings Analysis</span>
 </div>
 </article>
 </div>
@@ -742,7 +726,7 @@
 <span>STATUTORY CITATION CODES</span>
 </div>
 <p class="font-body-sm text-body-sm text-text-secondary leading-relaxed">
-          All cataloged research papers, terms, and ratio models link directly to statutory MCA-21 corporate registers, SEBI Schedule VI circulars, and quarterly BSE/NSE shareholding records.
+          All cataloged research papers, terms, and ratio models cite public company annual reports, SEBI DRHP disclosures, and quarterly exchange filings.
         </p>
 <div class="pt-1 border-t border-border-subtle">
 <a class="font-label-caps text-primary text-[11px] font-bold uppercase hover:underline flex items-center gap-1" href="/editorial-policy/">
@@ -763,13 +747,13 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Intelligence</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Hubs</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Moat Diagnostics</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Forensic Case Files</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/market-data/">Capital Allocation Matrices</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">Promoter Pledge Tracker</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Working Capital Traps</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">India Case Studies</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/updates/">Earnings Updates</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/market-data/">India Market Data</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">Superstar Portfolios</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/ipo/">India IPO Tracker</a></li>
 </ul>
 </div>
 <!-- Col 2: Education Tracks -->
@@ -787,18 +771,18 @@
 <div class="space-y-3">
 <div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Governance &amp; Trust</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Charter</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Zero Affiliate Pledge</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">SEBI Compliance Norms</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/about/">About StockUnboxed</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Policy</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">SEBI &amp; Risk Disclaimer</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/privacy/">Privacy Policy &amp; Cookies</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/sitemap/">Sitemap</a></li>
 </ul>
 </div>
 <!-- Col 4: Terminal Desk -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Terminal Desk</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Desk</div>
 <p class="text-text-secondary text-[12px] leading-relaxed">
-          StockUnboxed Financial Intelligence is maintained by forensic accountants and algorithmic quantitative analysts. Dedicated to elevating retail investor cognition.
+          StockUnboxed is an independent educational research portal analyzing public corporate filings and financial statements. Not investment advice.
         </p>
 <div class="pt-1">
 <a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D4ED8] text-white font-mono text-[11px] uppercase rounded hover:bg-blue-700 transition-colors" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
@@ -824,11 +808,11 @@
         © 2024–2026 STOCKUNBOXED FINANCIAL INTELLIGENCE. ALL RIGHTS RESERVED.
       </div>
 <div class="flex items-center gap-4 text-text-secondary font-mono text-[11px]">
-<span>MCA-21 VERIFIED</span>
+<span>BSE &amp; NSE DISCLOSURES</span>
 <span>•</span>
-<span>SEBI NORMS COMPLIANT</span>
+<span>NON-ADVISORY EDUCATION</span>
 <span>•</span>
-<span>WCAG 2.2 AA VERIFIED</span>
+<span>INDIA EDITION</span>
 </div>
 </div>
 </div>

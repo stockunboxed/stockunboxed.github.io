@@ -11,10 +11,7 @@
 <!-- Search Engine Crawling Directives -->
 <meta content="index, follow" name="robots"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="googlebot"/>
-<!-- Canonical & Regional Hreflang Cluster -->
-
-
-
+<!-- Canonical & Regional Hreflang Cluster (Only on regional homepage equivalents) -->
 <!-- OpenGraph Social Metadata -->
 <meta content="StockUnboxed" property="og:site_name"/>
 <meta content="Unbiased Broker Comparison &amp; Demat Desk (India) — StockUnboxed" property="og:title"/>
@@ -81,15 +78,15 @@
 <!-- Top Market Ticker Strip -->
 <!-- TOP GLOBAL EDITORIAL DISCLOSURE STRIP (13px Font, WCAG AAA compliant text) -->
 <aside aria-label="Editorial Transparency Policy" class="w-full bg-[#1C1917] text-[#D6D3D1] border-b border-stone-800 text-[13px] px-4 py-1.5 flex items-center justify-center text-center font-sans tracking-wide select-none">
-<span><strong>Editorial Note:</strong> Independent primary-source analysis. No stock tips. May contain partner links. All data cross-audited against statutory regulatory filings.</span>
+<span><strong>Editorial Note:</strong> Independent primary-source research for educational use only. No stock tips or investment advice. Some broker tools contain clearly marked partner links.</span>
 </aside>
-<!-- TOP LIVE MARKET TICKER BAR (Indian & Global indices with WCAG 2.2.2 Pause Button) -->
-<div aria-label="Live Market Terminal Ticker" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
+<!-- TOP MARKET BENCHMARK TICKER BAR (Dynamic live pulse on VM, dated snapshot on static export) -->
+<div aria-label="Market Benchmark Strip" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
 <!-- Ticker Scroll Area -->
 <div class="flex items-center gap-5 tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none py-1 mr-2 flex-1" id="ticker-track">
 <span class="flex items-center gap-1.5 shrink-0">
-<span class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" data-x-bind-class="isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]'" id="ticker-pulse"></span>
-<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider">BENCHMARK STRIP:</span>
+<span class="w-2 h-2 rounded-full" data-x-bind-class="pulseItems.length &gt; 0 ? (isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]') : 'bg-[#A8A29E]'" id="ticker-pulse"></span>
+<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider" data-x-text="pulseItems.length &gt; 0 ? 'LIVE BENCHMARKS:' : 'BENCHMARK SNAPSHOT:'">BENCHMARK SNAPSHOT:</span>
 </span>
 <template data-x-bind-key="item.symbol" data-x-for="(item, idx) in pulseItems">
 <div class="flex items-center gap-5 shrink-0">
@@ -176,26 +173,13 @@
       timer: null,
       flashTimer: null,
       initTicker() {
+        // Live pulse only runs on dynamic VM host
         this.fetchPulse();
         this.timer = setInterval(() => {
           if (!this.isPaused && !document.hidden) {
             this.fetchPulse();
           }
         }, 10000);
-
-        // Flash simulation like Stitch
-        this.flashTimer = setInterval(() => {
-          if (this.isPaused) return;
-          const flashNodes = document.querySelectorAll('.ticker-flash');
-          if (flashNodes.length > 0) {
-            const randNode = flashNodes[Math.floor(Math.random() * flashNodes.length)];
-            randNode.style.backgroundColor = 'rgba(217, 119, 6, 0.25)';
-            randNode.style.borderRadius = '4px';
-            setTimeout(() => {
-              randNode.style.backgroundColor = 'transparent';
-            }, 400);
-          }
-        }, 4500);
       },
       togglePause() {
         this.isPaused = !this.isPaused;
@@ -356,7 +340,7 @@
 </div>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/case-studies/">
 <svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
-<span>Forensic Case Studies</span>
+<span>Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
 <svg aria-hidden="true" class="text-[#1E3A8A] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
@@ -364,7 +348,7 @@
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/market-data/">
 <svg aria-hidden="true" class="text-[#15803D] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
-<span>Market Data Terminal</span>
+<span>Market Data</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
 <svg aria-hidden="true" class="text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg>
@@ -404,7 +388,7 @@
         SEBI REGISTERED ENTITIES ONLY
       </span>
 <span class="font-mono text-[11px] text-text-secondary">
-        LAST AUDITED: Q3 FY25
+        FEE SCHEDULES REFERENCE
       </span>
 </div>
 </div>
@@ -412,24 +396,19 @@
 <div class="my-6 pb-6 border-b border-border-subtle flex flex-col md:flex-row md:items-end justify-between gap-5">
 <div class="space-y-2 max-w-3xl">
 <div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
 <span class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">
-          SECTION 8.0 DEMAT COMPARISON DESK
+          DEMAT &amp; BROKER COMPARISON DESK
         </span>
 </div>
 <h1 class="font-headline-lg text-headline-lg md:text-display-hero text-on-surface tracking-tight leading-tight">
-        Unbiased Broker Comparison &amp; Demat Desk
+        India Broker Comparison &amp; Demat Fee Schedules
       </h1>
 <p class="font-body-md text-body-md text-text-secondary leading-relaxed">
-        Exhaustive forensic analysis of statutory fee schedules, clearing charges, regulatory friction, and platform uptime metrics across India's premier retail discount and full-service brokerages.
+        
+        Side-by-side analysis of published fee schedules, account maintenance (AMC), DP transaction charges, and exchange fees across Indian discount and full-service brokers.
+        
       </p>
-</div>
-<!-- Free WhatsApp KYC Help Desk Button -->
-<div class="shrink-0">
-<a class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-[#15803D] hover:bg-emerald-800 text-white font-headline-sm text-[12px] font-bold uppercase tracking-wider transition-colors border border-[#15803D] shadow-sm" href="https://wa.me/919999999999?text=Hello%20StockUnboxed%20Team%2C%20need%20help%20choosing%20a%20broker" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>Free WhatsApp KYC Help Desk</span>
-</a>
 </div>
 </div>
 <!-- ASCI / FTC AFFILIATE & COMMERCIAL RELATIONSHIP DISCLOSURE (ABOVE THE FOLD) -->
@@ -448,7 +427,7 @@
 <div class="lg:col-span-8 space-y-8">
 <!-- RAW JSON DATA FOR DUEL ENGINE (Parsed safely to avoid attribute quote leakage) -->
 <script id="brokers-duel-json" type="application/json">
-        [{"id": "zerodha", "slug": "zerodha", "name": "Zerodha", "rating": 4.8, "currency": "\u20b9", "open_fee": 200.0, "amc_fee": 300.0, "del_fee": 0.0, "del_flat": 0.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "\u20b92,000/mo", "is_zero_amc": false, "is_best_for_beginners": true, "pros": ["Zero delivery brokerage on equity investments", "Kite platform with ultra-low latency & clean UI", "Comprehensive ecosystem (Console, Coin, Varsity)"], "cons": ["\u20b9200 account opening fee", "No dedicated relationship manager or advisory calls"], "affiliate_url": "https://zerodha.com/open-account?c=STOCKUNBOXED", "whatsapp_url": "https://wa.me/919999999999?text=Need%20help%20with%20Zerodha%20KYC"}, {"id": "angel-one", "slug": "angel-one", "name": "Angel One", "rating": 4.6, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 0.0, "del_fee": 0.0, "del_flat": 0.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": true, "is_best_for_beginners": false, "pros": ["Zero account opening and 1st year free AMC", "Flat \u20b920/order across F&O segments", "Comprehensive research reports & algorithmic API support"], "cons": ["App occasionally experiences load during major expiry days", "Standard \u20b923.60 call-and-trade fee"], "affiliate_url": "https://angel-one.onelink.me/link?c=STOCKUNBOXED", "whatsapp_url": "https://wa.me/919999999999?text=Need%20help%20with%20Angel%20One%20KYC"}, {"id": "groww", "slug": "groww", "name": "Groww", "rating": 4.7, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 0.0, "del_fee": 0.05, "del_flat": 20.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": true, "is_best_for_beginners": true, "pros": ["100% paperless onboarding in under 5 minutes", "Zero AMC for lifetime", "Seamless mutual fund and stock investing in one place"], "cons": ["Charges \u20b920 or 0.05% on equity delivery", "No advanced charting features for sophisticated option traders"], "affiliate_url": "https://groww.in/open-demat-account?ref=STOCKUNBOXED", "whatsapp_url": "https://wa.me/919999999999?text=Need%20help%20with%20Groww%20KYC"}, {"id": "upstox", "slug": "upstox", "name": "Upstox", "rating": 4.5, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 150.0, "del_fee": 0.0, "del_flat": 20.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 18.5, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": false, "is_best_for_beginners": false, "pros": ["Direct TradingView chart integration with order execution", "Dedicated Option Strategy builder", "Zero account opening fee"], "cons": ["Higher DP charges (\u20b918.50 + GST)", "Platform has dual Pro and Standard modes that can confuse novices"], "affiliate_url": "https://upstox.com/open-account/?f=STOCKUNBOXED", "whatsapp_url": "https://wa.me/919999999999?text=Need%20help%20with%20Upstox%20KYC"}]
+        [{"id": "zerodha", "slug": "zerodha", "name": "Zerodha", "rating": 4.8, "currency": "\u20b9", "open_fee": 200.0, "amc_fee": 300.0, "del_fee": 0.0, "del_flat": 0.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "\u20b92,000/mo", "is_zero_amc": false, "is_best_for_beginners": true, "pros": ["Zero delivery brokerage on equity investments", "Kite platform with ultra-low latency & clean UI", "Comprehensive ecosystem (Console, Coin, Varsity)"], "cons": ["\u20b9200 account opening fee", "No dedicated relationship manager or advisory calls"], "affiliate_url": "https://zerodha.com/open-account?c=STOCKUNBOXED", "whatsapp_url": null}, {"id": "angel-one", "slug": "angel-one", "name": "Angel One", "rating": 4.6, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 0.0, "del_fee": 0.0, "del_flat": 0.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": true, "is_best_for_beginners": false, "pros": ["Zero account opening and 1st year free AMC", "Flat \u20b920/order across F&O segments", "Comprehensive research reports & algorithmic API support"], "cons": ["App occasionally experiences load during major expiry days", "Standard \u20b923.60 call-and-trade fee"], "affiliate_url": "https://angel-one.onelink.me/link?c=STOCKUNBOXED", "whatsapp_url": null}, {"id": "groww", "slug": "groww", "name": "Groww", "rating": 4.7, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 0.0, "del_fee": 0.05, "del_flat": 20.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 15.34, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": true, "is_best_for_beginners": true, "pros": ["100% paperless onboarding in under 5 minutes", "Zero AMC for lifetime", "Seamless mutual fund and stock investing in one place"], "cons": ["Charges \u20b920 or 0.05% on equity delivery", "No advanced charting features for sophisticated option traders"], "affiliate_url": "https://groww.in/open-demat-account?ref=STOCKUNBOXED", "whatsapp_url": null}, {"id": "upstox", "slug": "upstox", "name": "Upstox", "rating": 4.5, "currency": "\u20b9", "open_fee": 0.0, "amc_fee": 150.0, "del_fee": 0.0, "del_flat": 20.0, "intraday_fee": 20.0, "futures_fee": 20.0, "options_fee": 20.0, "dp_charge": 18.5, "call_fee": 50.0, "mtf_rate": "13.5% p.a.", "api_fee": "FREE", "is_zero_amc": false, "is_best_for_beginners": false, "pros": ["Direct TradingView chart integration with order execution", "Dedicated Option Strategy builder", "Zero account opening fee"], "cons": ["Higher DP charges (\u20b918.50 + GST)", "Platform has dual Pro and Standard modes that can confuse novices"], "affiliate_url": "https://upstox.com/open-account/?f=STOCKUNBOXED", "whatsapp_url": null}]
       </script>
 <script>
         function brokerDuelData() {
@@ -691,15 +670,12 @@
 </div>
 </div>
 <!-- CTA -->
-<div class="space-y-2">
-<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://zerodha.com/open-account?c=STOCKUNBOXED" rel="noopener noreferrer" target="_blank">
+<div class="space-y-1.5">
+<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://zerodha.com/open-account?c=STOCKUNBOXED" rel="sponsored nofollow noopener noreferrer" target="_blank">
 <span>Open Zerodha Account</span>
 <svg aria-hidden="true" class="ml-1 inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
 </a>
-<a class="w-full min-h-[38px] bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-300 font-headline-sm text-[11px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors" href="https://wa.me/919999999999?text=Need%20help%20with%20Zerodha%20KYC" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>WhatsApp KYC Support ↗</span>
-</a>
+<p class="text-[10px] font-mono text-text-secondary text-center">Partner link • Verify current tariff on broker site</p>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 shadow-sm flex flex-col justify-between hover:border-primary-container transition-colors" data-x-show="filterPill === 'all' || (filterPill === 'zero_amc' &amp;&amp; (true)) || (filterPill === 'beginners' &amp;&amp; (false)) || (filterPill === 'top_rated' &amp;&amp; 4.6 &gt;= 4.5)" data-x-transition="">
@@ -774,15 +750,12 @@
 </div>
 </div>
 <!-- CTA -->
-<div class="space-y-2">
-<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://angel-one.onelink.me/link?c=STOCKUNBOXED" rel="noopener noreferrer" target="_blank">
+<div class="space-y-1.5">
+<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://angel-one.onelink.me/link?c=STOCKUNBOXED" rel="sponsored nofollow noopener noreferrer" target="_blank">
 <span>Open Angel One Account</span>
 <svg aria-hidden="true" class="ml-1 inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
 </a>
-<a class="w-full min-h-[38px] bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-300 font-headline-sm text-[11px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors" href="https://wa.me/919999999999?text=Need%20help%20with%20Angel%20One%20KYC" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>WhatsApp KYC Support ↗</span>
-</a>
+<p class="text-[10px] font-mono text-text-secondary text-center">Partner link • Verify current tariff on broker site</p>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 shadow-sm flex flex-col justify-between hover:border-primary-container transition-colors" data-x-show="filterPill === 'all' || (filterPill === 'zero_amc' &amp;&amp; (true)) || (filterPill === 'beginners' &amp;&amp; (true)) || (filterPill === 'top_rated' &amp;&amp; 4.7 &gt;= 4.5)" data-x-transition="">
@@ -859,15 +832,12 @@
 </div>
 </div>
 <!-- CTA -->
-<div class="space-y-2">
-<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://groww.in/open-demat-account?ref=STOCKUNBOXED" rel="noopener noreferrer" target="_blank">
+<div class="space-y-1.5">
+<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://groww.in/open-demat-account?ref=STOCKUNBOXED" rel="sponsored nofollow noopener noreferrer" target="_blank">
 <span>Open Groww Account</span>
 <svg aria-hidden="true" class="ml-1 inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
 </a>
-<a class="w-full min-h-[38px] bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-300 font-headline-sm text-[11px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors" href="https://wa.me/919999999999?text=Need%20help%20with%20Groww%20KYC" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>WhatsApp KYC Support ↗</span>
-</a>
+<p class="text-[10px] font-mono text-text-secondary text-center">Partner link • Verify current tariff on broker site</p>
 </div>
 </article>
 <article class="bg-surface border border-border-strong p-5 shadow-sm flex flex-col justify-between hover:border-primary-container transition-colors" data-x-show="filterPill === 'all' || (filterPill === 'zero_amc' &amp;&amp; (false)) || (filterPill === 'beginners' &amp;&amp; (false)) || (filterPill === 'top_rated' &amp;&amp; 4.5 &gt;= 4.5)" data-x-transition="">
@@ -946,15 +916,12 @@
 </div>
 </div>
 <!-- CTA -->
-<div class="space-y-2">
-<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://upstox.com/open-account/?f=STOCKUNBOXED" rel="noopener noreferrer" target="_blank">
+<div class="space-y-1.5">
+<a class="w-full min-h-[44px] bg-primary hover:bg-primary-dark text-white font-headline-sm text-[12px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors border border-primary-dark" href="https://upstox.com/open-account/?f=STOCKUNBOXED" rel="sponsored nofollow noopener noreferrer" target="_blank">
 <span>Open Upstox Account</span>
 <svg aria-hidden="true" class="ml-1 inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
 </a>
-<a class="w-full min-h-[38px] bg-emerald-50 hover:bg-emerald-100 text-[#15803D] border border-emerald-300 font-headline-sm text-[11px] font-bold tracking-wider uppercase flex items-center justify-center transition-colors" href="https://wa.me/919999999999?text=Need%20help%20with%20Upstox%20KYC" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>WhatsApp KYC Support ↗</span>
-</a>
+<p class="text-[10px] font-mono text-text-secondary text-center">Partner link • Verify current tariff on broker site</p>
 </div>
 </article>
 </div>
@@ -965,10 +932,12 @@
 <svg aria-hidden="true" class="text-primary shrink-0 mt-0.5 inline-block" data-nosnippet="" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 <div>
 <div class="font-label-caps text-label-caps uppercase font-bold text-on-surface tracking-wider mb-1">
-              STATUTORY AUDIT &amp; REGULATORY NOTICE (SEBI CIRCULAR SEBI/HO/MIRSD/DOP/P/CIR/2023/123)
+              BROKER FEE SCHEDULE &amp; REGULATORY NOTICE
             </div>
 <p class="leading-relaxed">
-              All broker tariffs, DP transaction fees, clearing charges, and MTF lending rates documented on this portal are audited directly from SEBI Schedule VI tariff circulars, NSE Investor Protection disclosures, and CDSL/NSDL depository schedules. StockUnboxed maintains strict editorial neutrality. We do not participate in predatory commission splits or kickback tiers. Always review the complete tariff sheet on your broker's Master Circular before executing high-frequency or algorithmic orders.
+              
+              Brokerage fees, DP transaction fees, and MTF interest rates are compiled from published broker tariff sheets, exchange circulars, and CDSL/NSDL depository schedules. Partner links do not alter the fee comparisons shown above. Always verify the latest tariff sheet on your broker's website before placing orders.
+              
             </p>
 </div>
 </div>
@@ -991,12 +960,12 @@
         </p>
 <div class="bg-canvas border border-border-strong p-3 mb-4 space-y-2 text-[12px] font-label-ticker">
 <div class="flex items-center justify-between">
-<span class="text-text-secondary">Morning Terminal Readers:</span>
-<span class="font-bold text-on-surface">14,280+ Analysts</span>
+<span class="text-text-secondary">Coverage Scope:</span>
+<span class="font-bold text-on-surface">BSE / NSE Primary Filings</span>
 </div>
 <div class="flex items-center justify-between">
-<span class="text-text-secondary">Exchange Verification:</span>
-<span class="text-status-positive font-bold">100% Primary Filings</span>
+<span class="text-text-secondary">Editorial Policy:</span>
+<span class="text-status-positive font-bold">Non-Advisory Research</span>
 </div>
 </div>
 <a class="w-full min-h-[44px] bg-[#1D4ED8] hover:bg-blue-800 text-white font-headline-sm text-[12px] font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors border border-blue-900" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
@@ -1004,14 +973,14 @@
 <span>Join Free Telegram Desk ↗</span>
 </a>
 </div>
-<!-- Demat KYC Checklist Interactive Widget -->
+<!-- Account Onboarding Checklist -->
 <div class="bg-surface border border-border-strong p-5 shadow-sm">
 <div class="flex items-center justify-between pb-3 border-b border-border-strong mb-4">
 <div class="flex items-center gap-2">
 <svg aria-hidden="true" class="text-primary inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg>
 <h4 class="font-headline-sm text-headline-sm uppercase text-on-surface font-bold tracking-tight">Demat KYC Checklist</h4>
 </div>
-<span class="font-label-ticker text-label-ticker text-text-secondary">SEBI 2025</span>
+<span class="font-label-ticker text-label-ticker text-text-secondary">SEBI KYC</span>
 </div>
 <p class="font-body-sm text-body-sm text-text-secondary mb-4">Ensure mandatory compliance items are verified to avoid account freezing:</p>
 <div class="space-y-3 font-body-sm text-body-sm">
@@ -1045,28 +1014,23 @@
 </label>
 </div>
 </div>
-<!-- Assisted KYC Onboarding Support Banner -->
+<!-- Research & Tariff Disclaimer Banner -->
 <div class="bg-[#FEF3C7] border border-border-strong border-l-4 border-l-[#D97706] p-5 shadow-sm space-y-3">
 <div class="flex items-center gap-2">
-<svg aria-hidden="true" class="text-[#B45309] inline-block shrink-0" data-nosnippet="" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+<svg aria-hidden="true" class="text-[#B45309] inline-block shrink-0" data-nosnippet="" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
 <span class="font-label-caps text-label-caps uppercase font-bold tracking-wider text-amber-900">
-            ASSISTED KYC ONBOARDING DESK
+            EDITORIAL &amp; PARTNER LINK NOTE
           </span>
 </div>
 <h4 class="font-headline-sm text-headline-sm uppercase text-stone-900 font-bold">
-          Stuck on Demat KYC or Nominee Setup?
+          Verify Current Broker Schedules
         </h4>
 <p class="font-body-sm text-body-sm text-stone-800 leading-relaxed">
-          Get Free Step-by-Step Onboarding Help on WhatsApp or Telegram. Neutral regulatory routing, zero commercial kickbacks, zero unwanted sales calls.
+          Account-opening buttons marked as partner links may earn StockUnboxed a referral commission at no cost to you. Check each broker's latest published tariff sheet before onboarding.
         </p>
-<div class="pt-2 flex flex-col gap-2">
-<a class="w-full inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-[#15803D] hover:bg-emerald-800 text-white font-headline-sm text-[12px] font-bold uppercase tracking-wider transition-colors border border-[#15803D] shadow-xs" href="https://wa.me/919999999999?text=Assistance%20required%20for%20Demat%20KYC%20and%20Nominee%20Filing" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-<span>WhatsApp KYC Desk ↗</span>
-</a>
-<a class="w-full inline-flex items-center justify-center min-h-[40px] px-5 py-2 bg-well hover:bg-surface text-on-surface font-headline-sm text-[11px] font-bold uppercase tracking-wider transition-colors border border-border-strong shadow-xs" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="mr-1.5 inline-block shrink-0" data-nosnippet="" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-<span>Telegram Channel Backup ↗</span>
+<div class="pt-1">
+<a class="w-full inline-flex items-center justify-center min-h-[40px] px-5 py-2 bg-well hover:bg-surface text-on-surface font-headline-sm text-[11px] font-bold uppercase tracking-wider transition-colors border border-border-strong shadow-xs" href="/editorial-policy/">
+<span>Read Editorial Policy →</span>
 </a>
 </div>
 </div>
@@ -1082,13 +1046,13 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Intelligence</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Hubs</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Moat Diagnostics</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Forensic Case Files</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/market-data/">Capital Allocation Matrices</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">Promoter Pledge Tracker</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">Working Capital Traps</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/case-studies/">India Case Studies</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/updates/">Earnings Updates</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/market-data/">India Market Data</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">Superstar Portfolios</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/ipo/">India IPO Tracker</a></li>
 </ul>
 </div>
 <!-- Col 2: Education Tracks -->
@@ -1106,18 +1070,18 @@
 <div class="space-y-3">
 <div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Governance &amp; Trust</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Charter</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Zero Affiliate Pledge</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">SEBI Compliance Norms</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/about/">About StockUnboxed</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Policy</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">SEBI &amp; Risk Disclaimer</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/privacy/">Privacy Policy &amp; Cookies</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/sitemap/">Sitemap</a></li>
 </ul>
 </div>
 <!-- Col 4: Terminal Desk -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Terminal Desk</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Desk</div>
 <p class="text-text-secondary text-[12px] leading-relaxed">
-          StockUnboxed Financial Intelligence is maintained by forensic accountants and algorithmic quantitative analysts. Dedicated to elevating retail investor cognition.
+          StockUnboxed is an independent educational research portal analyzing public corporate filings and financial statements. Not investment advice.
         </p>
 <div class="pt-1">
 <a class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1D4ED8] text-white font-mono text-[11px] uppercase rounded hover:bg-blue-700 transition-colors" href="https://t.me/stockunboxed" rel="noopener noreferrer" target="_blank">
@@ -1143,11 +1107,11 @@
         © 2024–2026 STOCKUNBOXED FINANCIAL INTELLIGENCE. ALL RIGHTS RESERVED.
       </div>
 <div class="flex items-center gap-4 text-text-secondary font-mono text-[11px]">
-<span>MCA-21 VERIFIED</span>
+<span>BSE &amp; NSE DISCLOSURES</span>
 <span>•</span>
-<span>SEBI NORMS COMPLIANT</span>
+<span>NON-ADVISORY EDUCATION</span>
 <span>•</span>
-<span>WCAG 2.2 AA VERIFIED</span>
+<span>INDIA EDITION</span>
 </div>
 </div>
 </div>

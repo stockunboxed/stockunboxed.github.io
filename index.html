@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html class="h-full bg-[#FAF8F5]" lang="en">
-<head>
+<head><link as="image" fetchpriority="high" href="./static/images/stockunboxed-og.webp" rel="preload" type="image/webp"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Corporate Forensic Analysis &amp; Balance Sheet Audits | Stock Unboxed</title>
@@ -11,7 +11,7 @@
 <!-- Search Engine Crawling Directives -->
 <meta content="index, follow" name="robots"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="googlebot"/>
-<!-- Canonical & Regional Hreflang Cluster -->
+<!-- Canonical & Regional Hreflang Cluster (Only on regional homepage equivalents) -->
 <link href="https://stockunboxed.github.io/" hreflang="x-default" rel="alternate"/>
 <link href="https://stockunboxed.github.io/in/" hreflang="en-in" rel="alternate"/>
 <link href="https://stockunboxed.github.io/us/" hreflang="en-us" rel="alternate"/>
@@ -84,15 +84,15 @@
 <!-- Top Market Ticker Strip -->
 <!-- TOP GLOBAL EDITORIAL DISCLOSURE STRIP (13px Font, WCAG AAA compliant text) -->
 <aside aria-label="Editorial Transparency Policy" class="w-full bg-[#1C1917] text-[#D6D3D1] border-b border-stone-800 text-[13px] px-4 py-1.5 flex items-center justify-center text-center font-sans tracking-wide select-none">
-<span><strong>Editorial Note:</strong> Independent primary-source analysis. No stock tips. May contain partner links. All data cross-audited against statutory regulatory filings.</span>
+<span><strong>Editorial Note:</strong> Independent primary-source research for educational use only. No stock tips or investment advice. Some broker tools contain clearly marked partner links.</span>
 </aside>
-<!-- TOP LIVE MARKET TICKER BAR (Indian & Global indices with WCAG 2.2.2 Pause Button) -->
-<div aria-label="Live Market Terminal Ticker" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('global')" data-x-init="initTicker()" id="ticker-container" role="region">
+<!-- TOP MARKET BENCHMARK TICKER BAR (Dynamic live pulse on VM, dated snapshot on static export) -->
+<div aria-label="Market Benchmark Strip" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('global')" data-x-init="initTicker()" id="ticker-container" role="region">
 <!-- Ticker Scroll Area -->
 <div class="flex items-center gap-5 tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none py-1 mr-2 flex-1" id="ticker-track">
 <span class="flex items-center gap-1.5 shrink-0">
-<span class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" data-x-bind-class="isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]'" id="ticker-pulse"></span>
-<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider">BENCHMARK STRIP:</span>
+<span class="w-2 h-2 rounded-full" data-x-bind-class="pulseItems.length &gt; 0 ? (isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]') : 'bg-[#A8A29E]'" id="ticker-pulse"></span>
+<span class="text-[#A8A29E] font-semibold text-[11px] uppercase tracking-wider" data-x-text="pulseItems.length &gt; 0 ? 'LIVE BENCHMARKS:' : 'BENCHMARK SNAPSHOT:'">BENCHMARK SNAPSHOT:</span>
 </span>
 <template data-x-bind-key="item.symbol" data-x-for="(item, idx) in pulseItems">
 <div class="flex items-center gap-5 shrink-0">
@@ -179,26 +179,13 @@
       timer: null,
       flashTimer: null,
       initTicker() {
+        // Live pulse only runs on dynamic VM host
         this.fetchPulse();
         this.timer = setInterval(() => {
           if (!this.isPaused && !document.hidden) {
             this.fetchPulse();
           }
         }, 10000);
-
-        // Flash simulation like Stitch
-        this.flashTimer = setInterval(() => {
-          if (this.isPaused) return;
-          const flashNodes = document.querySelectorAll('.ticker-flash');
-          if (flashNodes.length > 0) {
-            const randNode = flashNodes[Math.floor(Math.random() * flashNodes.length)];
-            randNode.style.backgroundColor = 'rgba(217, 119, 6, 0.25)';
-            randNode.style.borderRadius = '4px';
-            setTimeout(() => {
-              randNode.style.backgroundColor = 'transparent';
-            }, 400);
-          }
-        }, 4500);
       },
       togglePause() {
         this.isPaused = !this.isPaused;
@@ -299,7 +286,7 @@
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/market-data/">
         Market Data
       </a>
-<a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/tools/sip-calculator/">
+<a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/tools/">
         Calculators
       </a>
 </nav>
@@ -344,33 +331,25 @@
 </a>
 </div>
 </div>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/case-studies/">
+<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/case-studies/">
 <svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
-<span>Forensic Case Studies</span>
+<span>Case Studies</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/learn/">
 <svg aria-hidden="true" class="text-[#1E3A8A] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
 <span>Learn Tracks</span>
 </a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/market-data/">
+<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/market-data/">
 <svg aria-hidden="true" class="text-[#15803D] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
-<span>Market Data Terminal</span>
+<span>Market Data</span>
 </a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/ipo/">
-<svg aria-hidden="true" class="text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg>
-<span>IPO Tracker</span>
-</a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/sip-calculator/">
+<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/">
 <svg aria-hidden="true" class="text-[#7F1D1D] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="8.01" y1="10" y2="10"></line><line x1="12" x2="12.01" y1="10" y2="10"></line><line x1="16" x2="16.01" y1="10" y2="10"></line><line x1="8" x2="8.01" y1="14" y2="14"></line><line x1="12" x2="12.01" y1="14" y2="14"></line><line x1="16" x2="16.01" y1="14" y2="14"></line><line x1="8" x2="12" y1="18" y2="18"></line><line x1="16" x2="16.01" y1="18" y2="18"></line></svg>
 <span>Calculators</span>
 </a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/brokers/">
-<svg aria-hidden="true" class="text-[#524E4A] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M10 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h5"></path><path d="M14 21h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-5"></path><path d="M12 2v20"></path></svg>
-<span>Broker Audit &amp; Demat</span>
-</a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/in/superstar-portfolios/">
+<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/us/portfolios/">
 <svg aria-hidden="true" class="text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-<span>Superstar Portfolios</span>
+<span>13F Institutional Portfolios</span>
 </a>
 <a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B]" href="/glossary/">
 <svg aria-hidden="true" class="text-[#524E4A] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
@@ -390,12 +369,12 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 <!-- LEFT HERO COLUMN (7 Cols / 55-58%) -->
 <div class="lg:col-span-7 flex flex-col gap-5 text-left">
-<!-- Live Status Frosted Pill -->
+<!-- Status Pill -->
 <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 bg-white/80 backdrop-blur-md border border-[#9E9890] rounded-full shadow-xs">
-<span class="w-2 h-2 rounded-full bg-[#15803D] animate-ping"></span>
+<span class="w-2 h-2 rounded-full bg-[#15803D]"></span>
 <span class="font-mono text-[11px] font-bold tracking-wider text-[#1C1917] uppercase">
             
-            LIVE FORENSIC ENGINE • 237M+ DEMAT MARKET COVERAGE
+            PRIMARY FILING RESEARCH • BSE &amp; NSE COVERAGE
             
           </span>
 </div>
@@ -407,7 +386,7 @@
 <!-- Subheadline (17px, #524E4A) -->
 <p class="text-[16px] sm:text-[17px] text-[#524E4A] font-sans leading-relaxed max-w-2xl">
           
-          100% independent stock market education, 10-year forensic case studies, DRHP risk audits, and precision calculators—zero stock tips, zero noise. Audited directly against official statutory filings.
+          Independent stock market education, multi-year financial case studies, DRHP risk audits, and precision calculators—zero stock tips, zero noise. Grounded in official public filings.
           
         </p>
 <!-- Dual Action Bar (48px height, 3D bottom lip) -->
@@ -442,16 +421,16 @@
 <!-- Trust Stats Well -->
 <div class="bg-[#F5F2EB] border border-[#9E9890] rounded-lg p-3 sm:p-4 grid grid-cols-3 gap-2 sm:gap-4 text-center mt-2 max-w-xl">
 <div class="flex flex-col items-center justify-center">
-<span class="font-mono text-xl sm:text-2xl font-bold text-[#1C1917] tabular-nums">45+</span>
-<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">Audited Case Studies</span>
+<span class="font-mono text-xl sm:text-2xl font-bold text-[#1C1917] tabular-nums">Case Studies</span>
+<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">Company Audits</span>
 </div>
 <div class="flex flex-col items-center justify-center border-x border-[#9E9890]">
-<span class="font-mono text-xl sm:text-2xl font-bold text-[#1C1917] tabular-nums">10-Yr</span>
-<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">Historical Statement Data</span>
+<span class="font-mono text-xl sm:text-2xl font-bold text-[#1C1917] tabular-nums">Multi-Yr</span>
+<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">Statement History</span>
 </div>
 <div class="flex flex-col items-center justify-center">
-<span class="font-mono text-xl sm:text-2xl font-bold text-[#15803D] tabular-nums">100%</span>
-<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">SEBI / BSE Filing Verified</span>
+<span class="font-mono text-xl sm:text-2xl font-bold text-[#15803D] tabular-nums">Filings</span>
+<span class="text-[10px] sm:text-[11px] uppercase font-mono font-medium text-[#524E4A] mt-0.5">SEBI / BSE Cited</span>
 </div>
 </div>
 <!-- Hero Community & Weekly Briefing Box -->
@@ -459,12 +438,12 @@
 <div class="flex items-center justify-between gap-2 mb-2">
 <div class="flex items-center gap-2">
 <svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="16" rx="2" width="20" x="2" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-<span class="font-serif text-[14px] font-bold text-[#1C1917]">The Forensic Dispatch</span>
+<span class="font-serif text-[14px] font-bold text-[#1C1917]">The Research Dispatch</span>
 </div>
 <span class="font-mono text-[10px] uppercase font-semibold text-[#15803D] bg-[#DCFCE7] px-2 py-0.5 rounded">Weekly Briefing</span>
 </div>
 <p class="text-[12px] text-[#524E4A] leading-relaxed mb-3">
-            Join 18,000+ institutional analysts and individual investors receiving weekly balance sheet forensic audits directly in their inbox. Zero stock tips, zero spam.
+            Receive weekly balance sheet case studies and primary-filing summaries directly in your inbox. Zero stock tips, zero spam.
           </p>
 <form action="/subscribe" class="flex flex-col sm:flex-row gap-2" method="post">
 <input class="flex-1 h-10 px-3 bg-[#FAF8F5] border border-[#9E9890] rounded text-[12px] text-[#1C1917] placeholder:text-[#524E4A]/60 focus:border-[#991B1B] focus:ring-1 focus:ring-[#991B1B]" name="email" placeholder="Enter your email for weekly research..." required="" type="email"/>
@@ -538,7 +517,7 @@
 <span class="px-2 py-0.5 bg-[#F5F2EB] text-[#1C1917] font-mono text-[10px] uppercase font-bold rounded">
                 Balance Sheet Forensic Scorecard
               </span>
-<span class="font-mono text-[11px] text-[#524E4A]">Statutory MCA-21</span>
+<span class="font-mono text-[11px] text-[#524E4A]">BSE / NSE Filings</span>
 </div>
 <div class="flex items-center gap-3.5">
 <!-- Circular SVG Radial Gauge -->
@@ -669,7 +648,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/in/case-studies/itc-limited-ratio-analysis-fundamental-audit/">
-<img alt="ITC Limited FY26 Ratio Analysis &amp; Q2 FY27 Cigarette Excise Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" fetchpriority="high" height="675" loading="eager" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="ITC Limited FY26 Ratio Analysis &amp; Q2 FY27 Cigarette Excise Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="sync" fetchpriority="high" height="675" loading="eager" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -1849,7 +1828,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/in/case-studies/tata-motors-demerger-jlr-debt-roce-case-study/">
-<img alt="Tata Motors Demerger Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="Tata Motors Demerger Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -1985,7 +1964,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/in/case-studies/sbi-state-bank-of-india-ratio-analysis-audit/">
-<img alt="State Bank of India FY26 &amp; Q2 FY27 Banking Ratio Audit (NIM, GNPA, CRAR)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="State Bank of India FY26 &amp; Q2 FY27 Banking Ratio Audit (NIM, GNPA, CRAR)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -2121,7 +2100,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/in/case-studies/itc-limited-ratio-analysis-fundamental-audit/">
-<img alt="ITC Limited FY26 Ratio Analysis &amp; Q2 FY27 Cigarette Excise Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="ITC Limited FY26 Ratio Analysis &amp; Q2 FY27 Cigarette Excise Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -2721,7 +2700,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/us/case-studies/chipotle-cmg-q3-2026-comp-sales-margin-lease-audit/">
-<img alt="Chipotle Mexican Grill Q3 2026 Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="Chipotle Mexican Grill Q3 2026 Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -2944,7 +2923,7 @@
 </div>
 <!-- Flagship Editorial Image (Responsive Aspect Banner Lock) -->
 <a class="w-full aspect-video sm:h-64 rounded-lg overflow-hidden relative group block bg-[#1C1917]" href="/in/case-studies/dr-reddys-sun-pharma-aurobindo-usfda-form-483-oai-audit/">
-<img alt="USFDA Form 483 Regulatory Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&amp;w=1200&amp;auto=format&amp;fit=crop';" src="https://images.unsplash.com/photo-1579165466791-78822231267f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" width="1200"/>
+<img alt="USFDA Form 483 Regulatory Audit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" decoding="async" height="675" loading="lazy" onerror="this.onerror=null; this.src='./static/images/stockunboxed-og.webp';" src="./static/images/stockunboxed-og.webp" width="1200"/>
 <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/90 via-[#1C1917]/30 to-transparent flex items-end p-4">
 <span class="text-white font-mono text-[11px] uppercase tracking-wider bg-black/80 px-2.5 py-1 rounded backdrop-blur-sm border border-stone-700">
                   10-Year Turnaround Dossier • Statutory Audit
@@ -3506,7 +3485,7 @@
 <div class="bg-white border border-[#9E9890] rounded-lg p-3 flex items-center gap-2.5">
 <svg aria-hidden="true" class="text-[#991B1B] shrink-0 inline-block" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="16" y2="12"></line><line x1="12" x2="12.01" y1="8" y2="8"></line></svg>
 <p class="text-[12px] text-[#524E4A] leading-snug">
-            All models use non-discretionary statutory formulas. No affiliate revenue or referral kickbacks.
+            All calculator models use transparent, non-discretionary public formulas and fee schedules.
           </p>
 </div>
 </section>
@@ -3654,13 +3633,13 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-[13px]">
 <!-- Col 1: Intelligence -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Intelligence</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Hubs</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/us/case-studies/">Moat Diagnostics</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/us/case-studies/">Forensic Case Files</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/us/market-data/">Capital Allocation Matrices</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">Promoter Pledge Tracker</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/us/case-studies/">Working Capital Traps</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/case-studies/">Case Studies Archive</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/market-data/">Market Data Overview</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/in/superstar-portfolios/">India Superstar Ledgers</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/us/portfolios/">US 13F Portfolios</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/tools/">Financial Calculators</a></li>
 </ul>
 </div>
 <!-- Col 2: Education Tracks -->
@@ -3678,18 +3657,18 @@
 <div class="space-y-3">
 <div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Governance &amp; Trust</div>
 <ul class="space-y-2 text-text-secondary font-sans">
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Charter</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Zero Affiliate Pledge</a></li>
-<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">SEBI Compliance Norms</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/about/">About StockUnboxed</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/editorial-policy/">Editorial Policy</a></li>
+<li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/disclaimer/">Regulatory Disclaimer</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/privacy/">Privacy Policy &amp; Cookies</a></li>
 <li><a class="hover:text-on-surface hover:underline min-h-[32px] inline-flex items-center" href="/sitemap/">Sitemap</a></li>
 </ul>
 </div>
 <!-- Col 4: Terminal Desk -->
 <div class="space-y-3">
-<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Terminal Desk</div>
+<div class="font-mono text-[11px] font-bold text-primary uppercase tracking-wider">Research Desk</div>
 <p class="text-text-secondary text-[12px] leading-relaxed">
-          StockUnboxed Financial Intelligence is maintained by forensic accountants and algorithmic quantitative analysts. Dedicated to elevating retail investor cognition.
+          StockUnboxed is an independent educational research portal analyzing public corporate filings and financial statements. Not investment advice.
         </p>
 <div class="pt-2 flex items-center gap-2">
 <span class="inline-block w-2 h-2 rounded-full bg-status-positive"></span>
@@ -3708,11 +3687,11 @@
         © 2024–2026 STOCKUNBOXED FINANCIAL INTELLIGENCE. ALL RIGHTS RESERVED.
       </div>
 <div class="flex items-center gap-4 text-text-secondary font-mono text-[11px]">
-<span>MCA-21 VERIFIED</span>
+<span>PRIMARY FILING RESEARCH</span>
 <span>•</span>
-<span>SEBI NORMS COMPLIANT</span>
+<span>NON-ADVISORY EDUCATION</span>
 <span>•</span>
-<span>WCAG 2.2 AA VERIFIED</span>
+<span>GLOBAL EDITION</span>
 </div>
 </div>
 </div>
