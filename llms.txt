@@ -9,7 +9,7 @@ StockUnboxed is an independent financial research platform analyzing corporate c
 - [Indian Corporate Forensics](https://stockunboxed.github.io/in/): Indian equity filings, 10-year balance sheet audits, and ROCE analyses.
 - [US Corporate Forensics & SEC EDGAR Hub](https://stockunboxed.github.io/us/): SEC 10-K teardowns, GAAP vs Non-GAAP reconciliations, and cash flow conversions.
 - [US Institutional 13F Portfolios](https://stockunboxed.github.io/us/portfolios/): SEC Form 13F-HR equity ledgers, including Warren Buffett / Berkshire Hathaway ($304.2B final 13F).
-- [Indian Superstar Portfolios](https://stockunboxed.github.io/in/superstar-portfolios/): Clause 35 (>1% stake) ledgers and INR-adjusted global benchmark portfolios.
+- [Indian Superstar Portfolios](https://stockunboxed.github.io/in/superstar-portfolios/): SEBI Reg 31 shareholding pattern (>1% stake) ledgers and INR-adjusted global benchmark portfolios.
 - [SEBI DRHP IPO Risk Directory](https://stockunboxed.github.io/in/ipo-drhp-audits/): Indian IPO draft red herring prospectus reviews, debt encumbrances, and OFS proceed allocations.
 - [US GAAP vs Non-GAAP Reconciliation Desk](https://stockunboxed.github.io/us/gaap-reconciliations/): Deconstruction of stock-based compensation (SBC), ASC 985-20 software capitalization, and cash flow conversion.
 - [Common-Size Statement & Financial Ratio Calculator](https://stockunboxed.github.io/tools/common-size-ratio-calculator/): Vertical common-size P&L and balance sheet statements, 9 core liquidity/solvency/profitability ratios, and CSV export.
@@ -19,7 +19,7 @@ StockUnboxed is an independent financial research platform analyzing corporate c
 - [SIP & Inflation Compounding Calculator](https://stockunboxed.github.io/tools/sip-calculator/): Real purchasing power, CPI inflation drag, and systematic investment models.
 - [Position Size & Risk Calculator](https://stockunboxed.github.io/tools/position-size-calculator/): Fixed-fractional trade risk sizing and stop-loss contract limiter.
 
-## Institutional & Superstar Portfolios (13F & Clause 35 Editions)
+## Institutional & Superstar Portfolios (13F & SEBI Reg 31 Editions)
 - [Warren Buffett Portfolio 2026: $304.2B Final 13F Breakdown](https://stockunboxed.github.io/us/portfolios/warren-buffett-berkshire-hathaway/): Final Q3 2026 SEC Form 13F-HR ($304.2B across 30 U.S. stocks), $352.3B net cash, and wholly owned subsidiaries.
 - [Warren Buffett Portfolio 2026 in Rupees: $304.2B (₹28.27L Cr) Audit](https://stockunboxed.github.io/in/superstar-portfolios/warren-buffett-berkshire-hathaway/): Berkshire Hathaway 13F portfolio, $352.3B cash pile, and BRK.A/BRK.B share prices converted at ₹92.9318/USD (Dec 2, 2026 RBI/FBIL).
 - [Radhakishan Damani Latest Portfolio 2026](https://stockunboxed.github.io/in/superstar-portfolios/radhakishan-damani/): Founder of Avenue Supermarts (DMart): ~₹1.38L–₹1.53L Cr across 7 core listed NSE/BSE stocks (Q2 FY27), India Cements exited.
