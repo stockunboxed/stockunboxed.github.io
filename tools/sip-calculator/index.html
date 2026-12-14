@@ -70,7 +70,7 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 <!-- JSON-LD Structured Data Schema (@graph) -->
 <script type="application/ld+json">
-      {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/tools/sip-calculator/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://stockunboxed.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Sip Calculator", "item": "https://stockunboxed.github.io/tools/sip-calculator/"}]}, {"@type": "WebApplication", "@id": "https://stockunboxed.github.io/tools/sip-calculator/#webapp", "name": "SIP Calculator India: Returns & Inflation | StockUnboxed", "description": "Calculate real SIP wealth accumulation with our free calculator. Factors in CPI inflation erosion and nominal compounding with zero commercial bias.", "url": "https://stockunboxed.github.io/tools/sip-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://stockunboxed.github.io/#organization"}}]}
+      {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/tools/sip-calculator/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://stockunboxed.github.io/tools/"}, {"@type": "ListItem", "position": 3, "name": "Sip Calculator", "item": "https://stockunboxed.github.io/tools/sip-calculator/"}]}, {"@type": "FAQPage", "@id": "https://stockunboxed.github.io/tools/sip-calculator/#faq", "mainEntity": [{"@type": "Question", "name": "How is a Step-Up SIP calculated compared to a flat monthly SIP?", "acceptedAnswer": {"@type": "Answer", "text": "A flat SIP contributes the same monthly amount for the entire tenure, whereas a Step-Up SIP increases your monthly installment by a fixed annual percentage (e.g., 10% every 12 months). Over 15 years starting at ₹25,000/month with a 10% annual step-up, total invested capital rises from ₹45,00,000 (flat) to ₹95,31,745, substantially lifting final corpus."}}, {"@type": "Question", "name": "Why does the SIP calculator show inflation-adjusted real value?", "acceptedAnswer": {"@type": "Answer", "text": "Nominal corpus figures ignore purchasing-power decay. At 6% annual CPI inflation over 15 years, ₹1 crore of future nominal value holds roughly ₹41.73 lakh of today's purchasing power. Modeling real value prevents underfunding long-term retirement or education goals."}}, {"@type": "Question", "name": "Is SIP return compounded monthly or annually?", "acceptedAnswer": {"@type": "Answer", "text": "In mutual fund SIP modeling, expected annual CAGR (e.g., 12%) is converted into a monthly rate (Annual Rate / 12) and compounded across each monthly installment at the beginning of each period using the standard annuity-due future value formula."}}]}, {"@type": "WebApplication", "@id": "https://stockunboxed.github.io/tools/sip-calculator/#webapp", "name": "SIP Calculator India: Returns & Inflation | StockUnboxed", "description": "Calculate real SIP wealth accumulation with our free calculator. Factors in CPI inflation erosion and nominal compounding with zero commercial bias.", "url": "https://stockunboxed.github.io/tools/sip-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript. Requires HTML5.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://stockunboxed.github.io/#organization"}, "datePublished": "2026-11-15", "dateModified": "2026-12-06"}]}
     </script>
 </head>
 <body class="min-h-full flex flex-col bg-[#FAF8F5] text-[#1C1917] font-sans antialiased">
@@ -96,7 +96,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium" data-x-text="item.name"></span>
 <span class="tabular-nums font-semibold" data-x-text="item.price"></span>
-<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + '%') : ('Loss of ' + Math.abs(item.change) + '%')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
+<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + ' percent') : ('Loss of ' + Math.abs(item.change) + ' percent')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
 </span>
 <span class="text-[#44403C]">|</span>
 </div>
@@ -106,7 +106,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">S&amp;P 500</span>
 <span class="tabular-nums font-semibold">5,864.67</span>
-<span aria-label="Gain of 0.74%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.74 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.74%
             </span>
 </span>
@@ -114,7 +114,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">NASDAQ 100</span>
 <span class="tabular-nums font-semibold">18,983.47</span>
-<span aria-label="Gain of 0.92%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.92 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.92%
             </span>
 </span>
@@ -122,7 +122,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">NIFTY 50</span>
 <span class="tabular-nums font-semibold">24,180.80</span>
-<span aria-label="Gain of 0.45%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.45 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.45%
             </span>
 </span>
@@ -130,7 +130,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">FTSE 100</span>
 <span class="tabular-nums font-semibold">8,274.20</span>
-<span aria-label="Gain of 0.18%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.18 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.18%
             </span>
 </span>
@@ -138,7 +138,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">GOLD (OZ)</span>
 <span class="tabular-nums font-semibold">$2,684.50</span>
-<span aria-label="Loss of 0.41%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.41 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.41%
             </span>
 </span>
@@ -146,7 +146,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">BRENT CRUDE</span>
 <span class="tabular-nums font-semibold">$73.85</span>
-<span aria-label="Loss of 0.72%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.72 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.72%
             </span>
 </span>
@@ -154,7 +154,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">US 10Y YIELD</span>
 <span class="tabular-nums font-semibold">4.44%</span>
-<span aria-label="Loss of 0.02%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.02 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.02%
             </span>
 </span>
@@ -445,19 +445,19 @@
 <div class="space-y-2">
 <div class="flex justify-between items-center">
 <label class="font-mono text-[11px] uppercase font-bold text-[#524E4A] cursor-pointer" for="sip-monthly-input">MONTHLY INVESTMENT</label>
-<span class="font-mono font-bold text-[#1C1917] text-base">$<span id="sip-monthly-display">25,000</span></span>
+<span class="font-mono font-bold text-[#1C1917] text-base">₹<span id="sip-monthly-display">25,000</span></span>
 </div>
 <div class="flex items-center gap-3">
-<span class="font-mono text-xs text-[#524E4A]">$</span>
+<span class="font-mono text-xs text-[#524E4A]">₹</span>
 <input class="w-full bg-white border border-[#9E9890] px-3 py-2 font-mono text-sm font-bold text-[#1C1917] rounded shadow-xs focus:ring-2 focus:ring-[#15803D] outline-none" id="sip-monthly-input" max="1000000" min="500" name="sip_monthly" step="500" type="number" value="25000"/>
 </div>
 <label class="sr-only" for="sip-monthly-slider">Monthly Investment Slider</label>
 <input class="w-full h-2 bg-[#E7E5E4] rounded-lg appearance-none cursor-pointer accent-[#15803D]" id="sip-monthly-slider" max="200000" min="500" step="500" type="range" value="25000"/>
 <div class="flex justify-between text-[10px] font-mono text-[#524E4A]">
-<span>$500</span>
-<span>$50,000</span>
-<span>$1,00,000</span>
-<span>$2,00,000</span>
+<span>₹500</span>
+<span>₹50,000</span>
+<span>₹1,00,000</span>
+<span>₹2,00,000</span>
 </div>
 </div>
 <!-- Expected Return % Input + Slider -->
@@ -550,25 +550,25 @@
 <!-- Total Invested -->
 <div class="bg-[#F5F2EB] border border-[#9E9890] p-4 rounded-lg">
 <span class="font-mono text-[11px] uppercase text-[#524E4A] block">TOTAL INVESTED CAPITAL</span>
-<span class="font-mono text-2xl font-bold text-[#1C1917] mt-1 block" id="kpi-total-invested">$45,00,000</span>
+<span class="font-mono text-2xl font-bold text-[#1C1917] mt-1 block" id="kpi-total-invested">₹95,31,745</span>
 <span class="text-[11px] text-[#524E4A] mt-0.5 block" id="kpi-invested-sub">180 Monthly Installments</span>
 </div>
 <!-- Estimated Wealth Gain -->
 <div class="bg-[#DCFCE7]/40 border border-[#86EFAC] p-4 rounded-lg">
 <span class="font-mono text-[11px] uppercase text-[#15803D] font-bold block">ESTIMATED WEALTH GAIN</span>
-<span class="font-mono text-2xl font-bold text-[#15803D] mt-1 block" id="kpi-wealth-gain">$79,48,295</span>
-<span class="text-[11px] text-[#15803D] font-semibold mt-0.5 block" id="kpi-gain-multiple">Compounding Gain: +176.6%</span>
+<span class="font-mono text-2xl font-bold text-[#15803D] mt-1 block" id="kpi-wealth-gain">₹1,21,77,879</span>
+<span class="text-[11px] text-[#15803D] font-semibold mt-0.5 block" id="kpi-gain-multiple">Compounding Gain: +127.8%</span>
 </div>
 <!-- Nominal Future Value -->
 <div class="bg-white border-2 border-[#1C1917] p-4 rounded-lg shadow-sm">
 <span class="font-mono text-[11px] uppercase font-bold text-[#1C1917] block">NOMINAL TOTAL MATURITY</span>
-<span class="font-mono text-2xl sm:text-3xl font-extrabold text-[#1C1917] mt-1 block" id="kpi-future-value">$1,24,48,295</span>
+<span class="font-mono text-2xl sm:text-3xl font-extrabold text-[#1C1917] mt-1 block" id="kpi-future-value">₹2,17,09,624</span>
 <span class="text-[11px] text-[#524E4A] mt-0.5 block">Pre-Inflation Future Value</span>
 </div>
 <!-- Real Inflation-Adjusted Purchasing Power -->
 <div class="bg-[#FEF3C7]/60 border border-[#FCD34D] p-4 rounded-lg">
 <span class="font-mono text-[11px] uppercase font-bold text-[#92400E] block">REAL PURCHASING POWER</span>
-<span class="font-mono text-2xl font-bold text-[#B45309] mt-1 block" id="kpi-real-value">$51,94,228</span>
+<span class="font-mono text-2xl font-bold text-[#B45309] mt-1 block" id="kpi-real-value">₹90,58,667</span>
 <span class="text-[11px] text-[#92400E] mt-0.5 block" id="kpi-inflation-erosion">Inflation Drag: -58.3%</span>
 </div>
 </div>
@@ -576,15 +576,15 @@
 <div class="space-y-2 pt-2">
 <div class="flex justify-between items-center text-xs font-mono">
 <span class="font-semibold text-[#1C1917]">WEALTH DISTRIBUTION</span>
-<span class="text-[#524E4A]" id="sip-ratio-summary">36% Invested / 64% Growth</span>
+<span class="text-[#524E4A]" id="sip-ratio-summary">44% Invested / 56% Growth</span>
 </div>
 <div class="w-full h-4 bg-[#E7E5E4] rounded-full overflow-hidden flex">
-<div class="bg-[#1C1917] h-full transition-all duration-300" id="bar-invested" style="width: 36%;"></div>
-<div class="bg-[#15803D] h-full transition-all duration-300" id="bar-gain" style="width: 64%;"></div>
+<div class="bg-[#1C1917] h-full transition-all duration-300" id="bar-invested" style="width: 44%;"></div>
+<div class="bg-[#15803D] h-full transition-all duration-300" id="bar-gain" style="width: 56%;"></div>
 </div>
 <div class="flex items-center gap-4 text-[11px] font-mono text-[#524E4A]">
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-[#1C1917] rounded-sm"></span> Invested Capital (<span id="pct-invested">36</span>%)</span>
-<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-[#15803D] rounded-sm"></span> Compounded Growth (<span id="pct-gain">64</span>%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-[#1C1917] rounded-sm"></span> Invested Capital (<span id="pct-invested">44</span>%)</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 bg-[#15803D] rounded-sm"></span> Compounded Growth (<span id="pct-gain">56</span>%)</span>
 </div>
 </div>
 </div>
@@ -620,7 +620,7 @@
 <div class="space-y-1">
 <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#1C1917]">STATUTORY REGULATORY NOTICE &amp; DISCLAIMER</div>
 <p class="text-[12px] text-[#524E4A] max-w-4xl leading-relaxed">
-          Mutual fund investments and systematic investment plans are subject to market risks. Read all scheme related documents carefully before investing. Historical compounding returns do not guarantee future performance. Inflation simulations assume headline CPI indexation as published by the statistical statistical authorities. StockUnboxed distributes zero mutual fund units and earns strictly zero trailer commissions.
+          Mutual fund investments and systematic investment plans are subject to market risks. Read all scheme related documents carefully before investing. Historical compounding returns do not guarantee future performance. Inflation simulations assume headline CPI indexation as published by statistical authorities. StockUnboxed distributes zero mutual fund units and earns zero trailer commissions.
         </p>
 </div>
 </div>
@@ -628,6 +628,50 @@
 <span class="font-mono text-[11px] text-[#524E4A] bg-white border border-[#9E9890] px-3 py-1.5 shadow-sm block rounded">CLIENT-SIDE CALCULATION ENGINE</span>
 </div>
 </div>
+<!-- SIP FORMULA, WORKED EXAMPLE & FAQ -->
+<article class="bg-white border border-[#9E9890] rounded-xl p-6 sm:p-10 shadow-sm space-y-6">
+<h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">SIP Step-Up Formula &amp; Inflation-Adjusted Wealth Guide</h2>
+<p class="text-[15px] text-[#44403C] leading-relaxed">
+      Most generic SIP calculators evaluate a static monthly installment against nominal equity returns, creating an optimistic retirement projection. Incorporating an annual salary step-up and discounting by headline CPI shows the true purchasing power your portfolio retains at maturity.
+    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-[#F5F2EB] border border-[#9E9890] rounded-lg p-5 space-y-2">
+<h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#991B1B]">Compounding &amp; Real Value Equations</h3>
+<p class="font-mono text-xs text-[#1C1917]"><strong>Monthly Deposit (Year y):</strong> P_y = P_0 × (1 + StepUp)^(y − 1)</p>
+<p class="font-mono text-xs text-[#1C1917]"><strong>Nominal FV:</strong> Σ [P_m × (1 + r/12)^(N − m + 1)]</p>
+<p class="font-mono text-xs text-[#1C1917]"><strong>Real Value:</strong> Nominal FV ÷ (1 + CPI)^Years</p>
+</div>
+<div class="bg-[#F5F2EB] border border-[#9E9890] rounded-lg p-5 space-y-2">
+<h3 class="font-mono text-xs font-bold uppercase tracking-wider text-[#15803D]">Worked Default Audit (₹25,000/mo, 10% Step-Up)</h3>
+<ul class="text-xs text-[#44403C] space-y-1 font-mono">
+<li>• Base SIP: ₹25,000/mo | Horizon: 15 Years | Step-Up: 10%/yr</li>
+<li>• Total Invested Capital: <strong>₹95,31,745</strong> (vs. ₹45,00,000 flat)</li>
+<li>• Nominal Value at 12% CAGR: <strong>₹2,17,09,624</strong></li>
+<li>• Real Value at 6% Inflation: <strong>₹90,58,667</strong> (-58.3% CPI drag)</li>
+</ul>
+</div>
+</div>
+<div class="space-y-3 pt-2 border-t border-[#E7E5E4]">
+<h3 class="font-serif text-xl font-bold text-[#1C1917]">Frequently Asked Questions</h3>
+<details class="bg-[#FAF8F5] border border-[#9E9890] rounded-lg p-4">
+<summary class="font-semibold text-[15px] text-[#1C1917] cursor-pointer">How is a Step-Up SIP calculated compared to a flat monthly SIP?</summary>
+<p class="text-[14px] text-[#44403C] leading-relaxed mt-2">A flat SIP contributes the same monthly amount for the entire tenure, whereas a Step-Up SIP increases your monthly installment by a fixed annual percentage (e.g., 10% every 12 months). Over 15 years starting at ₹25,000/month with a 10% annual step-up, total invested capital rises from ₹45,00,000 (flat) to ₹95,31,745, substantially lifting final corpus.</p>
+</details>
+<details class="bg-[#FAF8F5] border border-[#9E9890] rounded-lg p-4">
+<summary class="font-semibold text-[15px] text-[#1C1917] cursor-pointer">Why does the SIP calculator show inflation-adjusted real value?</summary>
+<p class="text-[14px] text-[#44403C] leading-relaxed mt-2">Nominal corpus figures ignore purchasing-power decay. At 6% annual CPI inflation over 15 years, ₹1 crore of future nominal value holds roughly ₹41.73 lakh of today's purchasing power. Modeling real value prevents underfunding long-term retirement or education goals.</p>
+</details>
+<details class="bg-[#FAF8F5] border border-[#9E9890] rounded-lg p-4">
+<summary class="font-semibold text-[15px] text-[#1C1917] cursor-pointer">Is SIP return compounded monthly or annually?</summary>
+<p class="text-[14px] text-[#44403C] leading-relaxed mt-2">In mutual fund SIP modeling, expected annual CAGR (e.g., 12%) is converted into a monthly rate (Annual Rate / 12) and compounded across each monthly installment at the beginning of each period using the standard annuity-due future value formula.</p>
+</details>
+</div>
+<div class="flex flex-wrap gap-3 pt-2 text-xs font-mono">
+<a class="text-[#991B1B] font-bold hover:underline" href="/tools/stock-profit-calculator/">Stock Profit &amp; ROI Calculator →</a>
+<a class="text-[#991B1B] font-bold hover:underline" href="/tools/dcf-valuation-calculator/">DCF Intrinsic Value Calculator →</a>
+<a class="text-[#991B1B] font-bold hover:underline" href="/tools/position-size-calculator/">Position Size &amp; Risk Calculator →</a>
+</div>
+</article>
 </div>
 <!-- JAVASCRIPT SIP COMPOUNDING ENGINE -->
 <script>
@@ -710,7 +754,7 @@
       const kpiInvSub = document.getElementById('kpi-invested-sub');
       const kpiInfDrag = document.getElementById('kpi-inflation-erosion');
 
-      const currencySym = '$';
+      const currencySym = '₹';
       if (kpiInvested) kpiInvested.innerText = currencySym + formatMoney(totalInvested);
       if (kpiGain) kpiGain.innerText = currencySym + formatMoney(wealthGain);
       if (kpiFv) kpiFv.innerText = currencySym + formatMoney(futureValue);

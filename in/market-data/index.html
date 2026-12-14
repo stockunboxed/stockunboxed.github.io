@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Live Market Data Terminal — India | StockUnboxed</title>
-<meta content="Track live market indices, institutional cash flows, and option chain metrics for India." name="description"/>
+<title>India Market Analytics: NIFTY, FII/DII Flows &amp; F&amp;O OI | StockUnboxed</title>
+<meta content="Institutional market snapshot for India covering NIFTY 50, BSE Sensex, India VIX, FII/DII net institutional flows, and key index derivatives metrics." name="description"/>
 <!-- Canonical URL -->
 <link href="https://stockunboxed.github.io/in/market-data/" rel="canonical"/>
 <!-- Search Engine Crawling Directives -->
@@ -14,15 +14,15 @@
 <!-- Canonical & Regional Hreflang Cluster (Only on regional homepage equivalents) -->
 <!-- OpenGraph Social Metadata -->
 <meta content="StockUnboxed" property="og:site_name"/>
-<meta content="Live Market Data Terminal — India | StockUnboxed" property="og:title"/>
-<meta content="Track live market indices, institutional cash flows, and option chain metrics for India." property="og:description"/>
+<meta content="India Market Analytics: NIFTY, FII/DII Flows &amp; F&amp;O OI | StockUnboxed" property="og:title"/>
+<meta content="Institutional market snapshot for India covering NIFTY 50, BSE Sensex, India VIX, FII/DII net institutional flows, and key index derivatives metrics." property="og:description"/>
 <meta content="https://stockunboxed.github.io/in/market-data/" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="https://stockunboxed.github.io/static/images/stockunboxed-og.webp" property="og:image"/>
 <!-- Twitter Card Metadata -->
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="Live Market Data Terminal — India | StockUnboxed" name="twitter:title"/>
-<meta content="Track live market indices, institutional cash flows, and option chain metrics for India." name="twitter:description"/>
+<meta content="India Market Analytics: NIFTY, FII/DII Flows &amp; F&amp;O OI | StockUnboxed" name="twitter:title"/>
+<meta content="Institutional market snapshot for India covering NIFTY 50, BSE Sensex, India VIX, FII/DII net institutional flows, and key index derivatives metrics." name="twitter:description"/>
 <meta content="https://stockunboxed.github.io/static/images/stockunboxed-og.webp" name="twitter:image"/>
 <!-- Brand Favicons & App Manifest -->
 <link href="../../favicon.ico" rel="icon" sizes="16x16 32x32 48x48" type="image/x-icon"/>
@@ -93,7 +93,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium" data-x-text="item.name"></span>
 <span class="tabular-nums font-semibold" data-x-text="item.price"></span>
-<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + '%') : ('Loss of ' + Math.abs(item.change) + '%')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
+<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + ' percent') : ('Loss of ' + Math.abs(item.change) + ' percent')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
 </span>
 <span class="text-[#44403C]">|</span>
 </div>
@@ -103,7 +103,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">NIFTY 50</span>
 <span class="tabular-nums font-semibold">24,180.80</span>
-<span aria-label="Gain of 0.45%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.45 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.45%
             </span>
 </span>
@@ -111,7 +111,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">BANK NIFTY</span>
 <span class="tabular-nums font-semibold">51,876.75</span>
-<span aria-label="Loss of 0.12%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.12 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.12%
             </span>
 </span>
@@ -119,7 +119,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">SENSEX</span>
 <span class="tabular-nums font-semibold">79,486.32</span>
-<span aria-label="Gain of 0.38%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.38 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.38%
             </span>
 </span>
@@ -127,7 +127,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">INDIA VIX</span>
 <span class="tabular-nums font-semibold">14.65</span>
-<span aria-label="Loss of 2.4%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 2.4 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 2.4%
             </span>
 </span>
@@ -135,7 +135,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">GIFT NIFTY</span>
 <span class="tabular-nums font-semibold">24,245.00</span>
-<span aria-label="Gain of 0.52%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.52 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.52%
             </span>
 </span>
@@ -143,7 +143,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">USD / INR (Dec 2 RBI Ref)</span>
 <span class="tabular-nums font-semibold">₹92.93</span>
-<span aria-label="Gain of 0.0%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.0 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.0%
             </span>
 </span>
@@ -151,7 +151,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">BRENT CRUDE</span>
 <span class="tabular-nums font-semibold">$73.85</span>
-<span aria-label="Loss of 0.72%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.72 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.72%
             </span>
 </span>
@@ -375,39 +375,36 @@
 </div>
 <!-- Main Content Landmark -->
 <main class="flex-1" id="main-content">
-<!-- TERMINAL TICKER SUB-HEADER / META STRIP -->
+<!-- TERMINAL REFERENCE SUB-HEADER / META STRIP -->
 <div class="w-full bg-[#F5F2EB] border-b border-[#E7E5E4] px-4 sm:px-6 lg:px-8 py-2.5">
 <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
 <div class="flex items-center flex-wrap gap-2 text-[#524E4A]">
 <span class="font-mono uppercase tracking-wider text-[#524E4A] text-[10px]">Terminal Root</span>
 <span class="text-[#9E9890]">/</span>
-<span class="text-[#1C1917] font-medium">Indian Markets</span>
+<span class="text-[#1C1917] font-medium">
+        Indian Markets
+      </span>
 <span class="text-[#9E9890]">/</span>
-<span class="text-[#991B1B] font-semibold">Live Institutional Dispatch</span>
+<span class="text-[#991B1B] font-semibold">Reference Market Snapshot</span>
 <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-[#9E9890] mx-1.5"></span>
 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#DCFCE7] text-[#15803D] font-mono text-[11px] font-semibold rounded border border-[#9E9890]">
-<span class="w-1.5 h-1.5 rounded-full bg-[#15803D] animate-ping"></span>
-        BSE/NSE DIRECT 24ms TICK FEED
+        NSE / BSE BENCHMARK SNAPSHOT
       </span>
 </div>
 <div class="flex items-center flex-wrap gap-3 font-mono text-xs text-[#524E4A]">
 <div class="inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#9E9890] rounded shadow-xs">
-<span class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse"></span>
-<span class="text-[#1C1917] font-medium">Updated Live</span>
+<span class="text-[#1C1917] font-medium">Reference Snapshot</span>
 <span class="text-[#9E9890]">|</span>
-<button aria-checked="true" class="inline-flex items-center gap-1.5 text-[#991B1B] hover:text-[#1C1917] font-semibold" id="autoRefreshToggle" role="switch" type="button">
-<span>Auto-Refresh</span>
-<span class="px-1.5 py-0.5 text-[10px] bg-[#DCFCE7] text-[#15803D] rounded font-bold">ON</span>
-</button>
+<span class="text-[#524E4A]">Educational Dataset</span>
 </div>
 <div class="flex items-center gap-1.5 px-2">
 <svg aria-hidden="true" class="text-[#524E4A] inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-<span class="tabular-nums" id="market-clock">15:30:00 IST</span>
+<span class="tabular-nums">15:30 IST Close Ref</span>
 </div>
 <div class="hidden lg:flex items-center gap-2 border-l border-[#9E9890] pl-3">
-<span class="text-[#524E4A]">Session:</span>
+<span class="text-[#524E4A]">Settlement:</span>
 <span class="px-2 py-0.5 bg-white text-[#1C1917] font-mono font-semibold text-[11px] border border-[#E7E5E4] rounded">
-          T+1 SETTLEMENT NORMAL
+          T+1 EQUITIES CYCLE
         </span>
 </div>
 </div>
@@ -418,36 +415,35 @@
 <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#E7E5E4] pb-6">
 <div>
 <div class="flex items-center gap-2 text-[#991B1B] font-mono text-[11px] uppercase tracking-wider mb-2">
-<span>FORENSIC SURVEILLANCE &amp; ORDER FLOW DESK</span>
+<span>
+          INDIA NSE/BSE FLOW &amp; BREADTH DESK
+        </span>
 <span class="w-8 h-px bg-[#991B1B]"></span>
 </div>
 <h1 class="font-serif text-[32px] sm:text-[40px] leading-tight font-bold tracking-tight text-[#1C1917]">
-        Institutional Market Pulse &amp; Capital Flow Analytics
+        India Market Pulse &amp; Institutional Capital Flow Desk
       </h1>
 <p class="text-[14px] sm:text-[15px] text-[#524E4A] mt-1.5 max-w-3xl leading-relaxed">
-        Real-time institutional liquidity delta, options surface volatility indexing, and balance-sheet tier diagnostic breadth across domestic and offshore sovereign capital routes.
+        NSE/BSE benchmark snapshot, institutional FII vs. DII flow divergence, and index option positioning summary.
       </p>
 </div>
-<!-- Live Terminal Action Buttons -->
-<div class="flex items-center gap-2 shrink-0">
-<button class="h-10 px-3.5 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm rounded" id="refreshBtn">
-<svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-<span>Sync Matrix</span>
-</button>
-<button class="h-10 px-4 bg-[#991B1B] hover:bg-[#7F1D1D] text-white font-mono text-[11px] uppercase tracking-wider font-semibold flex items-center gap-2 transition-colors shadow-sm rounded" onclick="window.print()">
+<div class="flex items-center gap-2 shrink-0" data-nosnippet="">
+<a class="h-10 px-3.5 bg-white hover:bg-[#F5F2EB] border border-[#9E9890] text-[#1C1917] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-sm rounded" href="/us/market-data/">
+<span>Switch to US Market Desk</span>
+</a>
+<button class="h-10 px-4 bg-[#991B1B] hover:bg-[#7F1D1D] text-white font-mono text-[11px] uppercase tracking-wider font-semibold flex items-center gap-2 transition-colors shadow-sm rounded" onclick="window.print()" type="button">
 <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-<span>Export Audit Log</span>
+<span>Print Snapshot</span>
 </button>
 </div>
 </div>
 <!-- Segment Switcher Strip -->
 <div class="max-w-7xl mx-auto pt-4 flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-semibold uppercase tracking-wide bg-[#1C1917] text-white rounded">All Cash Equities</button>
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors">Indices Pulse</button>
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors">Derivatives &amp; F&amp;O Book</button>
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors">Institutional Cash Flow (FII/DII)</button>
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors">Forensic Market Breadth</button>
-<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors">Sovereign Debt Spreads</button>
+<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-semibold uppercase tracking-wide bg-[#1C1917] text-white rounded" type="button">All Cash Equities</button>
+<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors" type="button">Indices Pulse</button>
+<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors" type="button">Derivatives &amp; F&amp;O Book</button>
+<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors" type="button">Institutional Cash Flow</button>
+<button class="segment-btn px-3.5 py-1.5 text-xs font-mono font-medium uppercase tracking-wide bg-white hover:bg-[#F5F2EB] text-[#524E4A] border border-[#E7E5E4] rounded transition-colors" type="button">Sovereign Debt Spreads</button>
 </div>
 </div>
 <!-- MAIN DASHBOARD COCKPIT (12-COL GRID: 8 COLS MAIN / 4 COLS SIDEBAR) -->
@@ -460,9 +456,11 @@
 <div class="flex items-center justify-between border-b border-[#E7E5E4] pb-2">
 <div class="flex items-center gap-2">
 <span class="w-2.5 h-2.5 bg-[#991B1B]"></span>
-<h2 class="font-mono text-xs font-bold uppercase tracking-tight text-[#1C1917]">5.1 Index Core Diagnostics</h2>
+<h2 class="font-mono text-xs font-bold uppercase tracking-tight text-[#1C1917]">
+              5.1 India Index Core Diagnostics
+            </h2>
 </div>
-<span class="font-mono text-xs text-[#524E4A]">UPDATED: REAL-TIME (TICK-BY-TICK)</span>
+<span class="font-mono text-xs text-[#524E4A]">REFERENCE BENCHMARK SNAPSHOT</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
 <!-- Nifty 50 -->
@@ -587,12 +585,12 @@
 <span class="text-[10px] font-mono text-[#524E4A] mt-0.5 block">Premium: +59.80 pts</span>
 </div>
 <div class="bg-white p-2.5 border border-[#9E9890] rounded">
-<span class="font-mono text-[10px] text-[#524E4A] block">USD / INR SPOT</span>
+<span class="font-mono text-[10px] text-[#524E4A] block">USD / INR (RBI REF)</span>
 <div class="flex items-baseline justify-between mt-1">
-<span class="font-mono font-bold text-sm text-[#1C1917] tabular-nums">₹83.92</span>
-<span class="px-1.5 py-0.2 bg-[#F5F2EB] text-[#524E4A] font-mono text-[11px] font-semibold rounded">[● 0.00%]</span>
+<span class="font-mono font-bold text-sm text-[#1C1917] tabular-nums">₹92.9318</span>
+<span class="px-1.5 py-0.2 bg-[#F5F2EB] text-[#524E4A] font-mono text-[11px] font-semibold rounded">[REF RATE]</span>
 </div>
-<span class="text-[10px] font-mono text-[#524E4A] mt-0.5 block">RBI FX Ref: 83.9450</span>
+<span class="text-[10px] font-mono text-[#524E4A] mt-0.5 block">RBI/FBIL Ref: Dec 2, 2026</span>
 </div>
 <div class="bg-white p-2.5 border border-[#9E9890] rounded">
 <span class="font-mono text-[10px] text-[#524E4A] block">BRENT CRUDE ($/BBL)</span>
@@ -934,14 +932,14 @@
 <span>↗</span>
 </a>
 </div>
-<!-- Execution Broker Audit -->
+<!-- Broker Tariff Benchmark -->
 <div class="bg-white p-5 border border-[#9E9890] shadow-sm flex flex-col gap-4 rounded-lg">
 <div class="flex items-center justify-between border-b border-[#E7E5E4] pb-2">
 <div class="flex items-center gap-1.5">
 <svg aria-hidden="true" class="text-[#991B1B] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-<h4 class="font-mono text-xs font-bold uppercase text-[#1C1917]">Execution Broker Audit</h4>
+<h4 class="font-mono text-xs font-bold uppercase text-[#1C1917]">Broker Fee Benchmark</h4>
 </div>
-<span class="px-2 py-0.5 bg-[#F5F2EB] text-[10px] font-mono text-[#524E4A] uppercase border border-[#9E9890] rounded">SEBI VERIFIED</span>
+<span class="px-2 py-0.5 bg-[#F5F2EB] text-[10px] font-mono text-[#524E4A] uppercase border border-[#9E9890] rounded">EXCHANGE TARIFFS</span>
 </div>
 <div class="bg-[#FAF8F5] p-3 border border-[#9E9890] font-mono text-xs flex flex-col gap-2 rounded">
 <div class="flex justify-between">
@@ -953,8 +951,8 @@
 <strong class="text-[#1C1917] font-semibold">₹20.00 / Order</strong>
 </div>
 <div class="flex justify-between">
-<span class="text-[#524E4A]">Tick Latency:</span>
-<strong class="text-[#15803D] font-bold">&lt; 15ms Direct</strong>
+<span class="text-[#524E4A]">Statutory Calculator:</span>
+<strong class="text-[#15803D] font-bold">STT + GST + Stamp</strong>
 </div>
 </div>
 <a class="w-full min-h-[44px] bg-[#1C1917] hover:bg-black text-white font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center justify-center gap-2 rounded" href="/in/demat-desk/">
@@ -979,31 +977,6 @@
         this.classList.add('bg-[#1C1917]', 'text-white');
       });
     });
-
-    // Refresh simulation
-    const refreshBtn = document.getElementById('refreshBtn');
-    if (refreshBtn) {
-      refreshBtn.addEventListener('click', function() {
-        const icon = this.querySelector('.material-symbols-outlined');
-        if (icon) {
-          icon.classList.add('animate-spin');
-          setTimeout(() => {
-            icon.classList.remove('animate-spin');
-          }, 800);
-        }
-      });
-    }
-
-    // Market clock
-    function updateClock() {
-      const el = document.getElementById('market-clock');
-      if (el) {
-        const now = new Date();
-        el.innerText = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
-      }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
   })();
 </script>
 </main>

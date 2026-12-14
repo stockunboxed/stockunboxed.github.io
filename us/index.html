@@ -73,7 +73,7 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 <!-- JSON-LD Structured Data Schema (@graph) -->
 <script type="application/ld+json">
-      {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "WebSite", "@id": "https://stockunboxed.github.io/#website", "url": "https://stockunboxed.github.io/", "name": "StockUnboxed", "alternateName": ["Stock Unboxed"], "description": "Audit US public equities through 10-year SEC EDGAR Form 10-K forensics, institutional capital allocation models, and gross margin cash flow audits.", "publisher": {"@id": "https://stockunboxed.github.io/#organization"}, "potentialAction": {"@type": "SearchAction", "target": "https://stockunboxed.github.io/search/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/us/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io"}, {"@type": "ListItem", "position": 2, "name": "Us", "item": "https://stockunboxed.github.io/us/"}]}]}
+      {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "WebSite", "@id": "https://stockunboxed.github.io/#website", "url": "https://stockunboxed.github.io/", "name": "StockUnboxed", "alternateName": ["Stock Unboxed"], "description": "Audit US public equities through 10-year SEC EDGAR Form 10-K forensics, institutional capital allocation models, and gross margin cash flow audits.", "publisher": {"@id": "https://stockunboxed.github.io/#organization"}, "potentialAction": {"@type": "SearchAction", "target": "https://stockunboxed.github.io/search/?q={search_term_string}", "query-input": "required name=search_term_string"}}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/us/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io/"}, {"@type": "ListItem", "position": 2, "name": "United States", "item": "https://stockunboxed.github.io/us/"}]}]}
     </script>
 </head>
 <body class="min-h-full flex flex-col bg-[#FAF8F5] text-[#1C1917] font-sans antialiased">
@@ -99,7 +99,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium" data-x-text="item.name"></span>
 <span class="tabular-nums font-semibold" data-x-text="item.price"></span>
-<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + '%') : ('Loss of ' + Math.abs(item.change) + '%')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
+<span class="text-[11px] font-medium" data-x-bind-aria-label="item.change &gt;= 0 ? ('Gain of ' + item.change + ' percent') : ('Loss of ' + Math.abs(item.change) + ' percent')" data-x-bind-class="item.change &gt;= 0 ? 'text-[#4ADE80]' : 'text-[#F87171]'" data-x-text="(item.change &gt;= 0 ? '▲ +' : '▼ ') + Math.abs(item.change).toFixed(2) + '%'" role="img"></span>
 </span>
 <span class="text-[#44403C]">|</span>
 </div>
@@ -109,7 +109,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">S&amp;P 500</span>
 <span class="tabular-nums font-semibold">5,864.67</span>
-<span aria-label="Gain of 0.74%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.74 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.74%
             </span>
 </span>
@@ -117,7 +117,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">NASDAQ 100</span>
 <span class="tabular-nums font-semibold">18,983.47</span>
-<span aria-label="Gain of 0.92%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.92 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.92%
             </span>
 </span>
@@ -125,7 +125,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">DOW 30</span>
 <span class="tabular-nums font-semibold">43,910.98</span>
-<span aria-label="Gain of 0.59%" class="text-[#4ADE80] text-[11px] font-medium" role="img">
+<span aria-label="Gain of 0.59 percent" class="text-[#4ADE80] text-[11px] font-medium" role="img">
               ▲ +0.59%
             </span>
 </span>
@@ -133,7 +133,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">US 10Y YIELD</span>
 <span class="tabular-nums font-semibold">4.44%</span>
-<span aria-label="Loss of 0.02%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.02 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.02%
             </span>
 </span>
@@ -141,7 +141,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">CBOE VIX</span>
 <span class="tabular-nums font-semibold">14.94</span>
-<span aria-label="Loss of 3.55%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 3.55 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 3.55%
             </span>
 </span>
@@ -149,7 +149,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">GOLD (OZ)</span>
 <span class="tabular-nums font-semibold">$2,684.50</span>
-<span aria-label="Loss of 0.41%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.41 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.41%
             </span>
 </span>
@@ -157,7 +157,7 @@
 <span class="flex items-center gap-1.5 shrink-0 ticker-flash">
 <span class="text-[#A8A29E] font-medium">BRENT CRUDE</span>
 <span class="tabular-nums font-semibold">$73.85</span>
-<span aria-label="Loss of 0.72%" class="text-[#F87171] text-[11px] font-medium" role="img">
+<span aria-label="Loss of 0.72 percent" class="text-[#F87171] text-[11px] font-medium" role="img">
               ▼ 0.72%
             </span>
 </span>
@@ -984,35 +984,6 @@
                     Corporate Forensics
                   </span>
 <span class="px-2 py-0.5 bg-[#F5F2EB] text-[#1C1917] font-mono font-medium text-[11px] rounded inline-flex items-center">
-<img alt="US" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" decoding="async" height="12" loading="lazy" onerror="this.onerror=null; this.src='https://flagcdn.com/us.svg';" src="../static/flags/us.svg" width="16"/>NYSE: PRIVATE
-                  </span>
-<span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 8 Min
-                  </span>
-</div>
-<h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
-<a class="hover:text-[#991B1B] transition-colors" href="/us/case-studies/coreweave-crwv-debt-gpu-depreciation-forensic-audit/">
-                    CoreWeave AI Cloud Forensics: $12B Debt-Financed GPU Collateral &amp; $17B Hyperscaler Contract Backlog
-                  </a>
-</h4>
-<p class="text-[13px] text-[#524E4A] line-clamp-3 leading-relaxed">
-                  Forensic audit of CoreWeave Inc financing structures. $11.8B GPU-backed debt, $17.2B hyperscaler backlog, and 4-year chip depreciation vs 5-year debt.
-                </p>
-</div>
-<div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
-<span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
-<a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/us/case-studies/coreweave-crwv-debt-gpu-depreciation-forensic-audit/">
-<span>Audit</span> <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-</a>
-</div>
-</article>
-<article class="bg-white border border-[#9E9890] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 hover:border-[#D97706] transition-all" data-sector="corporate-forensics">
-<div class="flex flex-col gap-2.5">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 bg-blue-100 text-[#1E3A8A] font-mono text-[10px] rounded uppercase font-semibold">
-                    Corporate Forensics
-                  </span>
-<span class="px-2 py-0.5 bg-[#F5F2EB] text-[#1C1917] font-mono font-medium text-[11px] rounded inline-flex items-center">
 <img alt="US" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" decoding="async" height="12" loading="lazy" onerror="this.onerror=null; this.src='https://flagcdn.com/us.svg';" src="../static/flags/us.svg" width="16"/>NYSE: PLTR
                   </span>
 <span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
@@ -1700,35 +1671,6 @@
 <div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
 <span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
 <a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/us/case-studies/hive-digital-hpc-data-center-gpu-pivot/">
-<span>Audit</span> <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-</a>
-</div>
-</article>
-<article class="bg-white border border-[#9E9890] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-3 hover:border-[#D97706] transition-all" data-sector="corporate-forensics">
-<div class="flex flex-col gap-2.5">
-<div class="flex items-center gap-2">
-<span class="px-2 py-0.5 bg-blue-100 text-[#1E3A8A] font-mono text-[10px] rounded uppercase font-semibold">
-                    Corporate Forensics
-                  </span>
-<span class="px-2 py-0.5 bg-[#F5F2EB] text-[#1C1917] font-mono font-medium text-[11px] rounded inline-flex items-center">
-<img alt="US" class="w-4 h-3 inline-block mr-1.5 rounded-[1px] object-cover border border-stone-300" decoding="async" height="12" loading="lazy" onerror="this.onerror=null; this.src='https://flagcdn.com/us.svg';" src="../static/flags/us.svg" width="16"/>NYSE: PRIVATE
-                  </span>
-<span class="ml-auto font-mono text-[11px] text-[#524E4A] flex items-center gap-1">
-<svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="13"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 8 Min
-                  </span>
-</div>
-<h4 class="font-serif text-[17px] sm:text-[18px] text-[#1C1917] font-bold leading-snug">
-<a class="hover:text-[#991B1B] transition-colors" href="/us/case-studies/coreweave-crwv-debt-gpu-depreciation-forensic-audit/">
-                    CoreWeave AI Cloud Forensics: $12B Debt-Financed GPU Collateral &amp; $17B Hyperscaler Contract Backlog
-                  </a>
-</h4>
-<p class="text-[13px] text-[#524E4A] line-clamp-3 leading-relaxed">
-                  Forensic audit of CoreWeave Inc financing structures. $11.8B GPU-backed debt, $17.2B hyperscaler backlog, and 4-year chip depreciation vs 5-year debt.
-                </p>
-</div>
-<div class="pt-2 border-t border-[#9E9890] flex items-center justify-between">
-<span class="font-mono text-[11px] text-[#524E4A]">SEBI/SEC Verified</span>
-<a class="min-h-[44px] px-2 text-[#1D4ED8] font-mono text-[11px] uppercase font-semibold flex items-center gap-1 hover:underline" href="/us/case-studies/coreweave-crwv-debt-gpu-depreciation-forensic-audit/">
 <span>Audit</span> <svg aria-hidden="true" class="inline-block shrink-0" data-nosnippet="" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
 </a>
 </div>
