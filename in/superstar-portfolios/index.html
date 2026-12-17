@@ -36,7 +36,7 @@
   </script>
 <link as="font" crossorigin="" href="../../static/fonts/plus-jakarta-sans-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../../static/fonts/newsreader-400.woff2" rel="preload" type="font/woff2"/>
-<link href="../../static/css/tailwind.min.css?v=38990c68" rel="stylesheet"/>
+<link href="../../static/css/tailwind.min.css?v=e2c27dae" rel="stylesheet"/>
 <script>
 document.addEventListener('alpine:init', () => {
 Alpine.mapAttributes(({ name, value }) => {
@@ -60,17 +60,17 @@ Alpine.prefix('data-x-');
 <script defer="" src="../../static/js/market-ticker.js"></script>
 <script defer="" src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/in/superstar-portfolios/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io/"}, {"@type": "ListItem", "position": 2, "name": "India", "item": "https://stockunboxed.github.io/in/"}, {"@type": "ListItem", "position": 3, "name": "Superstar Portfolios", "item": "https://stockunboxed.github.io/in/superstar-portfolios/"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://stockunboxed.github.io/#organization", "name": "StockUnboxed", "url": "https://stockunboxed.github.io/", "logo": {"@type": "ImageObject", "url": "https://stockunboxed.github.io/static/icon-512.webp", "width": "512", "height": "512"}, "publishingPrinciples": "https://stockunboxed.github.io/editorial-policy/", "sameAs": ["https://t.me/stockunboxed", "https://x.com/stockunboxed"]}, {"@type": "BreadcrumbList", "@id": "https://stockunboxed.github.io/in/superstar-portfolios/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://stockunboxed.github.io/"}, {"@type": "ListItem", "position": 2, "name": "India", "item": "https://stockunboxed.github.io/in/"}, {"@type": "ListItem", "position": 3, "name": "Superstar Portfolios", "item": "https://stockunboxed.github.io/in/superstar-portfolios/"}]}]}
 </script>
 </head>
 <body class="min-h-full flex flex-col bg-[#FAF8F5] text-[#1C1917] font-sans antialiased">
 <a class="sr-only focus:not-sr-only" href="#main-content">
 Skip to Main Content
 </a>
-<aside aria-label="Editorial Transparency Policy" class="w-full bg-[#1C1917] text-[#D6D3D1] border-b border-stone-800 text-[13px] px-4 py-1.5 flex items-center justify-center text-center font-sans tracking-wide select-none">
+<aside aria-label="Editorial Transparency Policy" class="w-full bg-[#1C1917] text-[#D6D3D1] border-b border-stone-800 text-[13px] px-4 py-1.5 flex items-center justify-center text-center font-sans tracking-wide select-none" data-nosnippet="">
 <span><strong>Editorial Note:</strong> Independent primary-source research for educational use only. No stock tips or investment advice. Some broker tools contain clearly marked partner links.</span>
 </aside>
-<div aria-label="Market Benchmark Strip" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
+<div aria-label="Market Benchmark Strip" class="h-10 bg-[#1C1917] text-[#FAF8F5] px-4 flex items-center justify-between text-[12px] font-mono select-none border-b border-stone-800" data-nosnippet="" data-x-data="marketTicker('in')" data-x-init="initTicker()" id="ticker-container" role="region">
 <div class="flex items-center gap-5 tracking-wide overflow-x-auto whitespace-nowrap scrollbar-none py-1 mr-2 flex-1" id="ticker-track">
 <span class="flex items-center gap-1.5 shrink-0">
 <span class="w-2 h-2 rounded-full" data-x-bind-class="pulseItems.length &gt; 0 ? (isPaused ? 'bg-stone-500' : 'animate-pulse bg-[#15803D]') : 'bg-[#A8A29E]'" id="ticker-pulse"></span>
@@ -216,7 +216,7 @@ Market Data
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/in/ipo/">
 IPO Tracker
 </a>
-<a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/tools/brokerage-calculator/">
+<a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/tools/">
 Calculators
 </a>
 <a class="hover:text-[#1C1917] hover:border-b-2 hover:border-[#991B1B] py-4 transition-all" href="/in/demat-desk/">
@@ -292,7 +292,7 @@ Select Market Edition
 <svg aria-hidden="true" class="text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg>
 <span>IPO Tracker</span>
 </a>
-<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/brokerage-calculator/">
+<a class="flex items-center gap-2 py-2 text-[#1C1917] hover:text-[#991B1B] border-b border-[#F5F2EB]" href="/tools/">
 <svg aria-hidden="true" class="text-[#7F1D1D] inline-block shrink-0" data-nosnippet="" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="8" x2="8.01" y1="10" y2="10"></line><line x1="12" x2="12.01" y1="10" y2="10"></line><line x1="16" x2="16.01" y1="10" y2="10"></line><line x1="8" x2="8.01" y1="14" y2="14"></line><line x1="12" x2="12.01" y1="14" y2="14"></line><line x1="16" x2="16.01" y1="14" y2="14"></line><line x1="8" x2="12" y1="18" y2="18"></line><line x1="16" x2="16.01" y1="18" y2="18"></line></svg>
 <span>Calculators</span>
 </a>
@@ -318,14 +318,16 @@ Select Market Edition
 </div>
 </header></div>
 <main class="flex-1" id="main-content">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" data-x-data="{ filterShift: 'all', openFaq: null }">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 <!-- TOP BREADCRUMBS & SECTION IDENTIFIER -->
 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-subtle">
-<div class="flex items-center gap-2 text-label-caps text-label-caps uppercase text-text-secondary">
-<a class="hover:text-primary transition-colors" href="/in/">Home</a>
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-label-caps uppercase text-text-secondary">
+<a class="hover:text-primary transition-colors" href="/">Home</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="/in/">India</a>
 <span>/</span>
 <a class="hover:text-primary transition-colors" href="/in/superstar-portfolios/">Superstar Portfolios</a>
-</div>
+</nav>
 <div class="flex items-center gap-3">
 <span class="font-mono text-[11px] text-text-secondary bg-well border border-border-subtle px-2 py-0.5 rounded">
         SEBI REG 31 SHAREHOLDING FILINGS
@@ -354,7 +356,7 @@ Select Market Edition
         By <strong class="text-on-surface">Rahul (StockUnboxed Research Editor)</strong> • Reviewed Dec 2026 • Sourced from BSE/NSE &amp; SEC EDGAR
       </div>
 </div>
-<!-- Quick Stats Well -->
+<!-- Quick Stats Well (Hub Only) -->
 <div class="bg-well border border-border-strong p-3.5 flex items-center gap-6 shrink-0 text-center font-sans">
 <div>
 <div class="font-data-metric font-bold text-on-surface text-[18px]">9</div>
@@ -365,14 +367,13 @@ Select Market Edition
 <div class="text-[10px] font-label-caps uppercase text-text-secondary">SEBI Reg 31 Filings</div>
 </div>
 <div class="border-l border-border-strong pl-6">
-<div class="font-data-metric font-bold text-on-surface text-[18px]">&amp;gt;1.0%</div>
+<div class="font-data-metric font-bold text-on-surface text-[18px]">≥ 1.0%</div>
 <div class="text-[10px] font-label-caps uppercase text-text-secondary">Statutory Slabs</div>
 </div>
 </div>
 </div>
-<!-- SUPERSTAR INVESTOR SELECTOR CAROUSEL / GRID -->
 <div class="mb-8" data-nosnippet="">
-<div class="flex items-center justify-between pb-3 border-b border-border-subtle mb-4">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border-subtle mb-4">
 <div class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">
         SELECT AN INVESTOR LEDGER
       </div>
@@ -384,7 +385,7 @@ Select Market Edition
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/radhakishan-damani/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            RA
+            RD
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -394,45 +395,45 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">DMart Founder • Concentrated</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹1,45,000 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">7 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">7 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/vijay-kedia/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            VI
+            VK
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
-<span class="text-[10px] font-label-ticker text-stone-500 font-semibold">2026 LEDGER</span>
+<span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
 </div>
 <div>
 <div class="text-headline-sm font-headline-sm text-on-surface font-bold leading-tight">Vijay Kedia</div>
 <div class="text-[12px] font-body-sm text-text-secondary truncate">SMILE Framework • Mid/Small-Cap</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
-₹750 Cr            </span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
+~₹1,439 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">3 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">27 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/warren-buffett-berkshire-hathaway/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            WA
+            WB
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q3 2026</span>
@@ -442,21 +443,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Berkshire Hathaway • Q3 13F</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Personal Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Personal Net Worth:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹14.64L Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">30 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">30 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/rekha-jhunjhunwala/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            RE
+            RJ
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -466,21 +467,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Rare Enterprises &amp; Family Trusts</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹60,962 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">27 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">27 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/mukul-agrawal/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            MU
+            MA
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -490,21 +491,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Param Capital • Mid/Small-Cap</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹9,162 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">78 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">78 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/ashish-kacholia/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            AS
+            AK
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -514,21 +515,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Lucky Securities • Small-Caps</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹2,980 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">52 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">52 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/madhusudan-kela/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            MA
+            MK
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -538,21 +539,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">MK Ventures • High-Conviction</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹2,567 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">19 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">19 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/sunil-singhania/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            SU
+            SS
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -562,21 +563,21 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Abakkus Asset Manager • MEETS</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹2,176 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">35 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">35 Scrips</span>
 </div>
 </div>
 </a>
 <a class="border-border-strong bg-surface hover:border-primary-container text-left p-4 border transition-all flex flex-col justify-between min-h-[44px]" href="/in/superstar-portfolios/dolly-khanna/">
 <div class="flex items-start justify-between gap-2 mb-3">
 <div class="w-14 h-14 shrink-0 aspect-square rounded-full bg-well border-2 border-border-strong flex items-center justify-center font-headline-sm font-bold text-primary text-[18px] relative">
-            DO
+            DK
             <svg aria-hidden="true" class="absolute -bottom-1 -right-1 text-status-positive bg-white rounded-full inline-block shrink-0" data-nosnippet="" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
 </div>
 <span class="text-[10px] font-label-ticker text-stone-500 font-semibold">Q2 FY27</span>
@@ -586,14 +587,14 @@ Select Market Edition
 <div class="text-[12px] font-body-sm text-text-secondary truncate">Chennai Value • Cyclical Focus</div>
 </div>
 <div class="space-y-1 text-body-sm pt-2 mt-2 border-t border-border-subtle">
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Net Worth:</span>
-<span class="font-data-metric font-bold text-primary-container tabular-nums">
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Disclosed Equity:</span>
+<span class="font-data-metric font-bold text-primary-container tabular-nums text-right">
 ₹326 Cr            </span>
 </div>
-<div class="flex justify-between items-center text-[12px]">
-<span class="text-text-secondary">Holdings:</span>
-<span class="font-data-metric text-on-surface tabular-nums">5 Scrips</span>
+<div class="flex justify-between items-start gap-2 text-[12px]">
+<span class="text-text-secondary shrink-0">Holdings:</span>
+<span class="font-data-metric text-on-surface tabular-nums text-right">5 Scrips</span>
 </div>
 </div>
 </a>
@@ -637,10 +638,10 @@ Select Market Edition
 <tr class="hover:bg-well/40 transition-colors">
 <td class="py-3.5 px-4 font-bold text-on-surface">Vijay Kedia</td>
 <td class="py-3.5 px-4 text-text-secondary text-[13px]">SMILE Framework • Mid/Small-Cap</td>
-<td class="py-3.5 px-4 font-mono text-xs text-text-secondary">2026 LEDGER</td>
+<td class="py-3.5 px-4 font-mono text-xs text-text-secondary">Q2 FY27</td>
 <td class="py-3.5 px-4 font-mono font-bold text-primary-container text-right tabular-nums">
-₹750 Cr            </td>
-<td class="py-3.5 px-4 font-mono text-right tabular-nums">3</td>
+~₹1,439 Cr            </td>
+<td class="py-3.5 px-4 font-mono text-right tabular-nums">27</td>
 <td class="py-3.5 px-4 text-right">
 <a class="font-mono text-xs font-bold text-[#991B1B] hover:underline" href="/in/superstar-portfolios/vijay-kedia/">Open Audit →</a>
 </td>
@@ -812,7 +813,7 @@ StockUnboxed is a financial education platform and is not a SEBI-registered Inve
 </div>
 </div>
 </footer></div>
-<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region">
+<aside aria-label="Privacy &amp; Cookie Preferences" class="fixed bottom-16 md:bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-xl z-50 bg-white border-2 border-border-strong border-[#9E9890] rounded-xl p-4 shadow-2xl flex flex-col gap-3" data-nosnippet="" data-x-cloak="" data-x-data="{ showConsent: false, showPreferences: false }" data-x-init="showConsent = !localStorage.getItem('stockunboxed_cookie_consent')" data-x-show="showConsent" data-x-transition-enter="transition ease-out duration-300" data-x-transition-enter-end="opacity-100 translate-y-0" data-x-transition-enter-start="opacity-0 translate-y-4" data-x-transition-leave="transition ease-in duration-200" data-x-transition-leave-end="opacity-0 translate-y-4" data-x-transition-leave-start="opacity-100 translate-y-0" id="cookie-consent-banner" role="region" style="display: none;">
 <div class="flex items-start justify-between gap-3">
 <div class="flex items-center gap-2">
 <svg aria-hidden="true" class="text-gold-accent text-[#D97706] inline-block shrink-0" data-nosnippet="" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg>
