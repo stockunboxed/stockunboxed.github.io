@@ -118,6 +118,7 @@ const taxDrag = last.taxFreeVal - last.dripVal;
 const taxLbl = `${Number.isInteger(taxRatePct) ? taxRatePct.toFixed(0) : taxRatePct.toFixed(1)}%`;
 if (el("res-net-div-lbl")) el("res-net-div-lbl").textContent = `Year ${years} Net Dividend Income`;
 if (el("drip-schedule-heading")) el("drip-schedule-heading").textContent = `${years}-Year Dividend & DRIP Compounding Schedule`;
+if (el("drip-schedule-sub")) el("drip-schedule-sub").textContent = `${fmtUSD(principal)} initial, ${fmtUSD(monthlyContrib)}/mo, ${yieldPct.toFixed(1)}% yield, ${divGrowthPct.toFixed(1)}% div growth, ${priceGrowthPct.toFixed(1)}% price growth, ${freq} DRIP, ${taxLbl} tax.`;
 if (el("res-drip-val")) el("res-drip-val").textContent = fmtUSD(last.dripVal);
 if (el("res-drip-sub")) el("res-drip-sub").textContent = `${fmtNum(last.shares, 2)} shares @ ${fmtUSD(last.endPx, 2)} • ${gainStr} vs. ${fmtUSD(last.contrib)} contributed`;
 if (el("res-net-div")) el("res-net-div").textContent = `${fmtUSD(last.netDiv)} / yr`;
@@ -126,6 +127,19 @@ if (el("res-drip-adv")) el("res-drip-adv").textContent = dripAdvStr;
 if (el("res-drip-adv-sub")) el("res-drip-adv-sub").textContent = `${fmtUSD(last.dripVal)} DRIP vs. ${fmtUSD(last.noDripVal)} No-DRIP Cash`;
 if (el("res-tax-drag")) el("res-tax-drag").textContent = taxDrag > 0.5 ? `−${fmtUSD(taxDrag)}` : "$0";
 if (el("res-tax-drag-sub")) el("res-tax-drag-sub").textContent = `${fmtUSD(last.taxFreeVal)} Roth 0% vs. ${fmtUSD(last.dripVal)} Taxable ${taxLbl} • ${fmtUSD(totalTaxPaid)} direct dividend taxes paid`;
+const totalVal = Math.max(1, last.dripVal);
+const contribPct = Math.max(0, Math.min(100, (last.contrib / totalVal) * 100));
+const gainBarPct = Math.max(0, 100 - contribPct);
+if (el("drip-bar-contrib")) {
+el("drip-bar-contrib").style.width = `${contribPct.toFixed(1)}%`;
+el("drip-bar-contrib").textContent = contribPct >= 14 ? `Principal ${contribPct.toFixed(0)}%` : "";
+}
+if (el("drip-bar-gain")) {
+el("drip-bar-gain").style.width = `${gainBarPct.toFixed(1)}%`;
+el("drip-bar-gain").textContent = gainBarPct >= 14 ? `Growth & DRIP ${gainBarPct.toFixed(0)}%` : "";
+}
+if (el("drip-leg-contrib")) el("drip-leg-contrib").textContent = `Contributed Principal: ${fmtUSD(last.contrib)} (${contribPct.toFixed(1)}%)`;
+if (el("drip-leg-gain")) el("drip-leg-gain").textContent = `Total Investment & DRIP Gain: ${fmtUSD(Math.max(0, last.dripVal - last.contrib))} (${gainBarPct.toFixed(1)}%)`;
 }
 const targetAnnual = targetMonthly * 12.0;
 const netYield = (yieldPct / 100.0) * (1.0 - taxRatePct / 100.0);
