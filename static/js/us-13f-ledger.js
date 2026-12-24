@@ -38,6 +38,9 @@ URL.revokeObjectURL(url);
 function init() {
 initLedger("ps-ledger-table", "ps-search", "ps-csv-btn", "pershing-square-q3-2026-13f.csv");
 initLedger("ll-ledger-table", "ll-search", "ll-csv-btn", "himalaya-capital-q3-2026-13f.csv");
+initLedger("dt-ledger-table", "dt-search", "dt-csv-btn", "appaloosa-q3-2026-13f.csv");
+initLedger("bg-ledger-table", "bg-search", "bg-csv-btn", "gates-foundation-q3-2026-13f.csv");
+initLedger("sd-ledger-table", "sd-search", "sd-csv-btn", "duquesne-q3-2026-13f.csv");
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
 else init();
