@@ -163,8 +163,10 @@ calculate();
 const csvBtn = byId("axon-csv-btn");
 if (csvBtn) {
 csvBtn.addEventListener("click", () => {
-const p = Math.max(0, num("axon-price", BASE.price));
+const cur = calculate();
+const p = cur.price;
 const scenarios = [
+["Current Custom Inputs", cur.price, cur.revB, cur.softPct, cur.ebitdaM, cur.fcfConv, cur.sbcM, cur.skydio],
 ["FY2026 Guidance Base", p, 3.62, 48.0, 25.6, 40.5, 585, false],
 ["FY2026 Ex-Inventory Norm.", p, 3.62, 48.0, 25.6, 65.0, 585, false],
 ["2028 Management Target ($6.0B)", p, 6.00, 55.0, 28.0, 60.0, 600, true],
@@ -177,7 +179,7 @@ const res = computeCase(sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7]);
 rows.push([
 sc[0], sc[1].toFixed(2), sc[2].toFixed(2), sc[3].toFixed(1) + "%",
 res.ebitdaValM.toFixed(0), res.fcfM.toFixed(0), sc[6].toFixed(0), res.trueFcfM.toFixed(0),
-res.evB.toFixed(2),
+sc[1] > 0 ? res.evB.toFixed(2) : "—",
 Number.isFinite(res.evRev) ? res.evRev.toFixed(1) + "x" : "—",
 Number.isFinite(res.evEbitda) ? res.evEbitda.toFixed(1) + "x" : "—",
 Number.isFinite(res.evFcf) ? res.evFcf.toFixed(1) + "x" : "—",
