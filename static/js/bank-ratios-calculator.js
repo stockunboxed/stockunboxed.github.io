@@ -18,7 +18,7 @@ return v < 0 ? `-$${abs}M` : `$${abs}M`;
 }
 function fmtPct(v, dec) {
 if (!Number.isFinite(v)) return "—";
-const clean = Math.abs(v) < 0.005 ? 0 : v;
+const clean = Math.abs(v) < 0.5 * Math.pow(10, -dec) ? 0 : v;
 return `${clean.toFixed(dec)}%`;
 }
 function fmtMult(v) {
@@ -60,16 +60,31 @@ if (el) el.value = String(map[id]);
 });
 }
 function badgeHtml(status) {
-if (status === "Strong") {
-return '<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/30">Strong</span>';
+if (status === "Strong" || status === "Fair") {
+return `<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/30">${status}</span>`;
 }
-if (status === "Watch") {
-return '<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">Watch</span>';
+if (status === "Premium") {
+return '<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#EFF6FF] text-[#1D4ED8] border border-blue-200">Premium</span>';
+}
+if (status === "Watch" || status === "Discount") {
+return `<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">${status}</span>`;
 }
 if (status === "Red Flag") {
 return '<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#FEE2E2] text-[#991B1B] border border-[#FECACA]">Red Flag</span>';
 }
 return '<span class="inline-block px-2 py-0.5 text-[11px] font-mono font-bold uppercase bg-[#F5F2EB] text-[#524E4A] border border-[#D6D3CD]">—</span>';
+}
+function classifyLDR(ldr) {
+if (!Number.isFinite(ldr)) return "—";
+if (ldr >= 65.0 && ldr <= 85.0) return "Strong";
+if ((ldr >= 50.0 && ldr < 65.0) || (ldr > 85.0 && ldr <= 95.0)) return "Watch";
+return "Red Flag";
+}
+function classifyPTBV(ptbv) {
+if (!Number.isFinite(ptbv)) return "—";
+if (ptbv > 1.8) return "Premium";
+if (ptbv >= 1.0) return "Fair";
+return "Discount";
 }
 function classifyHighGood(val, strongMin, watchMin) {
 if (!Number.isFinite(val)) return "—";
@@ -136,7 +151,8 @@ if (barIb) {
 barIb.style.width = ibPct.toFixed(1) + "%";
 barIb.textContent = ibPct >= 18 ? `Interest-Bearing ${ibPct.toFixed(1)}%` : "";
 }
-setText("bk-leg-nib", `NIB Deposits: ${fmtM(nib)} (${fmtPct(nibShare, 1)})`);
+const safeNib = Math.min(nib, deposits);
+setText("bk-leg-nib", `NIB Deposits: ${fmtM(safeNib)} (${fmtPct(nibShare, 1)})`);
 setText("bk-leg-ldr", `Loan-to-Deposit (LDR): ${fmtPct(ldr, 1)} (${fmtM(loans)} ÷ ${fmtM(deposits)})`);
 const rows = [
 { id: "nim", val: fmtPct(nim, 2), st: classifyHighGood(nim, 3.0, 2.5) },
@@ -145,12 +161,12 @@ const rows = [
 { id: "rotce", val: fmtPct(rotce, 2), st: classifyHighGood(rotce, 13.0, 8.0) },
 { id: "cet1", val: fmtPct(cet1Ratio, 2), st: classifyHighGood(cet1Ratio, 10.5, 8.5) },
 { id: "t1lev", val: fmtPct(t1Lev, 2), st: classifyHighGood(t1Lev, 8.0, 5.0) },
-{ id: "tceta", val: fmtPct(tceTa, 2), st: classifyHighGood(tceTa, 7.5, 6.0) },
-{ id: "ldr", val: fmtPct(ldr, 1), st: classifyLowGood(ldr, 85.0, 95.0) },
+{ id: "tceta", val: fmtPct(tceTa, 2), st: classifyHighGood(tceTa, 7.0, 5.5) },
+{ id: "ldr", val: fmtPct(ldr, 1), st: classifyLDR(ldr) },
 { id: "nib", val: fmtPct(nibShare, 1), st: classifyHighGood(nibShare, 25.0, 18.0) },
 { id: "npl", val: fmtPct(nplRatio, 2), st: classifyLowGood(nplRatio, 0.75, 1.5) },
 { id: "acl", val: fmtPct(aclCov, 1), st: classifyHighGood(aclCov, 150.0, 100.0) },
-{ id: "ptbv", val: fmtMult(ptbv), st: classifyHighGood(ptbv, 1.3, 0.9) },
+{ id: "ptbv", val: fmtMult(ptbv), st: classifyPTBV(ptbv) },
 ];
 rows.forEach((r) => {
 setText(`bk-val-${r.id}`, r.val);
