@@ -308,34 +308,29 @@ a.click();
 document.body.removeChild(a);
 setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function parseUtcDate(str) {
-const parts = String(str || "").split("-");
-if (parts.length !== 3) return null;
-const y = parseInt(parts[0], 10);
-const m = parseInt(parts[1], 10);
-const d = parseInt(parts[2], 10);
+function parseLocalDate(str) {
+const [y, m, d] = String(str || "").split("-").map(Number);
 if (!y || !m || !d) return null;
-return { y, m, d, ms: Date.UTC(y, m - 1, d) };
+return { y, m, d, date: new Date(y, m - 1, d) };
 }
-function fmtUtcDate(ms) {
-return new Date(ms).toLocaleDateString("en-US", {
+function fmtLocalDate(dt) {
+return dt.toLocaleDateString("en-US", {
 month: "short",
 day: "numeric",
 year: "numeric",
-timeZone: "UTC",
 });
 }
 function updateLockupManager() {
-const dob = parseUtcDate(el("sepp-dob")?.value || "1976-06-15");
-const fp = parseUtcDate(el("sepp-first-pay")?.value || "2027-01-15");
+const dob = parseLocalDate(el("sepp-dob")?.value || "1977-06-15");
+const fp = parseLocalDate(el("sepp-first-pay")?.value || "2027-01-15");
 if (!dob || !fp) return;
-const date595Ms = Date.UTC(dob.y + 59, dob.m - 1 + 6, dob.d);
-const date5YrMs = Date.UTC(fp.y + 5, fp.m - 1, fp.d);
-const age595Governs = date595Ms >= date5YrMs;
-const safeMs = age595Governs ? date595Ms : date5YrMs;
-if (el("lockup-595-date")) el("lockup-595-date").textContent = fmtUtcDate(date595Ms);
-if (el("lockup-5yr-date")) el("lockup-5yr-date").textContent = fmtUtcDate(date5YrMs);
-if (el("lockup-safe-date")) el("lockup-safe-date").textContent = fmtUtcDate(safeMs);
+const date595 = new Date(dob.y + 59, dob.m - 1 + 6, dob.d);
+const date5Yr = new Date(fp.y + 5, fp.m - 1, fp.d);
+const age595Governs = date595.getTime() >= date5Yr.getTime();
+const safeDate = age595Governs ? date595 : date5Yr;
+if (el("lockup-595-date")) el("lockup-595-date").textContent = fmtLocalDate(date595);
+if (el("lockup-5yr-date")) el("lockup-5yr-date").textContent = fmtLocalDate(date5Yr);
+if (el("lockup-safe-date")) el("lockup-safe-date").textContent = fmtLocalDate(safeDate);
 if (el("lockup-rule-badge")) {
 el("lockup-rule-badge").textContent = age595Governs
 ? "Binding Rule: Age 59½"
@@ -420,10 +415,10 @@ document.querySelectorAll("[data-lockup-preset]").forEach((btn) => {
 btn.addEventListener("click", () => {
 const key = btn.getAttribute("data-lockup-preset");
 if (key === "age56") {
-if (el("sepp-dob")) el("sepp-dob").value = "1970-06-15";
+if (el("sepp-dob")) el("sepp-dob").value = "1971-06-15";
 if (el("sepp-first-pay")) el("sepp-first-pay").value = "2027-01-15";
 } else {
-if (el("sepp-dob")) el("sepp-dob").value = "1976-06-15";
+if (el("sepp-dob")) el("sepp-dob").value = "1977-06-15";
 if (el("sepp-first-pay")) el("sepp-first-pay").value = "2027-01-15";
 }
 updateLockupManager();
