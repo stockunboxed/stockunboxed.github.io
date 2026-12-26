@@ -174,6 +174,12 @@ setText("rdcf-kpi-cagr", "—");
 setText("rdcf-kpi-cagr-sub", solved.reason || "Check inputs");
 setText("rdcf-kpi-yrn", "—");
 setText("rdcf-kpi-yrn-sub", "Requires valid solver output");
+const bExp = byId("rdcf-bar-exp");
+const bTv = byId("rdcf-bar-tv");
+if (bExp) { bExp.style.width = "50%"; bExp.textContent = ""; }
+if (bTv) { bTv.style.width = "50%"; bTv.textContent = ""; }
+setText("rdcf-leg-exp", "Explicit FCF PV: —");
+setText("rdcf-leg-tv", "Terminal Value PV: —");
 }
 if (fcf0 > 0 && wacc > tg && shares > 0) {
 const userRes = evAtGrowth(fcf0, userG, wacc, tg, N);
@@ -181,7 +187,8 @@ const fairPx = (userRes.ev - netDebt) / shares;
 const upside = price > 0 ? ((fairPx - price) / price) * 100 : NaN;
 setText("rdcf-kpi-rc", fmtUSD(fairPx));
 const diffPts = solved.g !== null ? userGPct - solved.g * 100 : NaN;
-const diffStr = Number.isFinite(diffPts) ? ` • Your growth is ${diffPts >= 0 ? "+" : ""}${diffPts.toFixed(1)} pts vs. market` : "";
+const cleanDiff = Number.isFinite(diffPts) && Math.abs(diffPts) < 0.05 ? 0 : diffPts;
+const diffStr = Number.isFinite(cleanDiff) ? ` • Your growth is ${cleanDiff >= 0 ? "+" : ""}${cleanDiff.toFixed(1)} pts vs. market` : "";
 setText("rdcf-kpi-rc-sub", `${fmtSignedPct(upside, 1)} vs. ${fmtUSD(price)}${diffStr}`);
 } else {
 setText("rdcf-kpi-rc", "—");
@@ -197,6 +204,7 @@ const s = solveImpliedGrowth(targetEV, fcf0, wv / 100, tv / 100, N);
 setText(`sens-${i}-${j}`, s.g !== null ? fmtSignedPct(s.g * 100, 1) : "—");
 });
 });
+setText("rdcf-sched-heading", `Implied Year 1–${N} Free Cash Flow & Present Value Schedule`);
 const schedBody = byId("rdcf-sched-tbody");
 if (schedBody) {
 if (res) {
@@ -263,6 +271,13 @@ if (copyBtn) {
 copyBtn.addEventListener("click", () => {
 const r = calculate();
 const gVal = r.solved.g !== null ? (r.solved.g * 100).toFixed(2) + "%" : "8.76%";
+const endCol = r.N === 5 ? "F" : "K";
+const yrHeaders = ["Forecast Period"];
+const fcfFormulas = ["Projected FCF ($M)"];
+for (let t = 1; t <= r.N; t++) {
+yrHeaders.push(`Year ${t}`);
+fcfFormulas.push(`=$B$8*(1+$B$11)^${t}`);
+}
 const lines = [
 ["Share Price ($)", r.price.toFixed(2)],
 ["Diluted Shares (M)", r.shares],
@@ -274,9 +289,11 @@ const lines = [
 ["WACC (%)", r.waccPct.toFixed(2) + "%"],
 ["Terminal Growth (%)", r.tgPct.toFixed(2) + "%"],
 ["Implied Growth (Goal Seek)", gVal],
-["PV Explicit FCFs ($M)", "=NPV(B9,B13:K13)"],
-["Terminal Value ($M)", "=K13*(1+B10)/(B9-B10)"],
-["PV Terminal Value ($M)", "=B15/(1+B9)^10"],
+yrHeaders,
+fcfFormulas,
+["PV Explicit FCFs ($M)", `=NPV(B9,B13:${endCol}13)`],
+["Terminal Value ($M)", `=${endCol}13*(1+B10)/(B9-B10)`],
+["PV Terminal Value ($M)", `=B15/(1+B9)^${r.N}`],
 ["Model EV ($M)", "=B14+B16"],
 ["Pricing Error ($M)", "=B17-B7"],
 ];
