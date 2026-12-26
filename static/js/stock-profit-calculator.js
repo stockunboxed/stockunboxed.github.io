@@ -186,6 +186,33 @@ setText("tbl-net-st", fmtSignedUSD(netProfitST, 0));
 setText("tbl-net-lt", fmtSignedUSD(netProfitLT, 0));
 setText("tbl-roi-st", fmtSignedPct(netRoiST));
 setText("tbl-roi-lt", fmtSignedPct(netRoiLT));
+const targetBody = byId("sp-target-tbody");
+if (targetBody) {
+const pcts = [5, 10, 20, 50, 100];
+let html = "";
+pcts.forEach((pct) => {
+const tSell = buy * (1 + pct / 100);
+const tProc = shares * tSell - sellFee;
+const tGain = tProc - costBasis;
+const tTaxable = Math.max(0, tGain);
+const tFedST = stackedTax(taxableOther, tTaxable, ORD_BRACKETS[year][filing]);
+const tFedLT = stackedTax(taxableOther, tTaxable, LTCG_BRACKETS[year][filing]);
+const tNiit = Math.min(tTaxable, Math.max(0, (otherGross + tTaxable) - niitThresh)) * 0.038;
+const tState = tTaxable * (stateRatePct / 100);
+const tTotST = tFedST + tNiit + tState;
+const tTotLT = tFedLT + tNiit + tState;
+const tNetLT = tGain + divs - tTotLT;
+html += `<tr>` +
+`<td class="py-2 px-3 font-bold">+${pct}%</td>` +
+`<td class="py-2 px-3 text-right">${fmtUSD(tSell)}</td>` +
+`<td class="py-2 px-3 text-right">${fmtSignedUSD(tGain, 0)}</td>` +
+`<td class="py-2 px-3 text-right text-[#991B1B]">${fmtUSD(tTotST, 0)}</td>` +
+`<td class="py-2 px-3 text-right text-[#15803D]">${fmtUSD(tTotLT, 0)}</td>` +
+`<td class="py-2 px-3 text-right font-semibold">${fmtSignedUSD(tNetLT, 0)}</td>` +
+`</tr>`;
+});
+targetBody.innerHTML = html;
+}
 return {
 shares, buy, sell, buyFee, sellFee, divs, year, filing, otherGross, stateRatePct,
 costBasis, netProceeds, capGain, breakEven, fedST, fedLT, niitTax, stateTax,
