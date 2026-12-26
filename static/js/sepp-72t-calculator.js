@@ -109,7 +109,7 @@ const switchYearNum = parseInt(el("sepp-rmd-switch-year")?.value || "0", 10) || 
 const ratePct = Math.max(0, parseFloat(el("sepp-rate")?.value || "6.11") || 0);
 const taxRatePct = Math.max(0, Math.min(45, parseFloat(el("sepp-tax-rate")?.value || "15") || 0));
 const growthPct = Math.max(-50, Math.min(30, parseFloat(el("sepp-growth")?.value || "6.0") || 0));
-const targetAnnual = Math.max(0, parseFloat(el("sepp-target-annual")?.value || "25000") || 0);
+const targetAnnual = Math.max(0, parseFloat((el("sepp-target-income") || el("sepp-target-annual"))?.value || "30000") || 0);
 const beneWrap = el("sepp-bene-wrap");
 if (beneWrap) {
 beneWrap.classList.toggle("hidden", tableType !== "joint");
@@ -183,9 +183,27 @@ el("res-release-meta").textContent = age <= 54
 }
 const dispAmortFactor = Number(amortFactor.toFixed(4));
 const dispAnnuitFactor = Number(annuitFactor.toFixed(4));
-if (el("rev-rmd-bal")) el("rev-rmd-bal").textContent = fmtUSD(targetAnnual * le);
-if (el("rev-amort-bal")) el("rev-amort-bal").textContent = fmtUSD(targetAnnual * dispAmortFactor);
-if (el("rev-annuit-bal")) el("rev-annuit-bal").textContent = fmtUSD(targetAnnual * dispAnnuitFactor);
+const reqRmd = Math.round(targetAnnual * le);
+const reqAmort = Math.round(targetAnnual * dispAmortFactor);
+const reqAnnuit = Math.round(targetAnnual * dispAnnuitFactor);
+if (el("sepp-target-monthly")) el("sepp-target-monthly").textContent = `${fmtUSD(targetAnnual / 12)} / mo`;
+if (el("rev-rmd-bal")) el("rev-rmd-bal").textContent = fmtUSD(reqRmd);
+if (el("rev-amort-bal")) el("rev-amort-bal").textContent = fmtUSD(reqAmort);
+if (el("rev-annuit-bal")) el("rev-annuit-bal").textContent = fmtUSD(reqAnnuit);
+const setLeftover = (id, req) => {
+const node = el(id);
+if (!node) return;
+if (req <= balance) {
+node.textContent = `Leaves ${fmtUSD(balance - req)} untouched`;
+node.className = "text-[11px] text-[#1C1917] mt-1";
+} else {
+node.textContent = `Exceeds ${fmtUSD(balance)} balance`;
+node.className = "text-[11px] text-[#991B1B] font-semibold mt-1";
+}
+};
+setLeftover("rev-amort-left", reqAmort);
+setLeftover("rev-annuit-left", reqAnnuit);
+setLeftover("rev-rmd-left", reqRmd);
 const totalRows = Math.max(durationYears + 1, 10);
 let rmdBal = balance;
 let amortBal = balance;
@@ -288,13 +306,48 @@ a.download = "stockunboxed-72t-sepp-schedule.csv";
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
-URL.revokeObjectURL(url);
+setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function parseUtcDate(str) {
+const parts = String(str || "").split("-");
+if (parts.length !== 3) return null;
+const y = parseInt(parts[0], 10);
+const m = parseInt(parts[1], 10);
+const d = parseInt(parts[2], 10);
+if (!y || !m || !d) return null;
+return { y, m, d, ms: Date.UTC(y, m - 1, d) };
+}
+function fmtUtcDate(ms) {
+return new Date(ms).toLocaleDateString("en-US", {
+month: "short",
+day: "numeric",
+year: "numeric",
+timeZone: "UTC",
+});
+}
+function updateLockupManager() {
+const dob = parseUtcDate(el("sepp-dob")?.value || "1976-06-15");
+const fp = parseUtcDate(el("sepp-first-pay")?.value || "2027-01-15");
+if (!dob || !fp) return;
+const date595Ms = Date.UTC(dob.y + 59, dob.m - 1 + 6, dob.d);
+const date5YrMs = Date.UTC(fp.y + 5, fp.m - 1, fp.d);
+const age595Governs = date595Ms >= date5YrMs;
+const safeMs = age595Governs ? date595Ms : date5YrMs;
+if (el("lockup-595-date")) el("lockup-595-date").textContent = fmtUtcDate(date595Ms);
+if (el("lockup-5yr-date")) el("lockup-5yr-date").textContent = fmtUtcDate(date5YrMs);
+if (el("lockup-safe-date")) el("lockup-safe-date").textContent = fmtUtcDate(safeMs);
+if (el("lockup-rule-badge")) {
+el("lockup-rule-badge").textContent = age595Governs
+? "Binding Rule: Age 59½"
+: "Binding Rule: 5 Full Years";
+}
 }
 function init() {
 const formIds = [
 "sepp-balance", "sepp-age", "sepp-bene-age", "sepp-table",
 "sepp-start-month", "sepp-frequency", "sepp-rmd-switch-year",
-"sepp-rate", "sepp-tax-rate", "sepp-growth", "sepp-target-annual"
+"sepp-rate", "sepp-tax-rate", "sepp-growth", "sepp-target-annual",
+"sepp-target-income"
 ];
 formIds.forEach((id) => {
 const node = el(id);
@@ -339,7 +392,72 @@ const csvBtn = el("sepp-download-csv");
 if (csvBtn) {
 csvBtn.addEventListener("click", downloadCSV);
 }
+const applySplitBtn = el("sepp-apply-split-btn");
+if (applySplitBtn) {
+applySplitBtn.addEventListener("click", () => {
+const target = Math.max(0, parseFloat(el("sepp-target-income")?.value || "30000") || 0);
+const age = clampAge(el("sepp-age")?.value || "50");
+const beneAge = clampAge(el("sepp-bene-age")?.value || "47");
+const tableType = el("sepp-table")?.value || "single";
+const ratePct = Math.max(0, parseFloat(el("sepp-rate")?.value || "6.11") || 0);
+const le = getLifeExpectancy(tableType, age, beneAge);
+const dispAmort = Number(getAmortFactor(le, ratePct / 100.0).toFixed(4));
+const reqPrincipal = Math.round(target * dispAmort);
+if (el("sepp-balance")) {
+el("sepp-balance").value = String(reqPrincipal);
 calculate();
+}
+});
+}
+["sepp-dob", "sepp-first-pay"].forEach((id) => {
+const node = el(id);
+if (node) {
+node.addEventListener("input", updateLockupManager);
+node.addEventListener("change", updateLockupManager);
+}
+});
+document.querySelectorAll("[data-lockup-preset]").forEach((btn) => {
+btn.addEventListener("click", () => {
+const key = btn.getAttribute("data-lockup-preset");
+if (key === "age56") {
+if (el("sepp-dob")) el("sepp-dob").value = "1970-06-15";
+if (el("sepp-first-pay")) el("sepp-first-pay").value = "2027-01-15";
+} else {
+if (el("sepp-dob")) el("sepp-dob").value = "1976-06-15";
+if (el("sepp-first-pay")) el("sepp-first-pay").value = "2027-01-15";
+}
+updateLockupManager();
+});
+});
+const copyExcelBtn = el("sepp-copy-excel");
+if (copyExcelBtn) {
+copyExcelBtn.addEventListener("click", () => {
+const balance = Math.max(0, parseFloat(el("sepp-balance")?.value || "500000") || 0);
+const age = clampAge(el("sepp-age")?.value || "50");
+const beneAge = clampAge(el("sepp-bene-age")?.value || "47");
+const tableType = el("sepp-table")?.value || "single";
+const ratePct = Math.max(0, parseFloat(el("sepp-rate")?.value || "6.11") || 0);
+const le = getLifeExpectancy(tableType, age, beneAge);
+const rows = [
+["IRS Rule 72(t) SEPP Parameter", "Value"],
+["IRA Account Balance ($)", balance],
+["IRS Life Expectancy (Notice 2022-6)", le.toFixed(1)],
+["Assumed Interest Rate (%)", ratePct.toFixed(2) + "%"],
+["RMD Method Annual Payment ($)", "=B2/B3"],
+["Fixed Amortization Annual Payment ($)", "=PMT(B4,B3,-B2,0,0)"],
+];
+const tsv = rows.map((r) => r.join("\t")).join("\n");
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(tsv).then(() => {
+const orig = copyExcelBtn.textContent;
+copyExcelBtn.textContent = "Copied Formulas!";
+setTimeout(() => { copyExcelBtn.textContent = orig; }, 1800);
+});
+}
+});
+}
+calculate();
+updateLockupManager();
 }
 if (document.readyState === "loading") {
 document.addEventListener("DOMContentLoaded", init);
