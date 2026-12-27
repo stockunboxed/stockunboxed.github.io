@@ -5,19 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Forensic Research Methodology &amp; Ratio Definitions | StockUnboxed</title>
-<meta content="How StockUnboxed audits balance sheets using statutory NSE/BSE, RBI, and SEC EDGAR filings, standardizes financial ratios, and schedules data updates." name="description"/>
+<meta content="How StockUnboxed audits corporate statements using SEC EDGAR filings, SEC Regulation G GAAP reconciliations, US Treasury/IRS benchmarks, and standardized ratios." name="description"/>
 <link href="https://stockunboxed.github.io/methodology/" rel="canonical"/>
 <meta content="index, follow" name="robots"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="googlebot"/>
 <meta content="StockUnboxed" property="og:site_name"/>
 <meta content="Forensic Research Methodology &amp; Ratio Definitions | StockUnboxed" property="og:title"/>
-<meta content="How StockUnboxed audits balance sheets using statutory NSE/BSE, RBI, and SEC EDGAR filings, standardizes financial ratios, and schedules data updates." property="og:description"/>
+<meta content="How StockUnboxed audits corporate statements using SEC EDGAR filings, SEC Regulation G GAAP reconciliations, US Treasury/IRS benchmarks, and standardized ratios." property="og:description"/>
 <meta content="https://stockunboxed.github.io/methodology/" property="og:url"/>
 <meta content="website" property="og:type"/>
 <meta content="https://stockunboxed.github.io/static/images/stockunboxed-og.webp" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Forensic Research Methodology &amp; Ratio Definitions | StockUnboxed" name="twitter:title"/>
-<meta content="How StockUnboxed audits balance sheets using statutory NSE/BSE, RBI, and SEC EDGAR filings, standardizes financial ratios, and schedules data updates." name="twitter:description"/>
+<meta content="How StockUnboxed audits corporate statements using SEC EDGAR filings, SEC Regulation G GAAP reconciliations, US Treasury/IRS benchmarks, and standardized ratios." name="twitter:description"/>
 <meta content="https://stockunboxed.github.io/static/images/stockunboxed-og.webp" name="twitter:image"/>
 <link href="../favicon.ico" rel="icon" sizes="16x16 32x32 48x48" type="image/x-icon"/>
 <link href="../favicon.svg" rel="icon" sizes="any" type="image/svg+xml"/>
@@ -381,18 +381,25 @@ Select Market Edition
 </section>
 <!-- ARTICLE III: PROSE / LEGAL HTML -->
 <div class="prose prose-stone max-w-none text-text-secondary leading-relaxed pt-4 border-t border-border-strong font-sans">
-<h2>1. Primary-Filing Data Hierarchy</h2>
-<p>Every company audit and portfolio ledger on StockUnboxed is anchored directly to audited statutory filings rather than unverified third-party aggregators. For Indian equities, primary sources include BSE/NSE annual reports, SEBI Clause 31/Regulation 31 quarterly shareholding patterns, DRHP/RHP offer documents, and Reserve Bank of India (RBI) reference disclosures. For US equities, we source figures directly from SEC Form 10-K, 10-Q, 8-K, Form 13F-HR, and Form 4 filings on EDGAR.</p>
+<h2>1. US Edition: SEC EDGAR Filing &amp; Regulation G Verification Standard</h2>
+<p>Every US company audit and institutional portfolio ledger on StockUnboxed is anchored directly to audited statutory filings on <a class="text-[#1D4ED8] hover:underline font-medium" href="https://www.sec.gov/edgar/searchedgar/companysearch" rel="noopener noreferrer" target="_blank">SEC EDGAR</a> with explicit CIK and accession-number verification:</p>
+<ul>
+<li><strong>Primary SEC Filing Hierarchy:</strong> Form 10-K (audited annual reports), Form 10-Q (quarterly financial statements), Form 8-K (material current events), Form 13F-HR (quarterly institutional equity holdings), Form 424B4 / S-1 (IPO registration &amp; final prospectuses), and Schedule 13D/A &amp; Form 4 (beneficial ownership and insider transactions).</li>
+<li><strong>Non-GAAP Handling (SEC Regulation G / 17 CFR §244.100):</strong> In accordance with <a class="text-[#1D4ED8] hover:underline font-medium" href="https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures" rel="noopener noreferrer" target="_blank">SEC Non-GAAP C&amp;DI guidance</a>, we always present the most directly comparable GAAP measure alongside Adjusted EBITDA, Non-GAAP EPS, or operational Free Cash Flow—explicitly flagging Stock-Based Compensation (SBC) dilution and non-cash fair-value marks.</li>
+<li><strong>US Tax, Banking &amp; Macro Calculator Sourcing:</strong> Interactive tools cite IRS Revenue Procedures (<code>Rev. Proc. 2025-32</code>, <code>Rev. Proc. 2026-35</code>), IRS Notice 2022-6 &amp; monthly AFR rulings, FDIC Quarterly Banking Profile, Federal Reserve Basel III / H.15, and <a class="text-[#1D4ED8] hover:underline font-medium" href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView" rel="noopener noreferrer" target="_blank">U.S. Treasury Daily Par Yield Curves</a>.</li>
+</ul>
 <h2>2. Standardized Financial Ratio Formulas</h2>
 <ul>
-<li><strong>ROCE (Return on Capital Employed):</strong> EBIT ÷ (Total Assets − Current Liabilities), stated on a consistent consolidated basis (excluding non-operating cash only where explicitly footnoted).</li>
-<li><strong>Free Cash Flow (FCF):</strong> Statutory Cash Flow from Operating Activities (CFO) minus Capital Expenditures (Purchase of Property, Plant &amp; Equipment and Intangibles).</li>
-<li><strong>Banking Metrics (NIM, GNPA, NNPA, PCR, CRAR):</strong> Extracted strictly from RBI Basel III Pillar 3 disclosures and bank investor presentations; industrial ratios such as Current Ratio and Debt-to-Equity are excluded for banks.</li>
-<li><strong>Altman Z-Score Variants:</strong> Evaluated separately for Public Manufacturing (Z), Private Manufacturing (Z'), and Non-Manufacturing / Emerging Markets (Z'') without cross-model mixing.</li>
+<li><strong>ROCE (Return on Capital Employed) &amp; ROTCE:</strong> EBIT ÷ (Total Assets − Current Liabilities) for industrial firms; Net Income available to common ÷ Average Tangible Common Equity for US banks.</li>
+<li><strong>Free Cash Flow (FCF):</strong> Statutory GAAP Operating Cash Flow (CFO) minus Capital Expenditures (Purchases of Property, Plant &amp; Equipment and capitalized software/intangibles).</li>
+<li><strong>US Banking Metrics (NIM, Efficiency, CET1, LDR, NPL %):</strong> Evaluated strictly using FDIC Call Report and Federal Reserve Basel III definitions; industrial ratios such as Current Ratio and Debt-to-Equity are excluded for depository banks.</li>
+<li><strong>Altman Z-Score Variants:</strong> Evaluated separately for Public Manufacturing (Z), Private Manufacturing (Z'), and Non-Manufacturing (Z'') without cross-model mixing.</li>
 </ul>
 <h2>3. Reporting Cadence &amp; Cutoff Dates</h2>
-<p>Every table states the exact reporting period (such as Audited FY26 ended March 31, 2026, or Q2 FY27 ended September 30, 2026) and closing price reference date used for portfolio valuations. Exchange rates (such as RBI USD/INR reference rates) are timestamped to match the underlying valuation date.</p>
-<h2>4. Corrections &amp; Editorial Independence</h2>
+<p>Every table states the exact reporting period (e.g., Q3 2026 ended September 30, 2026) and market closing reference date used for valuation multiples and share-price conversions.</p>
+<h2>4. India Edition (/in/) Filing Standard</h2>
+<p>For Indian equities published under <code>/in/</code>, primary sources include BSE and NSE annual reports, SEBI LODR Regulation 31 quarterly shareholding disclosures, SEBI DRHP/RHP offer documents, and Reserve Bank of India (RBI) Basel III Pillar 3 &amp; USD/INR reference disclosures.</p>
+<h2>5. Corrections &amp; Editorial Independence</h2>
 <p>StockUnboxed publishes strictly for educational financial literacy under the zero-tip rule. Factual corrections and filing clarifications are reviewed promptly via <code>grievance@stockunboxed.com</code>.</p>
 </div>
 <!-- MULTI-JURISDICTION REGULATORY STATUTORY NOTICES -->
