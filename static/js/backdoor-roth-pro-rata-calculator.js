@@ -184,9 +184,10 @@ res.line8 > 0
 : "No Roth conversion entered (Line 8 = $0)"
 );
 setText("res-total-tax", fmtUSD(res.totalTax, 2));
+const line15cNote = res.line15c > 0 ? ` (incl. ${fmtUSD(res.line15c, 2)} Line 15c dist.)` : "";
 setText(
 "res-total-tax-sub",
-`${fmtUSD(res.fedTax, 2)} Fed @ ${params.fedPct.toFixed(0)}% + ${fmtUSD(res.stateTax, 2)} State @ ${params.statePct.toFixed(1)}%`
+`${fmtUSD(res.fedTax, 2)} Fed @ ${params.fedPct.toFixed(0)}% + ${fmtUSD(res.stateTax, 2)} State @ ${params.statePct.toFixed(1)}%${line15cNote}`
 );
 setText("res-tax-free", fmtUSD(res.line17, 2));
 setText(
@@ -258,7 +259,11 @@ const [lower, upper] = MAGI_LIMITS[year][status] || MAGI_LIMITS[2027].single;
 const badgeEl = byId("brp-elig-badge");
 const detailEl = byId("brp-elig-detail");
 if (!badgeEl || !detailEl) return;
-if (magi >= upper) {
+if (magi <= 0) {
+badgeEl.textContent = "Taxable Compensation Required";
+badgeEl.className = "inline-block px-2.5 py-1 font-mono text-[11px] font-bold uppercase bg-[#FEF3C7] text-[#92400E] border border-[#92400E]/30";
+detailEl.textContent = `At $0 MAGI (${year}), IRS rules require taxable compensation (W-2 wages or net self-employment income) up to your ${fmtUSD(baseLimit, 0)} contribution amount—even when MAGI is $0 under Married Filing Separately.`;
+} else if (magi >= upper) {
 badgeEl.textContent = "Backdoor Roth Required";
 badgeEl.className = "inline-block px-2.5 py-1 font-mono text-[11px] font-bold uppercase bg-[#FEE2E2] text-[#991B1B] border border-[#991B1B]/30";
 detailEl.textContent = `At ${fmtUSD(magi, 0)} MAGI (${year}), direct Roth IRA contributions are $0 (phase-out ends at ${fmtUSD(upper, 0)}). Contribute ${fmtUSD(baseLimit, 0)} nondeductible to a Traditional IRA and convert to Roth.`;
@@ -355,8 +360,14 @@ calculate();
 document.querySelectorAll("[data-brp-limit]").forEach((btn) => {
 btn.addEventListener("click", () => {
 const val = parseFloat(btn.getAttribute("data-brp-limit"));
-if (Number.isFinite(val) && byId("brp-line1")) {
-byId("brp-line1").value = val;
+const l1El = byId("brp-line1");
+const l8El = byId("brp-line8");
+if (Number.isFinite(val) && l1El) {
+const prevL1 = parseFloat(l1El.value);
+l1El.value = val;
+if (l8El && parseFloat(l8El.value) === prevL1) {
+l8El.value = val;
+}
 calculate();
 }
 });
