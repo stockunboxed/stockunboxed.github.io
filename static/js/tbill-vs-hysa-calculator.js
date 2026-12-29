@@ -36,7 +36,7 @@ code: "VUSXX",
 name: "Vanguard Treasury Money Market",
 shortName: "VUSXX (Vanguard Treasury MMF)",
 yield: 4.15,
-er: "0.09%",
+er: "0.07%",
 exemptPct: 100.0,
 passes50: true,
 inLeaderboard: true,
@@ -305,12 +305,14 @@ const tbody = byId("th-leaderboard-body");
 if (!tbody) return [];
 const rows = [];
 Object.values(FUNDS).forEach((f) => {
-if (!f.inLeaderboard) return;
-const c = computeVehicle(p.cash, f.yield, f.exemptPct, f.passes50, p.hysaApy, p.fedPct, p.niitOn, p.statePct, p.localPct, p.stateCode);
+if (!f.inLeaderboard && f.code !== p.fundCode) return;
+const useYield = f.code === p.fundCode ? p.etfYield : f.yield;
+const useExempt = f.code === p.fundCode ? p.exemptPct : f.exemptPct;
+const c = computeVehicle(p.cash, useYield, useExempt, f.passes50, p.hysaApy, p.fedPct, p.niitOn, p.statePct, p.localPct, p.stateCode);
 rows.push({
 label: f.shortName,
 code: f.code,
-yield: f.yield,
+yield: useYield,
 er: f.er,
 effExempt: c.effectiveExemptPct,
 afterYield: c.etfAfterYield,
@@ -383,7 +385,11 @@ setText(
 );
 const winnerEl = byId("res-winner");
 if (winnerEl) {
-if (Math.abs(res.advUSD) < 0.01) {
+if (p.cash === 0 && Math.abs(res.advBps) >= 0.5) {
+const bpsWinner = res.advBps > 0 ? p.fundCode : "HYSA";
+winnerEl.textContent = `${bpsWinner} Wins (+${Math.abs(Math.round(res.advBps))} bps)`;
+winnerEl.className = `font-mono text-[22px] sm:text-[24px] font-extrabold ${res.advBps > 0 ? "text-[#15803D]" : "text-[#1D4ED8]"} tabular-nums mt-1`;
+} else if (Math.abs(res.advUSD) < 0.01) {
 winnerEl.textContent = "Tie ($0.00/yr)";
 winnerEl.className = "font-mono text-[22px] sm:text-[24px] font-extrabold text-[#1C1917] tabular-nums mt-1";
 } else if (res.advUSD > 0) {
