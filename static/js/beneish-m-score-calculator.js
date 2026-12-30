@@ -158,12 +158,23 @@ const valid = res.items.filter((i) => Number.isFinite(i.delta));
 if (valid.length) {
 const topUp = valid.reduce((a, b) => (b.delta > a.delta ? b : a), valid[0]);
 const topDown = valid.reduce((a, b) => (b.delta < a.delta ? b : a), valid[0]);
-setText("bm-res-driver", `${topUp.key} (${fmtSigned(topUp.delta, 3)})`);
+const drvEl = byId("bm-res-driver");
+if (drvEl) {
+if (topUp.delta <= 0.0005) {
+drvEl.textContent = "None (0.000)";
+drvEl.className = "font-mono text-[22px] font-extrabold text-[#524E4A] tabular-nums mt-1";
+} else {
+drvEl.textContent = `${topUp.key} (${fmtSigned(topUp.delta, 3)})`;
+drvEl.className = "font-mono text-[22px] font-extrabold text-[#991B1B] tabular-nums mt-1";
+}
+}
 setText(
 "bm-res-driver-sub",
-topDown.delta < 0
-? `Offset by ${topDown.key} cash-flow cushion ${fmtSigned(topDown.delta, 3)}`
-: "No negative risk-reducing cushion"
+topDown.delta < -0.0005
+? (topDown.key === "TATA"
+? `Offset by TATA cash-flow cushion ${fmtSigned(topDown.delta, 3)}`
+: `Offset by ${topDown.key} risk-reducing offset ${fmtSigned(topDown.delta, 3)}`)
+: "No risk-reducing offset"
 );
 } else {
 setText("bm-res-driver", "—");
@@ -179,9 +190,9 @@ const maxAbs = Math.max(0.25, ...valid.map((i) => Math.abs(i.delta)));
 wfEl.innerHTML = res.items
 .map((it) => {
 const d = Number.isFinite(it.delta) ? it.delta : 0;
-const pct = Math.min(50, (Math.abs(d) / maxAbs) * 50);
-const posBar = d > 0 ? `<div class="h-3.5 bg-[#991B1B]" style="width:${pct.toFixed(1)}%"></div>` : "";
-const negBar = d < 0 ? `<div class="h-3.5 bg-[#15803D] ml-auto" style="width:${pct.toFixed(1)}%"></div>` : "";
+const pct = Math.abs(d) < 0.0005 ? 0 : Math.min(100, (Math.abs(d) / maxAbs) * 100);
+const posBar = d > 0.0005 ? `<div class="h-3.5 bg-[#991B1B]" style="width:${pct.toFixed(1)}%"></div>` : "";
+const negBar = d < -0.0005 ? `<div class="h-3.5 bg-[#15803D] ml-auto" style="width:${pct.toFixed(1)}%"></div>` : "";
 const colorCls = d > 0.0005 ? "text-[#991B1B]" : d < -0.0005 ? "text-[#15803D]" : "text-[#524E4A]";
 return `<div class="grid grid-cols-12 items-center gap-2 font-mono text-[11px]">
 <span class="col-span-2 font-bold text-[#1C1917]">${it.key}</span>
@@ -266,7 +277,7 @@ function exportCSV() {
 const res = calculate();
 const rows = [
 ["Metric", "Value", "Neutral / Watch", "Weight", "Shift vs -2.48", "Status"],
-["M-Score (8-Variable)", fmtNum(res.m8, 4), "-2.22 / -1.78", "—", fmtSigned(res.shift, 4), res.m8 > -1.78 ? "Likely Manipulator" : res.m8 >= -2.22 ? "Watch / Gray Zone" : "Unlikely Manipulator"],
+["M-Score (8-Variable)", fmtNum(res.m8, 4), "-2.22 / -1.78", "—", fmtSigned(res.shift, 4), !Number.isFinite(res.m8) ? "Incomplete Inputs" : res.m8 > -1.78 ? "Likely Manipulator" : res.m8 >= -2.22 ? "Watch / Gray Zone" : "Unlikely Manipulator"],
 ["M-Score (5-Variable)", fmtNum(res.m5, 4), "-1.78 Cutoff", "—", "—", "Alt. 5-Variable"],
 [],
 ];
