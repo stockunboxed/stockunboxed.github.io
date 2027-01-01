@@ -180,10 +180,13 @@ const allowedCatchup =
 ? 0
 : Math.min(rawCatchup, Math.max(0, p.salary - base401k));
 const totalEmp401k = base401k + allowedCatchup;
-const empMatchAmt = p.covered401k
-? Math.round(Math.min(p.salary, COMP_CAP_401A17) * (p.empMatchPct / 100))
-: 0;
 const cap415cBase = p.covered401k ? Math.min(LIMIT_415C_BASE, p.salary) : 0;
+const empMatchAmt = p.covered401k
+? Math.min(
+Math.round(Math.min(p.salary, COMP_CAP_401A17) * (p.empMatchPct / 100)),
+Math.max(0, cap415cBase - base401k)
+)
+: 0;
 const total415cCap = cap415cBase + allowedCatchup;
 const megaBackdoorRoom = p.covered401k ? Math.max(0, cap415cBase - base401k - empMatchAmt) : 0;
 const iraMax = Math.min(LIMIT_IRA_BASE + (p.age >= 50 ? CATCHUP_IRA_50 : 0), p.salary);
@@ -217,7 +220,13 @@ const bEl = byId("rc-mandate-banner");
 const bTitle = byId("rc-mandate-title");
 const bText = byId("rc-mandate-text");
 if (bEl && bTitle && bText) {
-if (r.blockedNoRoth) {
+if (!p.covered401k) {
+bEl.className = "mb-5 bg-[#F0FDF4] border border-[#15803D] p-4 shadow-sm";
+bTitle.className = "font-mono text-[11px] uppercase font-bold text-[#15803D] mb-1";
+bTitle.textContent = "No Workplace 401(k) — IRA-Only 2027 Plan";
+bText.className = "text-[13px] text-[#14532D] leading-relaxed";
+bText.textContent = "The SECURE 2.0 mandatory Roth catch-up rule applies only to workplace 401(k)/403(b)/457(b) plans, not IRAs. Your 2027 Traditional IRA contribution is fully deductible regardless of MAGI.";
+} else if (r.blockedNoRoth) {
 bEl.className = "mb-5 bg-[#FEF2F2] border-2 border-[#991B1B] p-4 shadow-sm";
 bTitle.className = "font-mono text-[11px] uppercase font-bold text-[#991B1B] mb-1";
 bTitle.textContent = "Catch-Up Blocked: Plan Must Add a Roth 401(k) Source";
@@ -228,7 +237,10 @@ bEl.className = "mb-5 bg-[#FEF3C7] border-2 border-[#D97706] p-4 shadow-sm";
 bTitle.className = "font-mono text-[11px] uppercase font-bold text-[#92400E] mb-1";
 bTitle.textContent = "SECURE 2.0 Mandatory Roth Catch-Up Triggered (2026 FICA > $155,000)";
 bText.className = "text-[13px] text-[#78350F] leading-relaxed";
-bText.textContent = `Your ${fmtUSD(r.allowedCatchup)} catch-up MUST go to a designated Roth 401(k) — your first ${fmtUSD(r.base401k)} base deferral can still stay Pre-Tax.`;
+bText.textContent =
+r.allowedCatchup <= 0
+? "Your 2026 FICA wages exceeded $155,000, so any 2027 catch-up above $25,500 would require Roth 401(k) treatment—however, your entered 2027 salary does not exceed the $25,500 base deferral limit."
+: `Your ${fmtUSD(r.allowedCatchup)} catch-up MUST go to a designated Roth 401(k) — your first ${fmtUSD(r.base401k)} base deferral can still stay Pre-Tax.`;
 } else {
 bEl.className = "mb-5 bg-[#F0FDF4] border border-[#15803D] p-4 shadow-sm";
 bTitle.className = "font-mono text-[11px] uppercase font-bold text-[#15803D] mb-1";
