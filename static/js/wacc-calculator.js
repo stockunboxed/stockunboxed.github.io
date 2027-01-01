@@ -162,7 +162,7 @@ const betaU = p.mktCap > 0 ? p.beta / (1 + (1 - t) * (dUsed / p.mktCap)) : NaN;
 const ku = Number.isFinite(betaU) ? (p.rf + betaU * p.erp) / 100 : NaN;
 const taxShield = p.intExp * t;
 const sweep = [];
-let bestIdx = 0;
+let bestIdx = -1;
 let bestWacc = Infinity;
 [0, 10, 20, 30, 40, 50, 60].forEach((dp, idx) => {
 const wdS = dp / 100;
@@ -199,7 +199,9 @@ const p = readInputs();
 const mWrap = byId("wc-manual-rd-wrap");
 if (mWrap) mWrap.classList.toggle("hidden", p.rdMode !== "ytm");
 const r = compute(p);
-const optRow = r.sweep[r.bestIdx];
+const optRow = r.bestIdx >= 0 ? r.sweep[r.bestIdx] : null;
+setText("wc-mv-label", p.useMv ? "Market Value of Debt (PV)" : "Book Value of Debt");
+setText("wc-basis-badge", p.useMv ? "100% Market Value" : "Market Equity / Book Debt");
 setText("wc-res-wacc", fmtPct(r.wacc * 100, 2));
 setText(
 "wc-res-wacc-sub",
@@ -209,7 +211,7 @@ setText("wc-res-rd-at", fmtPct(r.rdAfter * 100, 2));
 setText(
 "wc-res-rd-sub",
 p.rdMode === "synthetic"
-? `Pre-Tax ${fmtPct(r.rdPct, 2)} • ${r.syn.rating} Rating (${r.icr.toFixed(2)}× ICR) • ${fmtUSD_M(r.taxShield, 1)} Tax Shield`
+? `Pre-Tax ${fmtPct(r.rdPct, 2)} • ${r.syn.rating} Rating (${p.intExp <= 0 ? "No Interest" : r.icr.toFixed(2) + "× ICR"}) • ${fmtUSD_M(r.taxShield, 1)} Tax Shield`
 : `Pre-Tax ${fmtPct(r.rdPct, 2)} (${p.rdMode === "ytm" ? "Bond YTM" : "Eff. Book"}) • ${fmtUSD_M(r.taxShield, 1)} Tax Shield`
 );
 setText("wc-res-ke", fmtPct(r.ke * 100, 2));
@@ -220,10 +222,10 @@ setText(
 setText("wc-res-mv-debt", fmtUSD_M(r.dUsed, 0));
 setText(
 "wc-res-mv-sub",
-`${fmtPct(r.wd * 100, 1)} Debt / ${fmtPct(r.we * 100, 1)} Equity • Optimal D/V ${optRow.dp}% @ ${fmtPct(optRow.waccS * 100, 2)}`
+`${fmtPct(r.wd * 100, 1)} Debt / ${fmtPct(r.we * 100, 1)} Equity • ${optRow ? `Optimal D/V ${optRow.dp}% @ ${fmtPct(optRow.waccS * 100, 2)}` : "Optimal D/V —"}`
 );
 const eqW = Number.isFinite(r.we) ? Math.min(100, Math.max(0, r.we * 100)) : 0;
-const dW = 100 - eqW;
+const dW = Number.isFinite(r.wd) ? Math.min(100, Math.max(0, r.wd * 100)) : 0;
 if (byId("wc-bar-eq")) byId("wc-bar-eq").style.width = eqW.toFixed(1) + "%";
 if (byId("wc-bar-debt")) byId("wc-bar-debt").style.width = dW.toFixed(1) + "%";
 setText("wc-leg-eq", `Equity Weight: ${fmtPct(eqW, 1)} (WACC Contrib: ${fmtPct(r.wEq * 100, 2)})`);
@@ -232,7 +234,7 @@ const tbody = byId("wc-sweep-body");
 if (tbody) {
 tbody.innerHTML = r.sweep
 .map((row, idx) => {
-const isOpt = idx === r.bestIdx;
+const isOpt = r.bestIdx >= 0 && idx === r.bestIdx;
 return `<tr class="${isOpt ? "bg-[#F0FDF4]" : ""}">
 <td class="py-2 px-3 font-mono font-bold text-[#1C1917]">${row.dp}%${isOpt ? ' <span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] uppercase bg-[#DCFCE7] text-[#15803D] border border-[#15803D]/30">Optimal</span>' : ""}</td>
 <td class="py-2 px-3 text-center font-mono font-semibold">${row.ratS}</td>
@@ -264,7 +266,9 @@ const tsv = [
 ["--- Computed WACC & Cost of Debt ---", "Value", "Description"],
 ["Cost of Equity (Ke)", "=B6+B8*B7", "CAPM"],
 ["After-Tax Cost of Debt", "=B9*(1-B10)", "Rd x (1 - T)"],
-["Market Value of Debt (PV)", "=IF(B3=0,0,IF(B9=0,B3,PV(B9,B5,-B4,-B3)))", "$M"],
+p.useMv
+? ["Market Value of Debt (PV)", "=IF(B3=0,0,IF(B9=0,B3,PV(B9,B5,-B4,-B3)))", "$M"]
+: ["Book Value of Debt", "=B3", "$M"],
 ["Total Capital (V)", "=B2+B14", "$M"],
 ["Equity Weight (E/V)", "=B2/B15", "%"],
 ["Debt Weight (D/V)", "=B14/B15", "%"],
