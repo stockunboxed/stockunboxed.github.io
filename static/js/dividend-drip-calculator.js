@@ -120,7 +120,7 @@ const taxDrag = last.taxFreeVal - last.dripVal;
 const taxLbl = `${Number.isInteger(taxRatePct) ? taxRatePct.toFixed(0) : taxRatePct.toFixed(1)}%`;
 if (el("res-net-div-lbl")) el("res-net-div-lbl").textContent = `Year ${years} Net Dividend Income`;
 if (el("drip-schedule-heading")) el("drip-schedule-heading").textContent = `${years}-Year Dividend & DRIP Compounding Schedule`;
-if (el("drip-schedule-sub")) el("drip-schedule-sub").textContent = `${fmtUSD(principal)} initial, ${fmtUSD(monthlyContrib)}/mo, ${yieldPct.toFixed(1)}% yield, ${divGrowthPct.toFixed(1)}% div growth, ${priceGrowthPct.toFixed(1)}% price growth, ${freq} DRIP, ${taxLbl} tax.`;
+if (el("drip-schedule-sub")) el("drip-schedule-sub").textContent = `${fmtUSD(principal)} initial, ${fmtUSD(monthlyContrib)}/mo, ${yieldPct.toFixed(2)}% yield, ${divGrowthPct.toFixed(1)}% div growth, ${priceGrowthPct.toFixed(1)}% price growth, ${freq} DRIP, ${taxLbl} tax.`;
 if (el("res-drip-val")) el("res-drip-val").textContent = fmtUSD(last.dripVal);
 if (el("res-drip-sub")) el("res-drip-sub").textContent = `${fmtNum(last.shares, 2)} shares @ ${fmtUSD(last.endPx, 2)} • ${gainStr} vs. ${fmtUSD(last.contrib)} contributed`;
 if (el("res-net-div")) el("res-net-div").textContent = `${fmtUSD(last.netDiv)} / yr`;
@@ -176,7 +176,7 @@ a.download = "stockunboxed-dividend-drip-schedule.csv";
 document.body.appendChild(a);
 a.click();
 document.body.removeChild(a);
-URL.revokeObjectURL(url);
+setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function init() {
 const ids = [
