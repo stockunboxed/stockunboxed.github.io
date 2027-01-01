@@ -2,10 +2,12 @@
 "use strict";
 const FREQ_M = { annual: 1, semiannual: 2, quarterly: 4, monthly: 12 };
 const PRESETS = {
-balanced: { principal: 25000, price: 100, monthly: 500, yieldPct: 4.0, divGrowth: 6.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 15.0 },
-growth:   { principal: 25000, price: 100, monthly: 500, yieldPct: 3.7, divGrowth: 8.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 15.0 },
-reit:     { principal: 25000, price: 100, monthly: 500, yieldPct: 5.5, divGrowth: 3.5, pxGrowth: 2.5, years: 20, freq: "monthly",   tax: 24.0 },
-roth:     { principal: 25000, price: 100, monthly: 625, yieldPct: 4.0, divGrowth: 6.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 0.0 }
+balanced:  { principal: 25000, price: 100,   monthly: 500, yieldPct: 4.0,  divGrowth: 6.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 15.0 },
+growth:    { principal: 25000, price: 100,   monthly: 500, yieldPct: 3.7,  divGrowth: 8.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 15.0 },
+reit:      { principal: 25000, price: 100,   monthly: 500, yieldPct: 5.5,  divGrowth: 3.5, pxGrowth: 2.5, years: 20, freq: "monthly",   tax: 24.0 },
+roth:      { principal: 25000, price: 100,   monthly: 625, yieldPct: 4.0,  divGrowth: 6.0, pxGrowth: 5.0, years: 20, freq: "quarterly", tax: 0.0 },
+schd_base: { principal: 10000, price: 34.52, monthly: 0,   yieldPct: 3.06, divGrowth: 7.1, pxGrowth: 7.0, years: 10, freq: "quarterly", tax: 15.0 },
+schd_slow: { principal: 10000, price: 34.52, monthly: 0,   yieldPct: 3.06, divGrowth: 0.8, pxGrowth: 5.0, years: 10, freq: "quarterly", tax: 15.0 }
 };
 function el(id) {
 return document.getElementById(id);
