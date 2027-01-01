@@ -137,9 +137,9 @@ el("nv-res-val").textContent = fmtUSD(r.valEnd, 0);
 setRetColor(el("nv-res-val"), r.valEnd - r.invest);
 }
 if (el("nv-res-val-sub")) {
-const diff = r.valEnd - r.invest;
-const sign = diff >= 0 ? "+" : "";
-el("nv-res-val-sub").textContent = `${sign}${fmtUSD(diff, 0)} net change (${r.shares30.toFixed(2)}B ending shares)`;
+const cDiff = cleanZero(r.valEnd - r.invest, 0.5);
+const sign = cDiff > 0 ? "+" : "";
+el("nv-res-val-sub").textContent = `${sign}${fmtUSD(cDiff, 0)} net change (${r.shares30.toFixed(2)}B ending shares)`;
 }
 if (el("nv-res-rev")) {
 el("nv-res-rev").textContent = `$${r.rev30.toFixed(1)}B`;
@@ -157,7 +157,12 @@ const tbody = el("nv-scenario-body");
 if (tbody) {
 const rows = tbody.querySelectorAll("tr[data-nv-row]");
 rows.forEach((tr) => {
-tr.classList.remove("ring-1", "ring-[#1D4ED8]");
+const key = tr.getAttribute("data-nv-row");
+const sc = SCENARIOS[key];
+const match = sc && Math.abs(r.cagr - sc.cagr) < 0.01 && Math.abs(r.fcfMargin - sc.fcfMargin) < 0.01 && Math.abs(r.mult - sc.mult) < 0.01 && Math.abs(r.loss - sc.loss) < 0.01 && Math.abs(r.buyback - sc.buyback) < 0.01;
+tr.classList.toggle("ring-2", Boolean(match));
+tr.classList.toggle("ring-inset", Boolean(match));
+tr.classList.toggle("ring-[#1D4ED8]", Boolean(match));
 });
 }
 }
